@@ -1,334 +1,118 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meteorologist Web- SIMET</title>
-    <!-- css -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
-    <!-- css milik sendiri -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meteorologist Web - SIMET</title>
+  <!-- Menghubungkan ke file CSS terpisah -->
+  <link rel="stylesheet" href="css/style.css">
 </head>
+<body>
 
-    <body>
-        <!-- navigation bar -->
-        <header class="container py-3 d-flex align-items-center justify-content-between gap-3">
-            <nav class="navbar xl:navbar-expand flex-nowrap rounded-pill px-4 py-2 flex-grow-1 custom-navbar-pill">
-                <div class="container-fluid px-0">
-                <!-- logo -->
-                    <a class="navbar-brand d-flex align-items-center gap-3 py-0" href="index.html">
-                        <img src="img/logo.png" alt="Logo" width="40" height="40" class="d-inline-block align-text-top">
-                        <div class="d-flex flex-column lh-1">
-                            <span class="fw-bold fs-lg text-dark">Meteorologist</span>
-                            <small class="fs-xs text-secondary mt-1">Mengudara!</small>
-                        </div>
-                    </a>
-                </div>
-                <div class="drawer-body justify-content-evenly">
-                    <div class="navbar-nav gap-3 w-100 justify-content-evenly">
-                        <a class="nav-link custom-nav-btn active" aria-current="page" href="index.html">Beranda</a>
-                        <a class="nav-link custom-nav-btn" href="LibraryData.html">Library data</a>
-                        <a class="nav-link custom-nav-btn" href="CuacaTerkini.html">Cuaca terkini</a>
-                        <a class="nav-link custom-nav-btn" href="FenomenaTerkini.html">Fenomena Terkini</a>
-                        <a class="nav-link custom-nav-btn" href="TentangKami.html">Tentang Kami</a>
-                    </div>
-                </div>
-                <form class="d-flex align-items-center custom-search-box" role="search">
-                        <input class="form-ghost custom-search-input" type="search" placeholder="Cari data..." aria-label="Data yang ingin dicari">
-                        <button class="btn-icon custom-search-btn" type="submit" aria-label="Search">
-                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-                                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
-                            </svg>
-                        </button>
-                    </form>
-            </nav>
+  <!-- 1. BAGIAN HEADER & NAVIGASI -->
+  <header id="main-header">
+    <div class="brand">
+      <img src="img/logo.png" alt="Logo SIMET" class="logo">
+      <span>Meteorologist Mengudara!</span>
+    </div>
 
-            <a href="Daftar.html" class="btn custom-btn-daftar fw-bold flex-shrink-0">Daftar</a>
-        </header>
-            <!-- live fenomena terkini -->
-            <div class="container-fluid px-4 mb-3">
-                <div class="d-flex align-items-center bg-1 border rounded-pill overflow-hidden py-2 px-3">
-                    
-                    <!-- Label Kiri (Diam) -->
-                    <span class="badge bg-danger rounded-pill me-3 px-3 py-2 flex-shrink-0">
-                        Latest news
-                    </span>
+    <nav id="navbar">
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="library.html">Library Data</a></li>
+        <li><a href="cuaca.html">Cuaca Terkini</a></li>
+        <li><a href="fenomena.html">Fenomena Terkini</a></li>
+        <li><a href="about.html">Tentang Kami</a></li>
+        <li><a href="daftar.html" class="btn-daftar">Daftar</a></li>
+      </ul>
+    </nav>
+  </header>
 
-                    <!-- Area Teks Berjalan -->
-                    <div class="ticker-wrapper flex-grow-1 overflow-hidden">
-                        <div class="ticker-move">
-                            <span class="ticker-item">
-                                <span class="dot-indicator"></span>
-                                Telah terjadi <strong>Angin Kencang, Hujan Lebat, Pohon Tumbang, Gangguan Transportasi</strong> di Kabupaten Blora, Jawa Tengah pada 01 Des 2026 16:15 WIB (sore) 
-                                <a href="CuacaTerkini.html" class="ms-2 text-decoration-none fw-semibold">Selengkapnya</a>
-                            </span>
-                        </div>
-                    </div>
+  <!-- 2. BAGIAN KONTEN UTAMA -->
+  <main>
 
-                </div>
-            </div>
-        <!-- navigaation bar end -->
+    <!-- Blok Berita Terkini (Latest News) -->
+    <section id="latest-news">
+      <h2>Latest News</h2>
+      <p id="news-text">
+        Telah terjadi <b>Angin Kencang, Hujan Lebat, Pohon Tumbang, Gangguan Transportasi</b> 
+        di Kabupaten Blora, Jawa Tengah pada 01 Des 2026 16:15 WIB (sore).
+        <a href="fenomena.html">Selengkapnya</a>
+      </p>
+    </section>
 
-
-        <!-- content 1 -->
-            <!-- baris ke satu -->
-            <div class="row row-cols-1 md:row-cols-2 lg:row-cols-4 g-4">
-                <!-- 1 -->
-                <div class="col">
-                    <div class="card h-100">
-                    <img src="/img/copernicus.png" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h4 class="card-title">Copernicus</h4>
-                        <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                    </ul>
-                    <div class="card-body flex-row gap-4">
-                        <a href="#">Tutorial</a>
-                        <a href="#">Script Colab</a>
-                    </div>
-                    </div>
-                </div>
-
-                <!-- 2 -->
-                <div class="col">
-                    <div class="card h-100">
-                    <img src="/img/earthdata.png" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h4 class="card-title">Earthdata</h4>
-                        <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                    </ul>
-                    <div class="card-body flex-row gap-4">
-                        <a href="#">Tutorial</a>
-                        <a href="#">Script Colab</a>
-                    </div>
-                    </div>
-                </div>
-
-                <!-- 3 -->
-                <div class="col">
-                    <div class="card h-100">
-                    <img src="/img/earthdata.png" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h4 class="card-title">Earthdata</h4>
-                        <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                    </ul>
-                    <div class="card-body flex-row gap-4">
-                        <a href="#">Tutorial</a>
-                        <a href="#">Script Colab</a>
-                    </div>
-                    </div>
-                </div>
-
-                <!-- 4 -->
-                <div class="col">
-                    <div class="card h-100">
-                    <img src="/img/earthdata.png" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h4 class="card-title">Earthdata</h4>
-                        <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                    </ul>
-                    <div class="card-body flex-row gap-4">
-                        <a href="#">Tutorial</a>
-                        <a href="#">Script Colab</a>
-                    </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- baris ke dua -->
-            <div class="row row-cols-1 md:row-cols-2 lg:row-cols-4 g-4">
-                <!-- 1 -->
-                <div class="col">
-                    <div class="card h-100">
-                    <img src="/img/copernicus.png" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h4 class="card-title">Copernicus</h4>
-                        <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                    </ul>
-                    <div class="card-body flex-row gap-4">
-                        <a href="#">Tutorial</a>
-                        <a href="#">Script Colab</a>
-                    </div>
-                    </div>
-                </div>
-
-                <!-- 2 -->
-                <div class="col">
-                    <div class="card h-100">
-                    <img src="/img/earthdata.png" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h4 class="card-title">Earthdata</h4>
-                        <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                    </ul>
-                    <div class="card-body flex-row gap-4">
-                        <a href="#">Tutorial</a>
-                        <a href="#">Script Colab</a>
-                    </div>
-                    </div>
-                </div>
-
-                <!-- 3 -->
-                <div class="col">
-                    <div class="card h-100">
-                    <img src="/img/earthdata.png" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h4 class="card-title">Earthdata</h4>
-                        <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                    </ul>
-                    <div class="card-body flex-row gap-4">
-                        <a href="#">Tutorial</a>
-                        <a href="#">Script Colab</a>
-                    </div>
-                    </div>
-                </div>
-
-                <!-- 4 -->
-                <div class="col">
-                    <div class="card h-100">
-                    <img src="/img/earthdata.png" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h4 class="card-title">Earthdata</h4>
-                        <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                    </ul>
-                    <div class="card-body flex-row gap-4">
-                        <a href="#">Tutorial</a>
-                        <a href="#">Script Colab</a>
-                    </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- baris ke tiga -->
-            <div class="row row-cols-1 md:row-cols-2 lg:row-cols-4 g-4">
-                <!-- 1 -->
-                <div class="col">
-                    <div class="card h-100">
-                    <img src="/img/copernicus.png" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h4 class="card-title">Copernicus</h4>
-                        <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                    </ul>
-                    <div class="card-body flex-row gap-4">
-                        <a href="#">Tutorial</a>
-                        <a href="#">Script Colab</a>
-                    </div>
-                    </div>
-                </div>
-
-                <!-- 2 -->
-                <div class="col">
-                    <div class="card h-100">
-                    <img src="/img/earthdata.png" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h4 class="card-title">Earthdata</h4>
-                        <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                    </ul>
-                    <div class="card-body flex-row gap-4">
-                        <a href="#">Tutorial</a>
-                        <a href="#">Script Colab</a>
-                    </div>
-                    </div>
-                </div>
-
-                <!-- 3 -->
-                <div class="col">
-                    <div class="card h-100">
-                    <img src="/img/earthdata.png" class="card-img-top" alt="...">
-                    <div class="card-body"> 
-                        <h4 class="card-title">Earthdata</h4>
-                        <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                    </ul>
-                    <div class="card-body flex-row gap-4">
-                        <a href="#">Tutorial</a>
-                        <a href="#">Script Colab</a>
-                    </div>
-                    </div>
-                </div>
-
-                <!-- 4 -->
-                <div class="col">
-                    <div class="card h-100">
-                    <img src="/img/earthdata.png" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h4 class="card-title">Earthdata</h4>
-                        <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                        <li class="list-group-item">Lore ipsum dolor sit amet</li>
-                    </ul>
-                    <div class="card-body flex-row gap-4">
-                        <a href="#">Tutorial</a>
-                        <a href="#">Script Colab</a>
-                    </div>
-                    </div>
-                </div>
-            </div>
-        <!-- content 1 selsai -->
-            
-
-        <!-- footer -->
-            <div class="container-footer">
-                <h1 class="h1-footer">Hatur nuhun sakabehna</h1>
-            </div>
-        <!-- footer selesai -->
+    <!-- Blok Visualisasi Meteorologi (Peta & Grafik) -->
+    <section id="visualisasi-cuaca">
+      <h2>Pemantauan Cuaca &amp; Grafik</h2>
+      <div class="visual-container">
+        <!-- Wadah Peta Spasial -->
+        <div class="box-peta">
+          <h3>Peta Sebaran Cuaca</h3>
+          <div id="map"></div>
         </div>
+        <!-- Wadah Grafik Data -->
+        <div class="box-grafik">
+          <h3>Grafik Curah Hujan Harian</h3>
+          <canvas id="grafikHujan"></canvas>
+        </div>
+      </div>
+    </section>
 
-        <script src="data.js" type="text/javascript"/>
-    </body>
+    <!-- Blok Katalog Sumber Data (Kartu Tutorial) -->
+    <section id="katalog-data">
+      <h2>Sumber Data &amp; Tutorial Olah Data</h2>
+      
+      <div class="card-grid">
+        <!-- Kartu 1: Copernicus -->
+        <article class="card">
+          <img src="img/copernicus.png" alt="Logo Copernicus">
+          <h3>Copernicus (ERA5)</h3>
+          <p>Dataset reanalisis iklim dan atmosfer global resolusi tinggi untuk analisis meteorologi.</p>
+          <ul>
+            <li>Data suhu, angin, dan tekanan per jam</li>
+            <li>Format file NetCDF (.nc) dan GRIB</li>
+            <li>Akses otomatis via CDS API Python</li>
+          </ul>
+          <a href="#" class="btn-colab">Tutorial Script Colab</a>
+        </article>
+
+        <!-- Kartu 2: Earthdata -->
+        <article class="card">
+          <img src="img/earthdata.png" alt="Logo NASA Earthdata">
+          <h3>NASA Earthdata</h3>
+          <p>Portal data pengamatan satelit bumi untuk curah hujan (GPM IMERG) dan radiasi.</p>
+          <ul>
+            <li>Data presipitasi satelit global</li>
+            <li>Tersedia resolusi spasial 0.1 derajat</li>
+            <li>Mendukung format HDF5 dan NetCDF</li>
+          </ul>
+          <a href="#" class="btn-colab">Tutorial Script Colab</a>
+        </article>
+
+        <!-- Kartu 3: BMKG -->
+        <article class="card">
+          <img src="img/bmkg.png" alt="Logo BMKG">
+          <h3>Data Online BMKG</h3>
+          <p>Data observasi permukaan harian dari stasiun meteorologi di seluruh Indonesia.</p>
+          <ul>
+            <li>Suhu udara, kelembapan, dan curah hujan</li>
+            <li>Data titik observasi stasiun sinoptik</li>
+            <li>Format unduhan Excel (.xlsx) dan CSV</li>
+          </ul>
+          <a href="#" class="btn-colab">Tutorial Script Colab</a>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 3. BAGIAN FOOTER -->
+  <footer id="main-footer">
+    <h2>Hatur nuhun sakabehna</h2>
+    <p>&copy; 2026 Kelompok SIMET - ME3105 Sistem Informasi Meteorologi</p>
+  </footer>
+
+  <!-- Menghubungkan ke file JavaScript terpisah -->
+  <script src="js/script.js"></script>
+</body>
 </html>
