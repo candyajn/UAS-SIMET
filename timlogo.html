@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Meteorologist Web- SIMET</title>
+        <!-- css bootstrap -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+        <!-- css milik sendiri -->
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+
+    <body>
+        <!-- Header & Navigation Bar start-->
+        <header class="container py-3 d-flex align-items-center justify-content-between gap-3">
+            <nav class="navbar xl:navbar-expand rounded-pill px-3 px-md-4 py-2 flex-grow-1 custom-navbar-pill">
+                <div class="container-fluid px-0 d-flex align-items-center justify-content-between gap-3">
+                <!-- logo -->
+                    <a class="navbar-brand d-flex align-items-center gap-2 gap-md-3 py-0" href="timlogo.html">
+                        <img src="img/logo.png" alt="Logo" width="40" height="40" class="d-inline-block align-text-top">
+                        <div class="d-flex flex-column lh-1">
+                            <span class="fw-bold fs-lg fg-1">Meteorologist</span>
+                            <small class="fs-xs fg-3 mt-1">Mengudara!</small>
+                        </div>
+                    </a>
+
+                    <!-- agar bisa buka di hp -->
+                    <button class="navbar-toggler border-0" type="button" 
+                    data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-label="Buka navigasi">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <dialog id="navDrawer" class="xl:drawer drawer-end" aria-label="Navigasi">
+                        <div class="drawer-header border-bottom">
+                            <h5 class="drawer-title fw-bold">Navigasi</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Tutup"></button>
+                        </div>
+                        
+                        <div class="drawer-body justify-content-between align-items-xl-center gap-3">
+                            <!-- menu navbar -->
+                            <div class="navbar-nav gap-3 w-100 justify-content-evenly">
+                                <a class="nav-link custom-nav-btn active" aria-current="page" href="index.html">Beranda</a>
+                                <a class="nav-link custom-nav-btn" href="LibraryData.html">Library data</a>
+                                <a class="nav-link custom-nav-btn" href="CuacaTerkini.html">Cuaca terkini</a>
+                                <a class="nav-link custom-nav-btn" href="FenomenaTerkini.html">Fenomena Terkini</a>
+                                <a class="nav-link custom-nav-btn" href="TentangKami.html">Tentang Kami</a>
+                            </div>
+                            <form class="d-flex align-items-center custom-search-box" role="search">
+                                <input class="form-ghost custom-search-input" type="search" placeholder="Cari data..." aria-label="Data yang ingin dicari">
+                                <button class="btn-icon custom-search-btn" type="submit" aria-label="Search">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                        <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+                    </dialog>
+                </div>
+            </nav>
+
+            <a href="daftar.html" class="btn custom-btn-daftar fw-bold flex-shrink-0">Daftar</a>
+        </header>
+
+            <!-- live fenomena terkini -->
+            <div class="container">
+                <div class="d-flex align-items-center bg-1 border rounded-pill overflow-hidden py-2 px-3">
+                    
+                    <!-- Label Kiri (Diam) -->
+                    <span class="badge bg-danger rounded-pill me-3 px-3 py-2 flex-shrink-0">
+                        Latest news
+                    </span>
+
+                    <!-- Area Teks Berjalan -->
+                    <div class="ticker-wrapper flex-grow-1 overflow-hidden">
+                        <div class="ticker-move">
+                            <span class="ticker-item">
+                                <span class="dot-indicator"></span>
+                                Telah terjadi <strong>Angin Kencang, Hujan Lebat, Pohon Tumbang, Gangguan Transportasi</strong> di Kabupaten Blora, Jawa Tengah pada 01 Des 2026 16:15 WIB (sore) 
+                                <a href="CuacaTerkini.html" class="ms-2 text-decoration-none fw-semibold">Selengkapnya</a>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <!-- Header & Navigation Bar end -->
+
+        <!-- Bagian Perkenalan Logo Tengah (Gaya Clean Center Search) -->
+        <section id="hero-brand" class="container py-5 my-4 d-flex flex-column align-items-center text-center">
+            
+            <!-- 1. Logo Besar & Judul Utama di Tengah -->
+            <div class="mb-4">
+                <img src="img/logo.png" alt="Logo Meteorologist Mengudara" width="96" height="96" class="mb-3">
+                <h1 class="fs-3xl fw-bold fg-1 mb-1">Meteorologist Mengudara!</h1>
+                <p class="fg-3 fs-sm mb-0">Sistem Informasi Meteorologi • Prakiraan Ensemble &amp; Pemantauan Atmosfer</p>
+            </div>
+
+            <!-- 2. Kolom Pencarian Berbentuk Pil (Menggunakan .form-control & .form-adorn Bootstrap v6) -->
+            <form action="LibraryData.html" method="GET" class="w-100 mb-4" style="max-width: 580px;" role="search">
+                <div class="form-control form-adorn rounded-pill shadow-sm px-4 py-2 bg-body">
+                    <!-- Ikon Kaca Pembesar di Kiri -->
+                    <span class="form-adorn-icon fg-3">
+                        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                        </svg>
+                    </span>
+                    <!-- Input Teks Transparan -->
+                    <input type="search" name="q" class="form-ghost" placeholder="Cari data ERA5, lokasi cuaca, atau fenomena..." aria-label="Pencarian utama">
+                </div>
+            </form>
+
+            <!-- 3. Dua Tombol Aksi Sejajar di Bawah Kolom Pencarian -->
+            <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
+                <a href="LibraryData.html" class="btn-subtle theme-secondary px-4">
+                    Telusuri Library Data
+                </a>
+                <a href="CuacaTerkini.html" class="btn-subtle theme-primary px-4">
+                    Prakiraan Cuaca Terkini
+                </a>
+            </div>
+
+            <!-- 4. Teks Keterangan Singkat di Bawah Tombol (Seperti baris bahasa di Google) -->
+            <p class="fs-xs fg-3 mb-0">
+                Didukung data: 
+                <a href="LibraryData.html" class="text-decoration-none ms-1">Copernicus ERA5</a> &bull; 
+                <a href="LibraryData.html" class="text-decoration-none">NASA Earthdata</a> &bull; 
+                <a href="CuacaTerkini.html" class="text-decoration-none">BMKG</a>
+            </p>
+
+        </section>
+
+        <!-- content end -->
+
+        <!-- 3. BAGIAN FOOTER -->
+        <footer id="main-footer" class="container">
+            <h2>Ya</h2>
+            <p>&copy; 2026 Kelompok 7 SIMET - ME3105 Sistem Informasi Meteorologi</p>
+        </footer>
+
+        <!-- Menghubungkan ke file JavaScript -->
+        <script src="https://jsdelivr.net" crossorigin="anonymous"></script>
+        <script src="js/script.js"></script>
+    </body>
+</html>
+

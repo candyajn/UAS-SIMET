@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Meteorologist Web- SIMET</title>
+        <!-- css bootstrap -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+        <!-- css milik sendiri -->
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+
+    <body>
+        <!-- Header & Navigation Bar start-->
+        <header class="container py-3 d-flex align-items-center justify-content-between gap-3">
+            <nav class="navbar xl:navbar-expand rounded-pill px-3 px-md-4 py-2 flex-grow-1 custom-navbar-pill">
+                <div class="container-fluid px-0 d-flex align-items-center justify-content-between gap-3">
+                <!-- logo -->
+                    <a class="navbar-brand d-flex align-items-center gap-2 gap-md-3 py-0" href="timlogo.html">
+                        <img src="img/logo.png" alt="Logo" width="40" height="40" class="d-inline-block align-text-top">
+                        <div class="d-flex flex-column lh-1">
+                            <span class="fw-bold fs-lg fg-1">Meteorologist</span>
+                            <small class="fs-xs fg-3 mt-1">Mengudara!</small>
+                        </div>
+                    </a>
+
+                    <!-- agar bisa buka di hp -->
+                    <button class="navbar-toggler border-0" type="button" 
+                    data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-label="Buka navigasi">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <dialog id="navDrawer" class="xl:drawer drawer-end" aria-label="Navigasi">
+                        <div class="drawer-header border-bottom">
+                            <h5 class="drawer-title fw-bold">Navigasi</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Tutup"></button>
+                        </div>
+                        
+                        <div class="drawer-body justify-content-between align-items-xl-center gap-3">
+                            <!-- menu navbar -->
+                            <div class="navbar-nav gap-3 w-100 justify-content-evenly">
+                                <a class="nav-link custom-nav-btn active" aria-current="page" href="index.html">Beranda</a>
+                                <a class="nav-link custom-nav-btn" href="LibraryData.html">Library data</a>
+                                <a class="nav-link custom-nav-btn" href="CuacaTerkini.html">Cuaca terkini</a>
+                                <a class="nav-link custom-nav-btn" href="FenomenaTerkini.html">Fenomena Terkini</a>
+                                <a class="nav-link custom-nav-btn" href="TentangKami.html">Tentang Kami</a>
+                            </div>
+                            <form class="d-flex align-items-center custom-search-box" role="search">
+                                <input class="form-ghost custom-search-input" type="search" placeholder="Cari data..." aria-label="Data yang ingin dicari">
+                                <button class="btn-icon custom-search-btn" type="submit" aria-label="Search">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                        <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+                    </dialog>
+                </div>
+            </nav>
+
+            <a href="daftar.html" class="btn custom-btn-daftar fw-bold flex-shrink-0">Daftar</a>
+        </header>
+    <!-- Konten Utama: Formulir Pendaftaran -->
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+                
+                <div class="card shadow-sm">
+                    <!-- Header Kartu -->
+                    <div class="card-header">
+                        <h1 class="h4 fw-bold mb-1">Pendaftaran Pengguna</h1>
+                        <p class="fg-3 small mb-0">Daftar untuk menerima notifikasi peringatan dini cuaca dan akses penuh katalog data.</p>
+                    </div>
+
+                    <!-- Isi Formulir (Menggunakan kelas .form-field & .form-control Bootstrap v6) -->
+                    <div class="card-body">
+                        <form id="form-daftar" action="/api/daftar" method="POST" class="d-flex flex-column gap-4">
+                            
+                            <!-- Input 1: Nama Lengkap -->
+                            <div class="form-field">
+                                <label for="namaLengkap" class="form-label">Nama Lengkap</label>
+                                <input type="text" class="form-control" id="namaLengkap" name="nama" placeholder="Masukkan nama lengkap Anda" required>
+                            </div>
+
+                            <!-- Input 2: Alamat Email -->
+                            <div class="form-field">
+                                <label for="emailUser" class="form-label">Alamat Email</label>
+                                <input type="email" class="form-control" id="emailUser" name="email" placeholder="nama@email.com" required>
+                                <small class="form-text">Email digunakan untuk pengiriman buletin cuaca dan info akun.</small>
+                            </div>
+
+                            <!-- Input 3: Wilayah Domisili (Penting untuk Peringatan Dini Cuaca) -->
+                            <div class="form-field">
+                                <label for="wilayahUser" class="form-label">Wilayah Pemantauan Utama</label>
+                                <select class="form-control" id="wilayahUser" name="wilayah" required>
+                                    <option value="" selected disabled>Pilih provinsi / wilayah...</option>
+                                    <option value="Jawa Barat">Jawa Barat</option>
+                                    <option value="DKI Jakarta">DKI Jakarta</option>
+                                    <option value="Jawa Tengah">Jawa Tengah</option>
+                                    <option value="Jawa Timur">Jawa Timur</option>
+                                    <option value="Luar Pulau Jawa">Luar Pulau Jawa</option>
+                                </select>
+                            </div>
+
+                            <!-- Input 4: Kata Sandi -->
+                            <div class="form-field">
+                                <label for="passwordUser" class="form-label">Kata Sandi</label>
+                                <input type="password" class="form-control" id="passwordUser" name="password" placeholder="Minimal 8 karakter" minlength="8" required>
+                            </div>
+
+                            <!-- Input 5: Konfirmasi Kata Sandi -->
+                            <div class="form-field">
+                                <label for="konfirmasiPassword" class="form-label">Ulangi Kata Sandi</label>
+                                <input type="password" class="form-control" id="konfirmasiPassword" name="konfirmasi_password" placeholder="Ketik ulang kata sandi" minlength="8" required>
+                            </div>
+
+                            <!-- Checkbox Persetujuan (Kelas .check bawaan Bootstrap v6 Anda) -->
+                            <div class="form-field">
+                                <input class="check" type="checkbox" id="setujuNotifikasi" name="notifikasi" checked>
+                                <label for="setujuNotifikasi" class="small fg-2">
+                                    Saya bersedia menerima peringatan dini cuaca ekstrem sesuai wilayah pemantauan saya.
+                                </label>
+                            </div>
+
+                            <!-- Tombol Submit -->
+                            <button type="submit" class="btn-solid theme-primary w-100 fw-semibold">
+                                Daftar Sekarang
+                            </button>
+
+                        </form>
+                    </div>
+
+                    <!-- Footer Kartu -->
+                    <div class="card-footer text-center small fg-3">
+                        Sudah punya akun? <a href="#login" class="fw-semibold text-decoration-none">Masuk di sini</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+
+        <!-- 3. BAGIAN FOOTER -->
+        <footer id="main-footer" class="container">
+            <h2>Ya</h2>
+            <p>&copy; 2026 Kelompok 7 SIMET - ME3105 Sistem Informasi Meteorologi</p>
+        </footer>
+
+        <!-- Menghubungkan ke file JavaScript -->
+        <script src="https://jsdelivr.net" crossorigin="anonymous"></script>
+        <script src="js/script.js"></script>
+    </body>
+</html>

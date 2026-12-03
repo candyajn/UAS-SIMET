@@ -1,9 +1,240 @@
-<html>
+<!DOCTYPE html>
+<html lang="id">
     <head>
-        <title>ABOUT ME</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Meteorologist Web- SIMET</title>
+        <!-- css bootstrap -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+        <!-- css milik sendiri -->
+        <link rel="stylesheet" href="/css/style.css">
     </head>
 
     <body>
-        <h1>Hello ini tentang saya</h1>
+        <!-- Header & Navigation Bar start-->
+        <header class="container py-3 d-flex align-items-center justify-content-between gap-3">
+            <nav class="navbar xl:navbar-expand rounded-pill px-3 px-md-4 py-2 flex-grow-1 custom-navbar-pill">
+                <div class="container-fluid px-0 d-flex align-items-center justify-content-between gap-3">
+                <!-- logo -->
+                    <a class="navbar-brand d-flex align-items-center gap-2 gap-md-3 py-0" href="index.html">
+                        <img src="img/logo.png" alt="Logo" width="40" height="40" class="d-inline-block align-text-top">
+                        <div class="d-flex flex-column lh-1">
+                            <span class="fw-bold fs-lg fg-1">Meteorologist</span>
+                            <small class="fs-xs fg-3 mt-1">Mengudara!</small>
+                        </div>
+                    </a>
+
+                    <!-- agar bisa buka di hp -->
+                    <button class="navbar-toggler border-0" type="button" 
+                    data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-label="Buka navigasi">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <dialog id="navDrawer" class="xl:drawer drawer-end" aria-label="Navigasi">
+                        <div class="drawer-header border-bottom">
+                            <h5 class="drawer-title fw-bold">Navigasi</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Tutup"></button>
+                        </div>
+                        
+                        <div class="drawer-body justify-content-between align-items-xl-center gap-3">
+                            <!-- menu navbar -->
+                            <div class="navbar-nav gap-3 w-100 justify-content-evenly">
+                                <a class="nav-link custom-nav-btn active" aria-current="page" href="index.html">Beranda</a>
+                                <a class="nav-link custom-nav-btn" href="LibraryData.html">Library data</a>
+                                <a class="nav-link custom-nav-btn" href="CuacaTerkini.html">Cuaca terkini</a>
+                                <a class="nav-link custom-nav-btn" href="FenomenaTerkini.html">Fenomena Terkini</a>
+                                <a class="nav-link custom-nav-btn" href="TentangKami.html">Tentang Kami</a>
+                            </div>
+                            <form class="d-flex align-items-center custom-search-box" role="search">
+                                <input class="form-ghost custom-search-input" type="search" placeholder="Cari data..." aria-label="Data yang ingin dicari">
+                                <button class="btn-icon custom-search-btn" type="submit" aria-label="Search">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                        <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+                    </dialog>
+                </div>
+            </nav>
+
+            <a href="daftar.html" class="btn custom-btn-daftar fw-bold flex-shrink-0">Daftar</a>
+        </header>
+
+            <!-- live fenomena terkini -->
+            <div class="container">
+                <div class="d-flex align-items-center bg-1 border rounded-pill overflow-hidden py-2 px-3">
+                    
+                    <!-- Label Kiri (Diam) -->
+                    <span class="badge bg-danger rounded-pill me-3 px-3 py-2 flex-shrink-0">
+                        Latest news
+                    </span>
+
+                    <!-- Area Teks Berjalan -->
+                    <div class="ticker-wrapper flex-grow-1 overflow-hidden">
+                        <div class="ticker-move">
+                            <span class="ticker-item">
+                                <span class="dot-indicator"></span>
+                                Telah terjadi <strong>Angin Kencang, Hujan Lebat, Pohon Tumbang, Gangguan Transportasi</strong> di Kabupaten Blora, Jawa Tengah pada 01 Des 2026 16:15 WIB (sore) 
+                                <a href="CuacaTerkini.html" class="ms-2 text-decoration-none fw-semibold">Selengkapnya</a>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <!-- Header & Navigation Bar end -->
+        
+        <!-- content start -->
+        <!-- PERKENALAN 7 DEVELOPER (100% MURNI BOOTSTRAP CAROUSEL) -->
+        <section id="tim-developer" class="container my-5">
+            <div class="text-center mb-4">
+                <span class="badge badge-subtle theme-primary mb-2">Kelompok 7 SIMET</span>
+                <h2 class="h4 fw-bold mb-1">Tim Pengembang Website</h2>
+                <p class="fg-3 small mb-0">Bergeser otomatis setiap 3,5 detik (arahkan kursor untuk menjeda).</p>
+            </div>
+
+            <!-- Komponen Carousel Bawaan Bootstrap -->
+            <div id="carouselDeveloper" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
+                
+                <!-- Indikator Titik di Bawah -->
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselDeveloper" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#carouselDeveloper" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#carouselDeveloper" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+
+                <!-- Isi Slide Carousel -->
+                <div class="carousel-inner py-3">
+                    
+                    <!-- SLIDE 1: Developer 1, 2, 3 -->
+                    <div class="carousel-item active">
+                        <div class="row g-4 justify-content-center">
+                            
+                            <!-- Developer 1 -->
+                            <div class="col-12 col-md-4">
+                                <article class="card h-100 text-center shadow-sm">
+                                    <div class="card-body align-items-center">
+                                        <img src="img/dev1.png" alt="Profil Dev 1" class="avatar avatar-xl mb-2">
+                                        <h3 class="h5 fw-bold fg-1 mb-0">Nama Developer 1</h3>
+                                        <small class="fg-3 font-monospace mb-2">12823001</small>
+                                        <span class="badge badge-subtle theme-primary">Frontend HTML &amp; Beranda</span>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <!-- Developer 2 -->
+                            <div class="col-12 col-md-4">
+                                <article class="card h-100 text-center shadow-sm">
+                                    <div class="card-body align-items-center">
+                                        <img src="img/dev2.png" alt="Profil Darrel" class="avatar avatar-xl mb-2">
+                                        <h3 class="h5 fw-bold fg-1 mb-0">Darrel</h3>
+                                        <small class="fg-3 font-monospace mb-2">12823002</small>
+                                        <span class="badge badge-subtle theme-accent">UI Styling &amp; CSS</span>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <!-- Developer 3 -->
+                            <div class="col-12 col-md-4">
+                                <article class="card h-100 text-center shadow-sm">
+                                    <div class="card-body align-items-center">
+                                        <img src="img/dev3.png" alt="Profil Trinity" class="avatar avatar-xl mb-2">
+                                        <h3 class="h5 fw-bold fg-1 mb-0">Trinity</h3>
+                                        <small class="fg-3 font-monospace mb-2">12823003</small>
+                                        <span class="badge badge-subtle theme-danger">Fenomena Terkini</span>
+                                    </div>
+                                </article>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- SLIDE 2: Developer 4, 5, 6 -->
+                    <div class="carousel-item">
+                        <div class="row g-4 justify-content-center">
+                            
+                            <!-- Developer 4 -->
+                            <div class="col-12 col-md-4">
+                                <article class="card h-100 text-center shadow-sm">
+                                    <div class="card-body align-items-center">
+                                        <img src="img/dev4.png" alt="Profil Keisha" class="avatar avatar-xl mb-2">
+                                        <h3 class="h5 fw-bold fg-1 mb-0">Keisha</h3>
+                                        <small class="fg-3 font-monospace mb-2">12823004</small>
+                                        <span class="badge badge-subtle theme-success">Backend &amp; API</span>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <!-- Developer 5 -->
+                            <div class="col-12 col-md-4">
+                                <article class="card h-100 text-center shadow-sm">
+                                    <div class="card-body align-items-center">
+                                        <img src="img/dev5.png" alt="Profil Dev 5" class="avatar avatar-xl mb-2">
+                                        <h3 class="h5 fw-bold fg-1 mb-0">Nama Developer 5</h3>
+                                        <small class="fg-3 font-monospace mb-2">12823005</small>
+                                        <span class="badge badge-subtle theme-info">Database PostgreSQL</span>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <!-- Developer 6 -->
+                            <div class="col-12 col-md-4">
+                                <article class="card h-100 text-center shadow-sm">
+                                    <div class="card-body align-items-center">
+                                        <img src="img/dev6.png" alt="Profil Dev 6" class="avatar avatar-xl mb-2">
+                                        <h3 class="h5 fw-bold fg-1 mb-0">Nama Developer 6</h3>
+                                        <small class="fg-3 font-monospace mb-2">12823006</small>
+                                        <span class="badge badge-subtle theme-warning">Library Data &amp; Colab</span>
+                                    </div>
+                                </article>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- SLIDE 3: Developer 7 -->
+                    <div class="carousel-item">
+                        <div class="row g-4 justify-content-center">
+                            
+                            <!-- Developer 7 -->
+                            <div class="col-12 col-md-4">
+                                <article class="card h-100 text-center shadow-sm">
+                                    <div class="card-body align-items-center">
+                                        <img src="img/dev7.png" alt="Profil Dev 7" class="avatar avatar-xl mb-2">
+                                        <h3 class="h5 fw-bold fg-1 mb-0">Nama Developer 7</h3>
+                                        <small class="fg-3 font-monospace mb-2">12823007</small>
+                                        <span class="badge badge-subtle theme-secondary">Cuaca Terkini &amp; Peta</span>
+                                    </div>
+                                </article>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Tombol Navigasi Kiri & Kanan Bawaan Bootstrap -->
+                <div class="d-flex justify-content-center gap-2 mt-2">
+                    <button class="btn-icon btn-outline theme-secondary btn-sm" type="button" data-bs-target="#carouselDeveloper" data-bs-slide="prev" aria-label="Sebelumnya">
+                        <span class="carousel-icon-prev"></span>
+                    </button>
+                    <button class="btn-icon btn-outline theme-secondary btn-sm" type="button" data-bs-target="#carouselDeveloper" data-bs-slide="next" aria-label="Berikutnya">
+                        <span class="carousel-icon-next"></span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- content end -->
+
+        <!-- 3. BAGIAN FOOTER -->
+        <footer id="main-footer">
+            <h2>Ya</h2>
+            <p>&copy; 2026 Kelompok 7 SIMET - ME3105 Sistem Informasi Meteorologi</p>
+        </footer>
+
+        <!-- Menghubungkan ke file JavaScript -->
+        <script src="https://jsdelivr.net" crossorigin="anonymous"></script>
+        <script src="js/script.js"></script>
     </body>
 </html>
