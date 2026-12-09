@@ -8,6 +8,15 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
         <!-- CSS Milik Kelompok -->
         <link rel="stylesheet" href="css/style.css">
+        <style>
+            .kartu-berita {
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+            }
+            .kartu-berita:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09) !important;
+            }
+        </style>
     </head>
 
     <body>
@@ -45,8 +54,8 @@
                                 <a class="nav-link custom-nav-btn" href="TentangKami.html">Tentang Kami</a>
                             </div>
                             <form class="d-flex align-items-center custom-search-box" role="search" onsubmit="event.preventDefault();">
-                                <input id="searchBeritaInput" class="form-ghost custom-search-input" type="search" placeholder="Cari fenomena..." aria-label="Cari fenomena">
-                                <button class="btn-icon custom-search-btn" type="button" onclick="muatSemuaBerita()" aria-label="Search">
+                                <input id="filterInput" class="form-ghost custom-search-input" type="search" placeholder="Cari berita cuaca..." aria-label="Cari berita cuaca">
+                                <button class="btn-icon custom-search-btn" type="button" aria-label="Search">
                                     <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
                                         <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
                                     </svg>
@@ -89,104 +98,92 @@
                     <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <div>
-                                <h5 class="fw-bold mb-0">Tren Frekuensi Kejadian Cuaca Ekstrem & Indeks MJO</h5>
-                                <small class="text-muted">Rekapitulasi Kejadian Hidrometeorologi di Indonesia (Jul – Des 2026)</small>
+                                <h5 class="fw-bold mb-0">Tren Frekuensi Kejadian Cuaca Ekstrem di Indonesia</h5>
+                                <small class="text-muted">Rekapitulasi Kejadian Hidrometeorologi (Jul – Des 2026)</small>
                             </div>
-                            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">Monitor Fenomena</span>
+                            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">Data Historis</span>
                         </div>
-                        <!-- Wrapper dengan position: relative agar grafik tajam & tidak pecah -->
-                        <div style="position: relative; width: 100%; height: 250px;">
+                        <div style="position: relative; width: 100%; height: 245px;">
                             <canvas id="grafikFenomena"></canvas>
                         </div>
                     </div>
                 </div>
 
-                <!-- Kolom Kanan: Ringkasan Status Fenomena Aktif -->
+                <!-- Kolom Kanan: Status Dinamika Atmosfer -->
                 <div class="col-lg-4">
                     <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-light d-flex flex-column justify-content-between">
                         <div>
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <h5 class="fw-bold mb-0">Dinamika Atmosfer</h5>
-                                <span id="statusFeedBadge" class="badge bg-success-subtle text-success rounded-pill">Live Feed</span>
-                            </div>
-                            <small class="text-muted d-block mb-3">Update Mingguan • Desember 2026</small>
+                            <h5 class="fw-bold mb-1">Status Dinamika Atmosfer</h5>
+                            <small class="text-muted d-block mb-3">Pemantauan Parameter Utama • Desember 2026</small>
 
                             <div class="bg-white p-3 rounded-3 border mb-2 d-flex justify-content-between align-items-center">
                                 <div>
-                                    <small class="text-muted d-block">MJO (Intraseasonal)</small>
-                                    <strong>Fase 4–5 (Benua Maritim)</strong>
+                                    <small class="text-muted d-block">MJO & Gelombang Rossby</small>
+                                    <strong>Aktif di Benua Maritim</strong>
                                 </div>
                                 <span class="badge bg-success rounded-pill">Aktif</span>
                             </div>
 
                             <div class="bg-white p-3 rounded-3 border mb-2 d-flex justify-content-between align-items-center">
                                 <div>
-                                    <small class="text-muted d-block">ENSO (Niño 3.4)</small>
-                                    <strong>-0.6 °C (La Niña Lemah)</strong>
+                                    <small class="text-muted d-block">Bibit Siklon & Siklon Tropis</small>
+                                    <strong>Bertrand, 90S, 93B, 92W</strong>
                                 </div>
-                                <span class="badge bg-info text-dark rounded-pill">Basah</span>
+                                <span class="badge bg-danger rounded-pill">Pantauan</span>
                             </div>
 
                             <div class="bg-white p-3 rounded-3 border d-flex justify-content-between align-items-center">
                                 <div>
-                                    <small class="text-muted d-block">Sirkulasi Regional</small>
-                                    <strong>Monsun Asia & Shearline</strong>
+                                    <small class="text-muted d-block">Fase Musim</small>
+                                    <strong>Periode Musim Hujan</strong>
                                 </div>
-                                <span class="badge bg-danger rounded-pill">Waspada</span>
+                                <span class="badge bg-info text-dark rounded-pill">Waspada</span>
                             </div>
                         </div>
 
-                        <div class="mt-3 pt-2 border-top d-flex flex-wrap gap-1">
-                            <a href="#berita-hujan" class="btn btn-outline-dark btn-sm rounded-pill">Hujan & Banjir</a>
-                            <a href="#berita-angin" class="btn btn-outline-dark btn-sm rounded-pill">Angin Kencang</a>
-                            <a href="#berita-maritim" class="btn btn-outline-dark btn-sm rounded-pill">Gelombang & Siklon</a>
-                        </div>
+                        <p class="small text-muted mb-0 mt-3 pt-2 border-top">
+                            Klik pada kartu berita di bawah untuk membuka sumber artikel lengkap.
+                        </p>
                     </div>
                 </div>
             </section>
 
-            <!-- 2. PORTAL BERITA CUACA TERKINI OTOMATIS (Grid 3 Kolom Ala MSN Cuaca) -->
+            <!-- 2. PORTAL BERITA CUACA BERKELOMPOK (Grid 3 Kolom Ala MSN Cuaca) -->
 
-            <!-- KELOMPOK 1: HUJAN EKSTREM & BANJIR -->
-            <section id="berita-hujan" class="mb-5">
+            <!-- KELOMPOK 1: HUJAN EKSTREM, BANJIR & TANAH LONGSOR -->
+            <section class="mb-5">
                 <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
                     <div>
                         <h4 class="fw-bold mb-0">1. Berita Hujan Ekstrem, Banjir & Tanah Longsor</h4>
-                        <small class="text-muted">Pemicu utama: Aktivitas MJO fase basah, gelombang Rossby, & konvergensi lokal</small>
+                        <small class="text-muted">Dipicu periode musim hujan, aktivitas MJO, gelombang Rossby Ekuatorial, dan konvergensi lokal</small>
                     </div>
-                    <span class="badge bg-primary rounded-pill px-3 py-2">Otomatis RSS</span>
+                    <span class="badge bg-primary rounded-pill px-3 py-2">6 Berita</span>
                 </div>
-                <div class="row g-3" id="container-hujan">
-                    <!-- Diisi otomatis oleh JavaScript -->
-                </div>
+                <div class="row g-3" id="grid-hujan"></div>
             </section>
 
             <!-- KELOMPOK 2: ANGIN KENCANG & PUTING BELIUNG -->
-            <section id="berita-angin" class="mb-5">
+            <section class="mb-5">
                 <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
                     <div>
                         <h4 class="fw-bold mb-0">2. Berita Angin Kencang & Puting Beliung</h4>
-                        <small class="text-muted">Pemicu utama: Pertumbuhan awan Cumulonimbus (downdraft) & gradien tekanan udara</small>
+                        <small class="text-muted">Dipicu masa peralihan cuaca, pertumbuhan awan Cumulonimbus (downdraft), dan hujan es</small>
                     </div>
-                    <span class="badge bg-warning text-dark rounded-pill px-3 py-2">Otomatis RSS</span>
+                    <span class="badge bg-warning text-dark rounded-pill px-3 py-2">5 Berita</span>
                 </div>
-                <div class="row g-3" id="container-angin">
-                    <!-- Diisi otomatis oleh JavaScript -->
-                </div>
+                <div class="row g-3" id="grid-angin"></div>
             </section>
 
-            <!-- KELOMPOK 3: GELOMBANG TINGGI & SIKLON TROPIS -->
-            <section id="berita-maritim" class="mb-5">
+            <!-- KELOMPOK 3: GELOMBANG TINGGI, ROB & SIRKULASI SIKLONIK -->
+            <section class="mb-5">
                 <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
                     <div>
                         <h4 class="fw-bold mb-0">3. Berita Gelombang Tinggi, Rob & Sirkulasi Siklonik</h4>
-                        <small class="text-muted">Pemicu utama: Bibit siklon tropis, swell Samudra Hindia, & monsun baratan</small>
+                        <small class="text-muted">Dipicu Siklon Tropis Bertrand serta Bibit Siklon 90S, 93B, dan 92W</small>
                     </div>
-                    <span class="badge bg-danger rounded-pill px-3 py-2">Otomatis RSS</span>
+                    <span class="badge bg-danger rounded-pill px-3 py-2">3 Berita</span>
                 </div>
-                <div class="row g-3" id="container-maritim">
-                    <!-- Diisi otomatis oleh JavaScript -->
-                </div>
+                <div class="row g-3" id="grid-maritim"></div>
             </section>
 
         </main>
@@ -202,11 +199,175 @@
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <script src="js/script.js"></script>
 
-        <!-- Script Grafik Tajam + Penarik Berita RSS Otomatis -->
         <script>
-            // ==========================================
-            // A. INISIALISASI GRAFIK CHART.JS (RESOLUSI TAJAM)
-            // ==========================================
+            // ==========================================================
+            // 1. DATA BERITA TERKURASI (Sesuai Link Pilihanmu)
+            // ==========================================================
+            const daftarBerita = {
+                hujan: [
+                    {
+                        sumber: 'Kompas • Cuaca Sepekan',
+                        tanggal: '08 Des 2026',
+                        judul: 'BMKG Prakirakan Banyak Wilayah Berpotensi Hujan Lebat hingga 14 Desember',
+                        ringkasan: 'Dinamika atmosfer skala regional meningkatkan pertumbuhan awan konvektif dan potensi hujan lebat di sejumlah provinsi.',
+                        gambar: 'img/hujan_1.jpg',
+                        link: 'https://www.kompas.com/tren/read/2026/12/08/173000965/bmkg-prakirakan-banyak-wilayah-berpotensi-hujan-lebat-hingga-14-desember'
+                    },
+                    {
+                        sumber: 'BMKG • Prospek Cuaca',
+                        tanggal: '08 Des 2026',
+                        judul: 'Prakiraan Cuaca Indonesia Sepekan Periode 8–14 Desember 2026',
+                        ringkasan: 'Indonesia memasuki periode musim hujan sehingga kesiapsiagaan menghadapi potensi cuaca ekstrem perlu ditingkatkan.',
+                        gambar: 'img/hujan_2.jpg',
+                        link: 'https://www.bmkg.go.id/cuaca/potensi-hujan-sepekan/prakiraan-cuaca-indonesia-sepekan-periode-8-14-desember-2026-indonesia-memasuki-periode-musim-hujan-kesiapsiagaan-hadapi-cuaca-perlu-ditingkatkan'
+                    },
+                    {
+                        sumber: 'Banten TV • Dinamika Atmosfer',
+                        tanggal: 'Desember 2026',
+                        judul: 'MJO dan Gelombang Rossby Picu Potensi Hujan Lebat, Ini Wilayah Waspada',
+                        ringkasan: 'Interaksi MJO fase basah dan gelombang Rossby Ekuatorial memperkuat suplai uap air dan pembentukan awan hujan.',
+                        gambar: 'img/hujan_3.jpg',
+                        link: 'https://bantentv.com/berita/mjo-dan-gelombang-rossby-picu-potensi-hujan-lebat-ini-wilayah-yang-perlu-waspada/'
+                    },
+                    {
+                        sumber: 'Antara • Info Bencana',
+                        tanggal: 'Desember 2026',
+                        judul: 'BNPB: 19 Kejadian Bencana Baru Didominasi Banjir Selama Akhir Pekan',
+                        ringkasan: 'Curah hujan intensitas tinggi memicu luapan sungai dan genangan banjir di berbagai wilayah Indonesia.',
+                        gambar: 'img/hujan_4.jpg',
+                        link: 'https://www.antaranews.com/berita/5904735/bnpb-19-kejadian-bencana-baru-didominasi-banjir-selama-akhir-pekan'
+                    },
+                    {
+                        sumber: 'Lentera Today • Gerakan Tanah',
+                        tanggal: 'Desember 2026',
+                        judul: 'Sebanyak 505 Kecamatan di Jabar Berpotensi Terjadi Gerakan Tanah',
+                        ringkasan: 'Akumulasi curah hujan tinggi pada Desember 2026 meningkatkan kerentanan tanah longsor di wilayah perbukitan Jawa Barat.',
+                        gambar: 'img/hujan_5.jpg',
+                        link: 'https://lenteratoday.com/post/item/241798/Sebanyak-505-Kecamatan-di-Jabar-Berpotensi-Terjadi-Gerakan-Tanah-pada-Desember-2026'
+                    },
+                    {
+                        sumber: 'BPBA Aceh • Banjir & Longsor',
+                        tanggal: 'Desember 2026',
+                        judul: 'Banjir dan Tanah Longsor Terjadi di Aceh Tengah, Jalan Nasional Sempat Lumpuh',
+                        ringkasan: 'Hujan lebat memicu longsoran material tebing yang menutup akses Jalan Nasional Takengon–Blangkejeren.',
+                        gambar: 'img/hujan_6.jpg',
+                        link: 'https://bpba.acehprov.go.id/berita/kategori/bencana/banjir-dan-tanah-longsor-terjadi-di-aceh-tengah-jalan-nasional-takengonblangkejeren-sempat-lumpuh-total'
+                    }
+                ],
+                angin: [
+                    {
+                        sumber: 'Disway Muria • Blora',
+                        tanggal: 'Desember 2026',
+                        judul: 'Awal Desember Sudah 4 Kali Pohon Tumbang di Blora, BPBD Minta Warga Waspada',
+                        ringkasan: 'Hujan lebat disertai hembusan angin kencang berulang kali menumbangkan pohon dan mengganggu akses transportasi di Blora.',
+                        gambar: 'img/angin_1.jpg',
+                        link: 'https://jateng.disway.id/disway-muria/read/727082/awal-desember-sudah-4-kali-pohon-tumbang-di-blora-bpbd-minta-warga-waspada'
+                    },
+                    {
+                        sumber: 'Lingkar Jateng • Pancaroba',
+                        tanggal: 'Desember 2026',
+                        judul: '18 Pohon Tumbang Terjadi di Blora Selama Pancaroba, Masyarakat Diminta Waspada',
+                        ringkasan: 'Labilitas atmosfer tinggi memicu pertumbuhan awan Cumulonimbus yang menghasilkan embusan downdraft kuat.',
+                        gambar: 'img/angin_2.jpg',
+                        link: 'https://lingkarjateng.id/18-pohon-tumbang-terjadi-di-blora-selama-pancaroba-masyarakat-diminta-waspada/'
+                    },
+                    {
+                        sumber: 'Surya Indonesia • Puting Beliung',
+                        tanggal: '09 Des 2026',
+                        judul: 'Angin Puting Beliung Terjang Gunungsari, Atap Rumah Warga Beterbangan',
+                        ringkasan: 'Pusaran angin konvektif berdurasi singkat merusak bagian atap permukiman warga saat cuaca ekstrem melanda.',
+                        gambar: 'img/angin_3.jpg',
+                        link: 'https://suryaindonesia.net/2026/12/09/angin-puting-beliung-terjang-gunungsari-atap-rumah-warga-beterbangan/'
+                    },
+                    {
+                        sumber: 'Jatimnesia • Ponorogo',
+                        tanggal: 'Desember 2026',
+                        judul: 'Puting Beliung Rusak Puluhan Rumah Warga Ponorogo',
+                        ringkasan: 'Pemanasan permukaan kuat memicu arus naik (updraft) dan pusaran angin kencang yang merusak bangunan warga.',
+                        gambar: 'img/angin_4.jpg',
+                        link: 'https://jatimnesia.com/puting-beliung-rusak-puluhan-rumah-warga-ponorogo/'
+                    },
+                    {
+                        sumber: 'Liputan6 • Hujan Es & Angin',
+                        tanggal: 'Desember 2026',
+                        judul: 'Dampak Terjangan Hujan Es dan Angin Kencang di Malang',
+                        ringkasan: 'Awan Cumulonimbus dengan puncak sangat dingin memicu fenomena hujan es (hail) disertai angin kencang lokal.',
+                        gambar: 'img/angin_5.jpg',
+                        link: 'https://www.liputan6.com/regional/read/8350960/dampak-terjangan-hujan-es-dan-angin-kencang-di-malang'
+                    }
+                ],
+                maritim: [
+                    {
+                        sumber: 'Detik Jateng • Gelombang Tinggi',
+                        tanggal: 'Desember 2026',
+                        judul: 'Waspada Gelombang Tinggi 2,5 Meter di Laut Selatan Jateng hingga 11 Desember',
+                        ringkasan: 'Pola angin dan sirkulasi di Samudra Hindia membangkitkan gelombang tinggi di perairan selatan Jawa Tengah.',
+                        gambar: 'img/laut_1.jpg',
+                        link: 'https://www.detik.com/jateng/berita/d-8787535/waspada-gelombang-tinggi-2-5-meter-di-laut-selatan-jateng-hingga-11-desember'
+                    },
+                    {
+                        sumber: 'Kompas TV • Bibit Siklon',
+                        tanggal: '04 Des 2026',
+                        judul: 'Bibit Siklon Tropis 90S dan 93B Berdampak Hujan Lebat dan Gelombang Tinggi',
+                        ringkasan: 'Keberadaan dua bibit siklon tropis memicu belokan angin serta peningkatan tinggi gelombang di perairan Indonesia.',
+                        gambar: 'img/laut_2.jpg',
+                        link: 'https://www.kompas.tv/info-publik/705695/bibit-siklon-tropis-90s-dan-93b-berdampak-hujan-lebat-dan-gelombang-tinggi-hingga-4-desember-2026'
+                    },
+                    {
+                        sumber: 'Radar Jogja • Siklon Tropis',
+                        tanggal: '06 Des 2026',
+                        judul: 'BMKG Pantau Siklon Tropis Bertrand dan Bibit 92W, Simak Dampaknya',
+                        ringkasan: 'Sistem tekanan rendah di sekitar perairan Indonesia memberikan dampak tidak langsung berupa gelombang tinggi dan hujan.',
+                        gambar: 'img/laut_3.jpg',
+                        link: 'https://radarjogja.jawapos.com/nusantara/2612060015/bmkg-pantau-siklon-tropis-bertrand-dan-bibit-92w-simak-pergerakannya-bagi-cuaca-indonesia'
+                    }
+                ]
+            };
+
+            // ==========================================================
+            // 2. RENDER KARTU BERITA KE GRID (3 KOLOM PER BARIS)
+            // ==========================================================
+            function renderGrid(gridId, listData, warnaTeks, labelPlaceholder, kataKunci = '') {
+                const container = document.getElementById(gridId);
+                container.innerHTML = '';
+
+                const filtered = listData.filter(item =>
+                    item.judul.toLowerCase().includes(kataKunci) ||
+                    item.ringkasan.toLowerCase().includes(kataKunci) ||
+                    item.sumber.toLowerCase().includes(kataKunci)
+                );
+
+                filtered.forEach(item => {
+                    container.innerHTML += `
+                        <div class="col-md-4">
+                            <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark d-block h-100">
+                                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden kartu-berita">
+                                    <img src="${item.gambar}" onerror="this.src='https://placehold.co/600x320/1e293b/ffffff?text=${encodeURIComponent(labelPlaceholder)}'" class="card-img-top object-fit-cover" style="height: 170px;" alt="${item.judul}">
+                                    <div class="card-body d-flex flex-column p-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <small class="${warnaTeks} fw-semibold">${item.sumber}</small>
+                                            <small class="text-muted">${item.tanggal}</small>
+                                        </div>
+                                        <h6 class="card-title fw-bold mb-2">${item.judul}</h6>
+                                        <p class="card-text text-secondary small mb-0">${item.ringkasan}</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    `;
+                });
+            }
+
+            function tampilkanSemua(kataKunci = '') {
+                const q = kataKunci.toLowerCase().trim();
+                renderGrid('grid-hujan', daftarBerita.hujan, 'text-primary', 'Hujan Ekstrem & Banjir', q);
+                renderGrid('grid-angin', daftarBerita.angin, 'text-warning-emphasis', 'Angin Kencang & Puting Beliung', q);
+                renderGrid('grid-maritim', daftarBerita.maritim, 'text-danger', 'Gelombang Tinggi & Siklon', q);
+            }
+
+            // ==========================================================
+            // 3. GRAFIK CHART.JS (RESOLUSI TAJAM)
+            // ==========================================================
             const ctx = document.getElementById('grafikFenomena').getContext('2d');
             new Chart(ctx, {
                 type: 'bar',
@@ -236,7 +397,7 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    devicePixelRatio: 2, // Membuat grafik tajam di semua layar
+                    devicePixelRatio: 2,
                     plugins: {
                         legend: { position: 'bottom' }
                     },
@@ -249,182 +410,9 @@
                 }
             });
 
-            // ==========================================
-            // B. PENARIK BERITA OTOMATIS (RSS KE JSON)
-            // ==========================================
-            // Foto atmosfer relevan dari Unsplash sebagai cadangan jika RSS tidak menyertakan thumbnail
-            const fotoCadangan = {
-                hujan: [
-                    'https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=600&q=80',
-                    'https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=600&q=80',
-                    'https://images.unsplash.com/photo-1428592953211-077101b2021b?auto=format&fit=crop&w=600&q=80'
-                ],
-                angin: [
-                    'https://images.unsplash.com/photo-1527482797697-8795b05a13fe?auto=format&fit=crop&w=600&q=80',
-                    'https://images.unsplash.com/photo-1509803874385-db7c23652552?auto=format&fit=crop&w=600&q=80',
-                    'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=600&q=80'
-                ],
-                maritim: [
-                    'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=600&q=80',
-                    'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=600&q=80',
-                    'https://images.unsplash.com/photo-1439405326854-014607f694d7?auto=format&fit=crop&w=600&q=80'
-                ]
-            };
-
-            // Data cadangan jika API RSS sedang limit/offline saat demo
-            const beritaFallback = {
-                hujan: [
-                    {
-                        title: 'Peringatan Dini Cuaca Ekstrem: Potensi Hujan Lebat Disertai Kilat di Jawa Barat',
-                        pubDate: 'Desember 2026',
-                        author: 'BMKG',
-                        link: 'https://www.bmkg.go.id/cuaca/peringatan-dini-cuaca.bmkg',
-                        description: 'Aktivitas MJO fase basah dan konvergensi lokal memicu pertumbuhan awan Cumulonimbus di wilayah Jawa Barat.'
-                    },
-                    {
-                        title: 'Intensitas Curah Hujan Tinggi Picu Banjir & Longsor di Sejumlah Wilayah Sumatra',
-                        pubDate: 'Desember 2026',
-                        author: 'BNPB',
-                        link: 'https://bnpb.go.id/berita',
-                        description: 'Interaksi gelombang Rossby Ekuatorial dan efek orografis meningkatkan durasi hujan di pesisir barat.'
-                    },
-                    {
-                        title: 'Analisis Dinamika Atmosfer: Daerah Belokan Angin Perkuat Hujan di Jawa Tengah',
-                        pubDate: 'Desember 2026',
-                        author: 'BMKG Meteorologi',
-                        link: 'https://www.bmkg.go.id',
-                        description: 'Shearline di atas Laut Jawa hingga Pulau Jawa memperlambat aliran massa udara dan memicu hujan lebat.'
-                    }
-                ],
-                angin: [
-                    {
-                        title: 'Angin Kencang & Hujan Lebat Tumbangkan Pohon dan Ganggu Transportasi di Blora',
-                        pubDate: '01 Des 2026',
-                        author: 'BPBD Jateng',
-                        link: 'https://www.bmkg.go.id',
-                        description: 'Hembusan downdraft kuat dari sel awan badai konvektif memicu angin kencang berdurasi singkat.'
-                    },
-                    {
-                        title: 'Waspada Angin Puting Beliung Saat Masa Peralihan Cuaca Siang Menuju Sore',
-                        pubDate: 'Desember 2026',
-                        author: 'BMKG',
-                        link: 'https://www.bmkg.go.id',
-                        description: 'Pemanasan permukaan kuat menciptakan labilitas atmosfer tinggi dan pusaran angin skala lokal.'
-                    },
-                    {
-                        title: 'Kecepatan Angin Meningkat di Perairan Selatan & Nusa Tenggara Akibat Gradien Tekanan',
-                        pubDate: 'Desember 2026',
-                        author: 'BMKG Maritim',
-                        link: 'https://maritim.bmkg.go.id',
-                        description: 'Perbedaan tekanan udara tajam antara belahan bumi utara dan selatan memicu angin permukaan kencang.'
-                    }
-                ],
-                maritim: [
-                    {
-                        title: 'Peringatan Dini Gelombang Tinggi 2.5 - 4.0 Meter di Samudra Hindia Selatan Jawa',
-                        pubDate: 'Desember 2026',
-                        author: 'BMKG Maritim',
-                        link: 'https://maritim.bmkg.go.id',
-                        description: 'Sirkulasi siklonik di Samudra Hindia membangkitkan gelombang alun (swell) menuju pesisir selatan.'
-                    },
-                    {
-                        title: 'Waspada Banjir Pesisir (Rob) di Wilayah Pantura Jawa Saat Fase Pasang Maksimum',
-                        pubDate: 'Desember 2026',
-                        author: 'BMKG Maritim',
-                        link: 'https://maritim.bmkg.go.id',
-                        description: 'Kombinasi pasang astronomis dan dorongan angin monsun baratan memperluas genangan di pesisir.'
-                    },
-                    {
-                        title: 'TCWC Jakarta Pantau Sirkulasi Siklonik di Samudra Hindia Barat Daya Sumatra',
-                        pubDate: 'Desember 2026',
-                        author: 'TCWC BMKG',
-                        link: 'https://tropicalcyclone.bmkg.go.id',
-                        description: 'Pusat tekanan rendah memberikan dampak tidak langsung berupa peningkatan hujan dan angin kencang.'
-                    }
-                ]
-            };
-
-            function bersihkanTeks(html) {
-                const div = document.createElement('div');
-                div.innerHTML = html || '';
-                const teks = div.textContent || div.innerText || '';
-                return teks.length > 115 ? teks.substring(0, 115) + '...' : teks;
-            }
-
-            function formatTanggal(tglStr) {
-                if (!tglStr) return 'Terkini';
-                const d = new Date(tglStr);
-                if (isNaN(d.getTime())) return tglStr;
-                return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
-            }
-
-            function renderKartuBerita(containerId, items, kategoriKey, warnaBadge) {
-                const container = document.getElementById(containerId);
-                container.innerHTML = '';
-
-                items.slice(0, 3).forEach((item, index) => {
-                    const gambar = (item.thumbnail && item.thumbnail.startsWith('http'))
-                        ? item.thumbnail
-                        : fotoCadangan[kategoriKey][index % 3];
-
-                    const sumber = item.author || 'Portal Cuaca';
-                    const ringkasan = bersihkanTeks(item.description) || 'Klik untuk membaca laporan lengkap kejadian cuaca dan analisis terkait.';
-
-                    container.innerHTML += `
-                        <div class="col-md-4">
-                            <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark">
-                                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
-                                    <img src="${gambar}" onerror="this.src='${fotoCadangan[kategoriKey][0]}'" class="card-img-top object-fit-cover" style="height: 165px;" alt="Thumbnail Berita">
-                                    <div class="card-body d-flex flex-column p-3">
-                                        <div class="d-flex justify-content-between align-items-center mb-1">
-                                            <small class="${warnaBadge} fw-semibold text-truncate" style="max-width: 65%;">${sumber}</small>
-                                            <small class="text-muted">${formatTanggal(item.pubDate)}</small>
-                                        </div>
-                                        <h6 class="card-title fw-bold mb-2">${item.title}</h6>
-                                        <p class="card-text text-secondary small mb-3 flex-grow-1">${ringkasan}</p>
-                                        <span class="text-primary small fw-semibold">Baca berita asli ↗</span>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                    `;
-                });
-            }
-
-            async function ambilBeritaRSS(query, containerId, kategoriKey, warnaBadge) {
-                const container = document.getElementById(containerId);
-                container.innerHTML = `<div class="col-12 text-muted small py-3">Memuat berita terkini secara otomatis...</div>`;
-
-                const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=id&gl=ID&ceid=ID:id`;
-                const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
-
-                try {
-                    const response = await fetch(apiUrl);
-                    const data = await response.json();
-
-                    if (data.status === 'ok' && data.items && data.items.length > 0) {
-                        renderKartuBerita(containerId, data.items, kategoriKey, warnaBadge);
-                    } else {
-                        throw new Error('Data RSS kosong');
-                    }
-                } catch (err) {
-                    // Jika RSS gagal/limit, otomatis tampilkan berita cadangan agar halaman tetap penuh
-                    renderKartuBerita(containerId, beritaFallback[kategoriKey], kategoriKey, warnaBadge);
-                    document.getElementById('statusFeedBadge').innerText = 'Arsip Terkurasi';
-                }
-            }
-
-            function muatSemuaBerita() {
-                const tambahanKata = document.getElementById('searchBeritaInput').value.trim();
-                const suffix = tambahanKata ? ` ${tambahanKata}` : '';
-
-                ambilBeritaRSS(`BMKG hujan lebat banjir${suffix}`, 'container-hujan', 'hujan', 'text-primary');
-                ambilBeritaRSS(`BMKG angin kencang puting beliung${suffix}`, 'container-angin', 'angin', 'text-warning-emphasis');
-                ambilBeritaRSS(`BMKG gelombang tinggi siklon rob${suffix}`, 'container-maritim', 'maritim', 'text-danger');
-            }
-
-            // Jalankan otomatis saat halaman dibuka
-            document.addEventListener('DOMContentLoaded', muatSemuaBerita);
+            // Jalankan saat halaman terbuka & saat mengetik di kotak pencarian navbar
+            document.addEventListener('DOMContentLoaded', () => tampilkanSemua());
+            document.getElementById('filterInput').addEventListener('input', (e) => tampilkanSemua(e.target.value));
         </script>
     </body>
 </html>
