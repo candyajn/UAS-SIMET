@@ -3,19 +3,19 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Meteorologist Web- SIMET</title>
-        <!-- css bootstrap -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
-        <!-- css milik sendiri -->
+        <title>Fenomena Terkini - Meteorologist Web SIMET</title>
+        <!-- CSS Bootstrap 5.3 (Wajib agar grid 3 kolom & card jalan rapi) -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- CSS Milik Kelompok -->
         <link rel="stylesheet" href="css/style.css">
     </head>
 
     <body>
-        <!-- Header & Navigation Bar start-->
+        <!-- Header & Navigation Bar start -->
         <header class="container py-3 d-flex align-items-center justify-content-between gap-3">
             <nav class="navbar xl:navbar-expand rounded-pill px-3 px-md-4 py-2 flex-grow-1 custom-navbar-pill">
                 <div class="container-fluid px-0 d-flex align-items-center justify-content-between gap-3">
-                <!-- logo -->
+                    <!-- logo -->
                     <a class="navbar-brand d-flex align-items-center gap-2 gap-md-3 py-0" href="index.html">
                         <img src="img/logo.png" alt="Logo" width="40" height="40" class="d-inline-block align-text-top">
                         <div class="d-flex flex-column lh-1">
@@ -25,23 +25,23 @@
                     </a>
 
                     <!-- agar bisa buka di hp -->
-                    <button class="navbar-toggler border-0" type="button" 
-                    data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-label="Buka navigasi">
+                    <button class="navbar-toggler border-0" type="button" data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-label="Buka navigasi">
                         <span class="navbar-toggler-icon"></span>
                     </button>
+
                     <dialog id="navDrawer" class="xl:drawer drawer-end" aria-label="Navigasi">
                         <div class="drawer-header border-bottom">
                             <h5 class="drawer-title fw-bold">Navigasi</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Tutup"></button>
                         </div>
-                        
+
                         <div class="drawer-body justify-content-between align-items-xl-center gap-3">
                             <!-- menu navbar -->
                             <div class="navbar-nav gap-3 w-100 justify-content-evenly">
-                                <a class="nav-link custom-nav-btn active" aria-current="page" href="index.html">Beranda</a>
+                                <a class="nav-link custom-nav-btn" href="index.html">Beranda</a>
                                 <a class="nav-link custom-nav-btn" href="LibraryData.html">Library data</a>
                                 <a class="nav-link custom-nav-btn" href="CuacaTerkini.html">Cuaca terkini</a>
-                                <a class="nav-link custom-nav-btn" href="FenomenaTerkini.html">Fenomena Terkini</a>
+                                <a class="nav-link custom-nav-btn active" aria-current="page" href="FenomenaTerkini.html">Fenomena Terkini</a>
                                 <a class="nav-link custom-nav-btn" href="TentangKami.html">Tentang Kami</a>
                             </div>
                             <form class="d-flex align-items-center custom-search-box" role="search">
@@ -57,251 +57,357 @@
                 </div>
             </nav>
 
-            <a href="Daftar.html" class="btn custom-btn-daftar fw-bold flex-shrink-0">Daftar</a>
+            <a href="daftar.html" class="btn custom-btn-daftar fw-bold flex-shrink-0">Daftar</a>
         </header>
 
         <!-- live fenomena terkini -->
         <div class="container">
             <div class="d-flex align-items-center bg-1 border rounded-pill overflow-hidden py-2 px-3">
-                
-                <!-- Label Kiri (Diam) -->
                 <span class="badge bg-danger rounded-pill me-3 px-3 py-2 flex-shrink-0">
                     Latest news
                 </span>
-
-                <!-- Area Teks Berjalan -->
                 <div class="ticker-wrapper flex-grow-1 overflow-hidden">
                     <div class="ticker-move">
                         <span class="ticker-item">
                             <span class="dot-indicator"></span>
-                            Telah terjadi <strong>Angin Kencang, Hujan Lebat, Pohon Tumbang, Gangguan Transportasi</strong> di Kabupaten Blora, Jawa Tengah pada 01 Des 2026 16:15 WIB (sore) 
+                            Telah terjadi <strong>Angin Kencang, Hujan Lebat, Pohon Tumbang, Gangguan Transportasi</strong> di Kabupaten Blora, Jawa Tengah pada 01 Des 2026 16:15 WIB (sore)
                             <a href="CuacaTerkini.html" class="ms-2 text-decoration-none fw-semibold">Selengkapnya</a>
                         </span>
                     </div>
                 </div>
-
             </div>
         </div>
         <!-- Header & Navigation Bar end -->
-        
+
         <!-- content start -->
         <main class="container my-4">
-        
-            <!-- 1. Header Halaman & Navigasi Jenis Kejadian -->
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 pb-3 mb-4 border-bottom">
-                <div>
-                    <h2 class="fw-bold mb-1">Arsip Berita & Kejadian Fenomena Cuaca Ekstrem</h2>
-                    <p class="text-muted mb-0">Himpunan peristiwa hidrometeorologi di Indonesia berdasarkan jenis fenomena dan pemicu atmosfernya</p>
-                </div>
-                <!-- Tombol Lompat Kategori -->
-                <div class="d-flex flex-wrap gap-2">
-                    <a href="#kategori-hujan" class="btn btn-outline-primary btn-sm rounded-pill px-3">Hujan Ekstrem & Banjir</a>
-                    <a href="#kategori-angin" class="btn btn-outline-primary btn-sm rounded-pill px-3">Angin Kencang & Puting Beliung</a>
-                    <a href="#kategori-maritim" class="btn btn-outline-primary btn-sm rounded-pill px-3">Gelombang Tinggi & Siklon</a>
-                </div>
-            </div>
-        
-            <!-- 2. Sorotan Kejadian Utama (Nyambung dengan Ticker Latest News) -->
-            <section class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5 bg-light">
-                <div class="row g-0 align-items-center">
-                    <div class="col-lg-6">
-                        <img src="img/sorotan_blora.jpg" onerror="this.src='https://placehold.co/800x450/1e293b/ffffff?text=Dokumentasi+Kejadian+Cuaca+Ekstrem'" class="img-fluid w-100 h-100 object-fit-cover" style="min-height: 280px;" alt="Kejadian Cuaca Ekstrem">
+
+            <!-- 1. PANEL GRAFIK & RINGKASAN DINAMIKA ATMOSFER (Ala MSN Cuaca + Syarat Chart.js UAS) -->
+            <section class="row g-4 mb-5 align-items-stretch">
+                <!-- Kolom Kiri: Grafik Tren Kejadian & Indeks Fenomena -->
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-0">Tren Frekuensi Kejadian Cuaca Ekstrem & Indeks MJO</h5>
+                                <small class="text-muted">Rekapitulasi Kejadian Hidrometeorologi di Indonesia (Jul – Des 2026)</small>
+                            </div>
+                            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">Monitor Fenomena</span>
+                        </div>
+                        <div style="height: 240px;">
+                            <canvas id="grafikFenomena"></canvas>
+                        </div>
                     </div>
-                    <div class="col-lg-6 p-4 p-md-5">
-                        <div class="d-flex align-items-center gap-2 mb-2">
-                            <span class="badge bg-danger rounded-pill px-3 py-2">Sorotan Kejadian</span>
-                            <small class="text-muted">01 Des 2026 • Kab. Blora, Jawa Tengah</small>
+                </div>
+
+                <!-- Kolom Kanan: Ringkasan Status Fenomena Aktif -->
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-light d-flex flex-column justify-content-between">
+                        <div>
+                            <h5 class="fw-bold mb-1">Status Dinamika Atmosfer</h5>
+                            <small class="text-muted d-block mb-3">Update Mingguan • Desember 2026</small>
+
+                            <div class="bg-white p-3 rounded-3 border mb-2 d-flex justify-content-between align-items-center">
+                                <div>
+                                    <small class="text-muted d-block">MJO (Intraseasonal)</small>
+                                    <strong>Fase 4–5 (Benua Maritim)</strong>
+                                </div>
+                                <span class="badge bg-success rounded-pill">Aktif</span>
+                            </div>
+
+                            <div class="bg-white p-3 rounded-3 border mb-2 d-flex justify-content-between align-items-center">
+                                <div>
+                                    <small class="text-muted d-block">ENSO (Niño 3.4)</small>
+                                    <strong>-0.6 °C (La Niña Lemah)</strong>
+                                </div>
+                                <span class="badge bg-info text-dark rounded-pill">Basah</span>
+                            </div>
+
+                            <div class="bg-white p-3 rounded-3 border d-flex justify-content-between align-items-center">
+                                <div>
+                                    <small class="text-muted d-block">Sirkulasi Regional</small>
+                                    <strong>Monsun Asia & Shearline</strong>
+                                </div>
+                                <span class="badge bg-danger rounded-pill">Waspada</span>
+                            </div>
                         </div>
-                        <h3 class="fw-bold mb-3">Angin Kencang & Hujan Lebat Tumbangkan Pohon dan Ganggu Transportasi di Blora</h3>
-                        <p class="text-secondary mb-3">
-                            Hujan intensitas lebat disertai hembusan angin kencang melanda Kabupaten Blora pada sore hari, mengakibatkan sejumlah pohon tumbang dan menutup akses jalan utama.
-                        </p>
-                        <div class="bg-white p-3 rounded-3 border mb-3 small">
-                            <strong>Analisis Singkat Meteorologi:</strong> Pertumbuhan awan <em>Cumulonimbus</em> intensif dipicu oleh konvergensi massa udara di atas Jawa Tengah yang memperkuat aliran angin turun (<em>downdraft</em>).
+
+                        <div class="mt-3 pt-2 border-top d-flex flex-wrap gap-1">
+                            <a href="#berita-hujan" class="btn btn-outline-dark btn-sm rounded-pill">Hujan & Banjir</a>
+                            <a href="#berita-angin" class="btn btn-outline-dark btn-sm rounded-pill">Angin Kencang</a>
+                            <a href="#berita-maritim" class="btn btn-outline-dark btn-sm rounded-pill">Gelombang & Siklon</a>
                         </div>
-                        <a href="https://www.bmkg.go.id" target="_blank" rel="noopener noreferrer" class="btn btn-primary rounded-pill px-4">
-                            Buka Sumber Berita →
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. PORTAL BERITA CUACA TERKINI BERKELOMPOK (Grid 3 Kolom Ala MSN Cuaca) -->
+
+            <!-- KELOMPOK 1: HUJAN EKSTREM & BANJIR -->
+            <section id="berita-hujan" class="mb-5">
+                <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+                    <h4 class="fw-bold mb-0">Berita Hujan Ekstrem, Banjir & Tanah Longsor</h4>
+                    <span class="badge bg-primary rounded-pill px-3 py-2">3 Berita Terhimpun</span>
+                </div>
+
+                <div class="row g-3">
+                    <!-- Kartu 1 -->
+                    <div class="col-md-4">
+                        <a href="https://www.bmkg.go.id" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark">
+                            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                                <img src="img/hujan1.jpg" onerror="this.src='https://placehold.co/400x200/0f172a/ffffff?text=Berita+Hujan+Lebat+Bandung'" class="card-img-top object-fit-cover" style="height: 165px;" alt="Berita Hujan">
+                                <div class="card-body d-flex flex-column p-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <small class="text-primary fw-semibold">BMKG • Hujan Lebat</small>
+                                        <small class="text-muted">Des 2026</small>
+                                    </div>
+                                    <h6 class="card-title fw-bold mb-2">Hujan Intensitas Tinggi Picu Genangan di Cekungan Bandung</h6>
+                                    <p class="card-text text-secondary small mb-3 flex-grow-1">
+                                        Dipicu konvergensi lokal dan suplai uap air MJO Fase 4 yang memperkuat awan konvektif sore hari.
+                                    </p>
+                                    <span class="text-primary small fw-semibold">Baca selengkapnya ↗</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Kartu 2 -->
+                    <div class="col-md-4">
+                        <a href="https://www.bnpb.go.id" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark">
+                            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                                <img src="img/hujan2.jpg" onerror="this.src='https://placehold.co/400x200/1e3a8a/ffffff?text=Berita+Banjir+Sumatra'" class="card-img-top object-fit-cover" style="height: 165px;" alt="Berita Banjir">
+                                <div class="card-body d-flex flex-column p-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <small class="text-primary fw-semibold">BNPB • Banjir Bandang</small>
+                                        <small class="text-muted">Nov 2026</small>
+                                    </div>
+                                    <h6 class="card-title fw-bold mb-2">Banjir & Longsor Landa Pesisir Barat Sumatra Akibat Hujan Persisten</h6>
+                                    <p class="card-text text-secondary small mb-3 flex-grow-1">
+                                        Interaksi gelombang Rossby Ekuatorial dan topografi Bukit Barisan memicu hujan berdurasi panjang.
+                                    </p>
+                                    <span class="text-primary small fw-semibold">Baca selengkapnya ↗</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Kartu 3 -->
+                    <div class="col-md-4">
+                        <a href="https://www.bmkg.go.id" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark">
+                            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                                <img src="img/hujan3.jpg" onerror="this.src='https://placehold.co/400x200/172554/ffffff?text=Peringatan+Dini+Cuaca+Jawa'" class="card-img-top object-fit-cover" style="height: 165px;" alt="Peringatan Cuaca">
+                                <div class="card-body d-flex flex-column p-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <small class="text-primary fw-semibold">Kompas • Cuaca Ekstrem</small>
+                                        <small class="text-muted">Nov 2026</small>
+                                    </div>
+                                    <h6 class="card-title fw-bold mb-2">Waspada Potensi Hujan Lebat Disertai Kilat di Jawa Tengah & DIY</h6>
+                                    <p class="card-text text-secondary small mb-3 flex-grow-1">
+                                        Daerah belokan angin (shearline) di atas Pulau Jawa memicu pertumbuhan awan Cumulonimbus merata.
+                                    </p>
+                                    <span class="text-primary small fw-semibold">Baca selengkapnya ↗</span>
+                                </div>
+                            </div>
                         </a>
                     </div>
                 </div>
             </section>
-        
-            <!-- 3. KELOMPOK 1: HUJAN EKSTREM & BANJIR -->
-            <section id="kategori-hujan" class="mb-5">
-                <div class="d-flex align-items-center justify-content-between mb-3">
-                    <h4 class="fw-bold mb-0">1. Hujan Ekstrem, Banjir & Tanah Longsor</h4>
-                    <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">Hidrometeorologi Basah</span>
+
+            <!-- KELOMPOK 2: ANGIN KENCANG & PUTING BELIUNG -->
+            <section id="berita-angin" class="mb-5">
+                <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+                    <h4 class="fw-bold mb-0">Berita Angin Kencang & Puting Beliung</h4>
+                    <span class="badge bg-warning text-dark rounded-pill px-3 py-2">3 Berita Terhimpun</span>
                 </div>
-                <div class="row g-4">
-                    <!-- Kartu Berita 1 -->
-                    <div class="col-md-6">
-                        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
-                            <img src="img/berita_hujan1.jpg" onerror="this.src='https://placehold.co/600x300/0f172a/ffffff?text=Foto+Berita+Hujan+Ekstrem'" class="card-img-top object-fit-cover" style="height: 200px;" alt="Berita Hujan">
-                            <div class="card-body d-flex flex-column">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span class="badge bg-primary rounded-pill">Hujan Lebat</span>
-                                    <small class="text-muted">Bandung • Nov 2026</small>
+
+                <div class="row g-3">
+                    <!-- Kartu 1 -->
+                    <div class="col-md-4">
+                        <a href="https://www.bmkg.go.id" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark">
+                            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                                <img src="img/angin1.jpg" onerror="this.src='https://placehold.co/400x200/78350f/ffffff?text=Berita+Angin+Kencang+Blora'" class="card-img-top object-fit-cover" style="height: 165px;" alt="Berita Blora">
+                                <div class="card-body d-flex flex-column p-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <small class="text-warning-emphasis fw-semibold">BPBD • Angin Kencang</small>
+                                        <small class="text-muted">01 Des 2026</small>
+                                    </div>
+                                    <h6 class="card-title fw-bold mb-2">Angin Kencang & Hujan Lebat Tumbangkan Pohon di Kab. Blora</h6>
+                                    <p class="card-text text-secondary small mb-3 flex-grow-1">
+                                        Hembusan downdraft kuat dari awan badai konvektif sore hari menyebabkan gangguan transportasi lokal.
+                                    </p>
+                                    <span class="text-primary small fw-semibold">Baca selengkapnya ↗</span>
                                 </div>
-                                <h5 class="card-title fw-bold">Curah Hujan Tinggi Picu Genangan di Sejumlah Titik Cekungan Bandung</h5>
-                                <p class="card-text text-secondary small">
-                                    Hujan berdurasi lebih dari 3 jam mengguyur kawasan Bandung Raya sehingga memicu luapan drainase di beberapa ruas jalan utama.
-                                </p>
-                                <p class="small bg-light p-2 rounded border-start border-3 border-primary mb-3">
-                                    <strong>Pemicu:</strong> Aktivitas MJO fase basah dan efek orografis pegunungan Bandung.
-                                </p>
-                                <a href="https://www.bmkg.go.id" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm rounded-pill mt-auto align-self-start px-3">
-                                    Baca Berita Asli ↗
-                                </a>
                             </div>
-                        </div>
+                        </a>
                     </div>
-        
-                    <!-- Kartu Berita 2 -->
-                    <div class="col-md-6">
-                        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
-                            <img src="img/berita_hujan2.jpg" onerror="this.src='https://placehold.co/600x300/1e3a8a/ffffff?text=Foto+Berita+Banjir+Bandang'" class="card-img-top object-fit-cover" style="height: 200px;" alt="Berita Banjir">
-                            <div class="card-body d-flex flex-column">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span class="badge bg-primary rounded-pill">Banjir & Longsor</span>
-                                    <small class="text-muted">Sumatra Barat • Nov 2026</small>
+
+                    <!-- Kartu 2 -->
+                    <div class="col-md-4">
+                        <a href="https://www.bnpb.go.id" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark">
+                            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                                <img src="img/angin2.jpg" onerror="this.src='https://placehold.co/400x200/92400e/ffffff?text=Berita+Puting+Beliung+Jatim'" class="card-img-top object-fit-cover" style="height: 165px;" alt="Puting Beliung">
+                                <div class="card-body d-flex flex-column p-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <small class="text-warning-emphasis fw-semibold">Detik • Puting Beliung</small>
+                                        <small class="text-muted">Nov 2026</small>
+                                    </div>
+                                    <h6 class="card-title fw-bold mb-2">Puting Beliung Terjang Permukiman Warga Saat Peralihan Cuaca</h6>
+                                    <p class="card-text text-secondary small mb-3 flex-grow-1">
+                                        Pemanasan permukaan kuat sejak pagi menciptakan labilitas atmosfer tinggi dan pusaran angin lokal.
+                                    </p>
+                                    <span class="text-primary small fw-semibold">Baca selengkapnya ↗</span>
                                 </div>
-                                <h5 class="card-title fw-bold">Peringatan Dini Cuaca Ekstrem & Banjir Bandang di Pesisir Barat Sumatra</h5>
-                                <p class="card-text text-secondary small">
-                                    Intensitas hujan ekstrem di wilayah hulu memicu peningkatan debit sungai dan longsor tebing di jalur lintas provinsi.
-                                </p>
-                                <p class="small bg-light p-2 rounded border-start border-3 border-primary mb-3">
-                                    <strong>Pemicu:</strong> Gelombang Rossby Ekuatorial dan suplai uap air Samudra Hindia.
-                                </p>
-                                <a href="https://www.bnpb.go.id" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm rounded-pill mt-auto align-self-start px-3">
-                                    Baca Berita Asli ↗
-                                </a>
                             </div>
-                        </div>
+                        </a>
                     </div>
-                </div>
-            </section>
-        
-            <!-- 4. KELOMPOK 2: ANGIN KENCANG & PUTING BELIUNG -->
-            <section id="kategori-angin" class="mb-5">
-                <div class="d-flex align-items-center justify-content-between mb-3">
-                    <h4 class="fw-bold mb-0">2. Angin Kencang & Puting Beliung</h4>
-                    <span class="badge bg-warning-subtle text-dark rounded-pill px-3 py-2">Konvektif Lokal</span>
-                </div>
-                <div class="row g-4">
-                    <!-- Kartu Berita 3 -->
-                    <div class="col-md-6">
-                        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
-                            <img src="img/berita_angin1.jpg" onerror="this.src='https://placehold.co/600x300/78350f/ffffff?text=Foto+Berita+Puting+Beliung'" class="card-img-top object-fit-cover" style="height: 200px;" alt="Berita Puting Beliung">
-                            <div class="card-body d-flex flex-column">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span class="badge bg-warning text-dark rounded-pill">Puting Beliung</span>
-                                    <small class="text-muted">Jawa Timur • Nov 2026</small>
+
+                    <!-- Kartu 3 -->
+                    <div class="col-md-4">
+                        <a href="https://www.bmkg.go.id" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark">
+                            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                                <img src="img/angin3.jpg" onerror="this.src='https://placehold.co/400x200/b45309/ffffff?text=Angin+Kencang+NTT'" class="card-img-top object-fit-cover" style="height: 165px;" alt="Angin NTT">
+                                <div class="card-body d-flex flex-column p-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <small class="text-warning-emphasis fw-semibold">Antara • Angin 30 Knot</small>
+                                        <small class="text-muted">Nov 2026</small>
+                                    </div>
+                                    <h6 class="card-title fw-bold mb-2">Kecepatan Angin Capai 30 Knot, Pelayaran di NTT Ditunda Sementara</h6>
+                                    <p class="card-text text-secondary small mb-3 flex-grow-1">
+                                        Gradien tekanan udara tajam antara belahan bumi utara dan selatan memicu angin permukaan kencang.
+                                    </p>
+                                    <span class="text-primary small fw-semibold">Baca selengkapnya ↗</span>
                                 </div>
-                                <h5 class="card-title fw-bold">Angin Puting Beliung Terjang Permukiman Warga Saat Peralihan Siang ke Sore</h5>
-                                <p class="card-text text-secondary small">
-                                    Pusaran angin kencang berdurasi singkat merusak puluhan atap rumah warga sebelum hujan deras turun mengguyur wilayah tersebut.
-                                </p>
-                                <p class="small bg-light p-2 rounded border-start border-3 border-warning mb-3">
-                                    <strong>Pemicu:</strong> Pemanasan permukaan kuat (konveksi lokal) & labilitas atmosfer tinggi.
-                                </p>
-                                <a href="https://www.bmkg.go.id" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm rounded-pill mt-auto align-self-start px-3">
-                                    Baca Berita Asli ↗
-                                </a>
                             </div>
-                        </div>
-                    </div>
-        
-                    <!-- Kartu Berita 4 -->
-                    <div class="col-md-6">
-                        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
-                            <img src="img/berita_angin2.jpg" onerror="this.src='https://placehold.co/600x300/92400e/ffffff?text=Foto+Berita+Angin+Kencang'" class="card-img-top object-fit-cover" style="height: 200px;" alt="Berita Angin Kencang">
-                            <div class="card-body d-flex flex-column">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span class="badge bg-warning text-dark rounded-pill">Angin Kencang</span>
-                                    <small class="text-muted">Nusa Tenggara Timur • Nov 2026</small>
-                                </div>
-                                <h5 class="card-title fw-bold">Kecepatan Angin Capai 30 Knot, Otoritas Pelabuhan Tunda Pelayaran</h5>
-                                <p class="card-text text-secondary small">
-                                    Angin kencang yang bertiup konsisten sejak pagi membuat aktivitas penyeberangan antarpulau dihentikan sementara demi keselamatan.
-                                </p>
-                                <p class="small bg-light p-2 rounded border-start border-3 border-warning mb-3">
-                                    <strong>Pemicu:</strong> Perbedaan gradien tekanan udara yang tajam antara Asia dan Australia.
-                                </p>
-                                <a href="https://www.bmkg.go.id" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm rounded-pill mt-auto align-self-start px-3">
-                                    Baca Berita Asli ↗
-                                </a>
-                            </div>
-                        </div>
+                        </a>
                     </div>
                 </div>
             </section>
-        
-            <!-- 5. KELOMPOK 3: GELOMBANG TINGGI & SIKLON TROPIS -->
-            <section id="kategori-maritim" class="mb-5">
-                <div class="d-flex align-items-center justify-content-between mb-3">
-                    <h4 class="fw-bold mb-0">3. Gelombang Tinggi, Rob & Sirkulasi Siklonik</h4>
-                    <span class="badge bg-danger-subtle text-danger rounded-pill px-3 py-2">Meteorologi Maritim</span>
+
+            <!-- KELOMPOK 3: GELOMBANG TINGGI & SIKLON TROPIS -->
+            <section id="berita-maritim" class="mb-5">
+                <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+                    <h4 class="fw-bold mb-0">Berita Gelombang Tinggi, Rob & Sirkulasi Siklonik</h4>
+                    <span class="badge bg-danger rounded-pill px-3 py-2">3 Berita Terhimpun</span>
                 </div>
-                <div class="row g-4">
-                    <!-- Kartu Berita 5 -->
-                    <div class="col-md-6">
-                        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
-                            <img src="img/berita_laut1.jpg" onerror="this.src='https://placehold.co/600x300/7f1d1d/ffffff?text=Foto+Berita+Gelombang+Tinggi'" class="card-img-top object-fit-cover" style="height: 200px;" alt="Berita Gelombang Tinggi">
-                            <div class="card-body d-flex flex-column">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span class="badge bg-danger rounded-pill">Gelombang Tinggi</span>
-                                    <small class="text-muted">Selatan Jawa • Des 2026</small>
+
+                <div class="row g-3">
+                    <!-- Kartu 1 -->
+                    <div class="col-md-4">
+                        <a href="https://maritim.bmkg.go.id" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark">
+                            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                                <img src="img/laut1.jpg" onerror="this.src='https://placehold.co/400x200/7f1d1d/ffffff?text=Gelombang+Tinggi+Selatan+Jawa'" class="card-img-top object-fit-cover" style="height: 165px;" alt="Gelombang Tinggi">
+                                <div class="card-body d-flex flex-column p-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <small class="text-danger fw-semibold">BMKG Maritim • Gelombang 4m</small>
+                                        <small class="text-muted">Des 2026</small>
+                                    </div>
+                                    <h6 class="card-title fw-bold mb-2">Gelombang Tinggi 4 Meter Hantam Pesisir Selatan Jawa Barat</h6>
+                                    <p class="card-text text-secondary small mb-3 flex-grow-1">
+                                        Sirkulasi siklonik di Samudra Hindia membangkitkan gelombang alun (swell) menuju perairan selatan Jawa.
+                                    </p>
+                                    <span class="text-primary small fw-semibold">Baca selengkapnya ↗</span>
                                 </div>
-                                <h5 class="card-title fw-bold">Gelombang 4 Meter Hantam Pesisir Selatan Jawa Barat dan Yogyakarta</h5>
-                                <p class="card-text text-secondary small">
-                                    Nelayan diimbau tidak melaut sementara waktu akibat tingginya gelombang laut yang merusak sejumlah perahu dan warung pesisir.
-                                </p>
-                                <p class="small bg-light p-2 rounded border-start border-3 border-danger mb-3">
-                                    <strong>Pemicu:</strong> Sirkulasi siklonik di Samudra Hindia memicu <em>swell</em> (alun) kuat.
-                                </p>
-                                <a href="https://maritim.bmkg.go.id" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm rounded-pill mt-auto align-self-start px-3">
-                                    Baca Berita Asli ↗
-                                </a>
                             </div>
-                        </div>
+                        </a>
                     </div>
-        
-                    <!-- Kartu Berita 6 -->
-                    <div class="col-md-6">
-                        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
-                            <img src="img/berita_laut2.jpg" onerror="this.src='https://placehold.co/600x300/450a0a/ffffff?text=Foto+Berita+Banjir+Rob'" class="card-img-top object-fit-cover" style="height: 200px;" alt="Berita Banjir Rob">
-                            <div class="card-body d-flex flex-column">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span class="badge bg-danger rounded-pill">Banjir Pesisir (Rob)</span>
-                                    <small class="text-muted">Pantura Jawa • Des 2026</small>
+
+                    <!-- Kartu 2 -->
+                    <div class="col-md-4">
+                        <a href="https://maritim.bmkg.go.id" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark">
+                            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                                <img src="img/laut2.jpg" onerror="this.src='https://placehold.co/400x200/991b1b/ffffff?text=Banjir+Rob+Pantura'" class="card-img-top object-fit-cover" style="height: 165px;" alt="Banjir Rob">
+                                <div class="card-body d-flex flex-column p-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <small class="text-danger fw-semibold">Tempo • Banjir Rob</small>
+                                        <small class="text-muted">Des 2026</small>
+                                    </div>
+                                    <h6 class="card-title fw-bold mb-2">Banjir Rob Rendam Kawasan Pelabuhan Pesisir Utara Jawa</h6>
+                                    <p class="card-text text-secondary small mb-3 flex-grow-1">
+                                        Kombinasi fase pasang maksimum dan dorongan angin monsun baratan memperluas genangan pesisir.
+                                    </p>
+                                    <span class="text-primary small fw-semibold">Baca selengkapnya ↗</span>
                                 </div>
-                                <h5 class="card-title fw-bold">Banjir Rob Rendam Kawasan Pelabuhan dan Permukiman Pesisir Utara</h5>
-                                <p class="card-text text-secondary small">
-                                    Kenaikan muka air laut maksimum bersamaan dengan angin baratan menyebabkan genangan rob meluas hingga ke jalur pantura.
-                                </p>
-                                <p class="small bg-light p-2 rounded border-start border-3 border-danger mb-3">
-                                    <strong>Pemicu:</strong> Fase pasang maksimum astronomis + dorongan angin monsun baratan.
-                                </p>
-                                <a href="https://maritim.bmkg.go.id" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm rounded-pill mt-auto align-self-start px-3">
-                                    Baca Berita Asli ↗
-                                </a>
                             </div>
-                        </div>
+                        </a>
+                    </div>
+
+                    <!-- Kartu 3 -->
+                    <div class="col-md-4">
+                        <a href="https://www.bmkg.go.id" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark">
+                            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                                <img src="img/laut3.jpg" onerror="this.src='https://placehold.co/400x200/450a0a/ffffff?text=Monitoring+Bibit+Siklon'" class="card-img-top object-fit-cover" style="height: 165px;" alt="Bibit Siklon">
+                                <div class="card-body d-flex flex-column p-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <small class="text-danger fw-semibold">TCWC Jakarta • Bibit Siklon</small>
+                                        <small class="text-muted">Nov 2026</small>
+                                    </div>
+                                    <h6 class="card-title fw-bold mb-2">Pemantauan Bibit Siklon Tropis di Samudra Hindia Barat Daya Sumatra</h6>
+                                    <p class="card-text text-secondary small mb-3 flex-grow-1">
+                                        Memberikan dampak tidak langsung berupa peningkatan curah hujan dan angin kencang di pesisir barat.
+                                    </p>
+                                    <span class="text-primary small fw-semibold">Baca selengkapnya ↗</span>
+                                </div>
+                            </div>
+                        </a>
                     </div>
                 </div>
             </section>
-        
+
         </main>
         <!-- content end -->
 
         <!-- 3. BAGIAN FOOTER -->
-        <footer id="main-footer" class="container">
-            <h2>Ya</h2>
-            <p>&copy; 2026 Kelompok 7 SIMET - ME3105 Sistem Informasi Meteorologi</p>
+        <footer id="main-footer" class="container py-4 border-top mt-4">
+            <p class="mb-0 text-muted">&copy; 2026 Kelompok 7 SIMET - ME3105 Sistem Informasi Meteorologi</p>
         </footer>
 
-        <!-- Menghubungkan ke file JavaScript -->
-        <script src="https://jsdelivr.net" crossorigin="anonymous"></script>
+        <!-- Script Bootstrap 5.3 & Chart.js -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <script src="js/script.js"></script>
+
+        <!-- Script Grafik Chart.js -->
+        <script>
+            const ctx = document.getElementById('grafikFenomena').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Jul 2026', 'Agu 2026', 'Sep 2026', 'Okt 2026', 'Nov 2026', 'Des 2026'],
+                    datasets: [
+                        {
+                            label: 'Hujan Ekstrem & Banjir',
+                            data: [12, 15, 22, 34, 48, 52],
+                            backgroundColor: '#0d6efd',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Angin Kencang & Puting Beliung',
+                            data: [8, 10, 18, 29, 35, 31],
+                            backgroundColor: '#ffc107',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Gelombang Tinggi & Rob',
+                            data: [14, 16, 12, 19, 24, 28],
+                            backgroundColor: '#dc3545',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'Jumlah Kejadian Tercatat' }
+                        }
+                    }
+                }
+            });
+        </script>
     </body>
 </html>
