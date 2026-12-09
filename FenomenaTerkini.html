@@ -1,430 +1,286 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Fenomena Terkini - Meteorologist Web SIMET</title>
-        <!-- CSS Bootstrap 5.3 -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-        <!-- CSS Milik Kelompok -->
-        <link rel="stylesheet" href="css/style.css">
-    </head>
-
-    <body>
-        <!-- Header & Navigation Bar start -->
-        <header class="container py-3 d-flex align-items-center justify-content-between gap-3">
-            <nav class="navbar xl:navbar-expand rounded-pill px-3 px-md-4 py-2 flex-grow-1 custom-navbar-pill">
-                <div class="container-fluid px-0 d-flex align-items-center justify-content-between gap-3">
-                    <!-- logo -->
-                    <a class="navbar-brand d-flex align-items-center gap-2 gap-md-3 py-0" href="index.html">
-                        <img src="img/logo.png" alt="Logo" width="40" height="40" class="d-inline-block align-text-top">
-                        <div class="d-flex flex-column lh-1">
-                            <span class="fw-bold fs-lg fg-1">Meteorologist</span>
-                            <small class="fs-xs fg-3 mt-1">Mengudara!</small>
-                        </div>
-                    </a>
-
-                    <!-- agar bisa buka di hp -->
-                    <button class="navbar-toggler border-0" type="button" data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-label="Buka navigasi">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-
-                    <dialog id="navDrawer" class="xl:drawer drawer-end" aria-label="Navigasi">
-                        <div class="drawer-header border-bottom">
-                            <h5 class="drawer-title fw-bold">Navigasi</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Tutup"></button>
-                        </div>
-
-                        <div class="drawer-body justify-content-between align-items-xl-center gap-3">
-                            <!-- menu navbar -->
-                            <div class="navbar-nav gap-3 w-100 justify-content-evenly">
-                                <a class="nav-link custom-nav-btn" href="index.html">Beranda</a>
-                                <a class="nav-link custom-nav-btn" href="LibraryData.html">Library data</a>
-                                <a class="nav-link custom-nav-btn" href="CuacaTerkini.html">Cuaca terkini</a>
-                                <a class="nav-link custom-nav-btn active" aria-current="page" href="FenomenaTerkini.html">Fenomena Terkini</a>
-                                <a class="nav-link custom-nav-btn" href="TentangKami.html">Tentang Kami</a>
-                            </div>
-                            <form class="d-flex align-items-center custom-search-box" role="search" onsubmit="event.preventDefault();">
-                                <input id="searchBeritaInput" class="form-ghost custom-search-input" type="search" placeholder="Cari fenomena..." aria-label="Cari fenomena">
-                                <button class="btn-icon custom-search-btn" type="button" onclick="muatSemuaBerita()" aria-label="Search">
-                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-                                        <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
-                                    </svg>
-                                </button>
-                            </form>
-                        </div>
-                    </dialog>
-                </div>
-            </nav>
-
-            <a href="daftar.html" class="btn custom-btn-daftar fw-bold flex-shrink-0">Daftar</a>
-        </header>
-
-        <!-- live fenomena terkini -->
-        <div class="container">
-            <div class="d-flex align-items-center bg-1 border rounded-pill overflow-hidden py-2 px-3">
-                <span class="badge bg-danger rounded-pill me-3 px-3 py-2 flex-shrink-0">
-                    Latest news
-                </span>
-                <div class="ticker-wrapper flex-grow-1 overflow-hidden">
-                    <div class="ticker-move">
-                        <span class="ticker-item">
-                            <span class="dot-indicator"></span>
-                            Telah terjadi <strong>Angin Kencang, Hujan Lebat, Pohon Tumbang, Gangguan Transportasi</strong> di Kabupaten Blora, Jawa Tengah pada 01 Des 2026 16:15 WIB (sore)
-                            <a href="CuacaTerkini.html" class="ms-2 text-decoration-none fw-semibold">Selengkapnya</a>
-                        </span>
-                    </div>
-                </div>
-            </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fenomena Terkini — Meteo Vault</title>
+    <meta
+      name="description"
+      content="Laporan kejadian cuaca ekstrem Kabupaten Blora lengkap dengan kronologi atmosfer 4 fase dan arsip laporan pengguna."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Pita Latest News -->
+    <div class="advisory-bar">
+      <div class="advisory-inner">
+        <span class="latest-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+            <path d="M12 9v4"></path>
+            <path d="M12 17h.01"></path>
+          </svg>
+          <span>Latest news</span>
+        </span>
+        <div class="ticker-wrapper">
+          <div class="ticker-move">
+            <span class="ticker-text">
+              <span id="advisoryTimestamp" class="ticker-time">01 Des 2026 · 16:15 WIB (Sore)</span>
+              <span class="ticker-sep" aria-hidden="true">&middot;</span>
+              <span>
+                Telah terjadi
+                <strong id="advisoryTitle">Angin Kencang, Hujan Lebat, Pohon Tumbang, Gangguan Transportasi</strong>
+                di <span id="advisoryLocation">Kabupaten Blora, Jawa Tengah</span>.
+              </span>
+            </span>
+          </div>
         </div>
-        <!-- Header & Navigation Bar end -->
+        <a href="FenomenaTerkini.html" class="advisory-link">
+          <span>Selengkapnya</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
 
-        <!-- content start -->
-        <main class="container my-4">
+    <!-- Navbar Sticky -->
+    <header class="site-header">
+      <div class="container navbar-inner">
+        <a href="timlogo.html" class="brand-link" title="Lihat Profil &amp; Logo Meteo Vault">
+          <img src="img/logo.png" alt="Logo Meteo Vault" class="brand-logo" />
+        </a>
 
-            <!-- 1. PANEL GRAFIK (TAJAM) & RINGKASAN DINAMIKA ATMOSFER -->
-            <section class="row g-4 mb-5 align-items-stretch">
-                <!-- Kolom Kiri: Grafik Tren Kejadian -->
-                <div class="col-lg-8">
-                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div>
-                                <h5 class="fw-bold mb-0">Tren Frekuensi Kejadian Cuaca Ekstrem & Indeks MJO</h5>
-                                <small class="text-muted">Rekapitulasi Kejadian Hidrometeorologi di Indonesia (Jul – Des 2026)</small>
-                            </div>
-                            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">Monitor Fenomena</span>
-                        </div>
-                        <!-- Wrapper dengan position: relative agar grafik tajam & tidak pecah -->
-                        <div style="position: relative; width: 100%; height: 250px;">
-                            <canvas id="grafikFenomena"></canvas>
-                        </div>
-                    </div>
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="index.html" class="nav-link">Beranda</a>
+          <a href="LibraryData.html" class="nav-link">Library Data</a>
+          <a href="CuacaTerkini.html" class="nav-link">Cuaca Terkini</a>
+          <a href="FenomenaTerkini.html" class="nav-link active" aria-current="page">Fenomena Terkini</a>
+          <a href="TentangKami.html" class="nav-link">Tentang Kami</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-label="Buka navigasi">
+            <svg id="menuIconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="7" y2="7"></line>
+              <line x1="4" x2="20" y1="12" y2="12"></line>
+              <line x1="4" x2="20" y1="17" y2="17"></line>
+            </svg>
+            <svg id="menuIconClose" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+          <a href="daftar.html" id="navAuthCta" class="nav-cta">Daftar</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar Navigasi Perangkat Lain (Mobile & Tablet) -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+    <aside id="mobileDrawer" class="mobile-sidebar" aria-hidden="true" aria-label="Sidebar navigasi">
+      <div class="sidebar-header">
+        <a href="timlogo.html" class="sidebar-brand" title="Profil &amp; Logo Meteo Vault">
+          <img src="img/logo.png" alt="Logo Meteo Vault" class="brand-logo" />
+        </a>
+        <button type="button" id="sidebarCloseBtn" class="sidebar-close-btn" aria-label="Tutup sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-body">
+        <div>
+          <p class="sidebar-section-label">Cari Cepat</p>
+          <form id="sidebarSearchForm" class="search-box" role="search">
+            <div class="search-input-wrap">
+              <input
+                type="search"
+                id="sidebarSearchInput"
+                class="search-input"
+                placeholder="Cari data atau wilayah..."
+                aria-label="Cari di portal"
+                autocomplete="off"
+              />
+              <button type="button" id="sidebarSearchClear" class="search-clear-btn hidden" aria-label="Hapus pencarian">&times;</button>
+              <button type="submit" class="search-submit-btn">Cari</button>
+            </div>
+            <div id="sidebarSearchDropdown" class="search-dropdown hidden"></div>
+          </form>
+        </div>
+
+        <div>
+          <p class="sidebar-section-label">Menu Portal</p>
+          <nav class="mobile-nav-list" aria-label="Navigasi seluler">
+            <a href="index.html" class="mobile-nav-link"><span>Beranda</span><span>&rarr;</span></a>
+            <a href="LibraryData.html" class="mobile-nav-link"><span>Library Data</span><span>&rarr;</span></a>
+            <a href="CuacaTerkini.html" class="mobile-nav-link"><span>Cuaca Terkini</span><span>&rarr;</span></a>
+            <a href="FenomenaTerkini.html" class="mobile-nav-link active" aria-current="page"><span>Fenomena Terkini</span><span>&rarr;</span></a>
+            <a href="TentangKami.html" class="mobile-nav-link"><span>Tentang Kami</span><span>&rarr;</span></a>
+            <a href="timlogo.html" class="mobile-nav-link"><span>Profil &amp; Logo</span><span>&rarr;</span></a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="daftar.html" id="sidebarAuthCta" class="sidebar-cta-btn">Daftar</a>
+        <p class="sidebar-meta mono">Kelompok 7 SIMET &middot; ME3105</p>
+      </div>
+    </aside>
+
+    <main class="container page-wrap">
+      <div class="breadcrumb-bar">
+        <a href="index.html" class="breadcrumb-back">&larr; Kembali ke Beranda</a>
+        <span aria-hidden="true">/</span>
+        <span style="color:var(--ink-primary);font-weight:500;">Fenomena Terkini</span>
+      </div>
+
+      <!-- 1. PANEL GRAFIK & RINGKASAN DINAMIKA ATMOSFER -->
+      <section class="fenomena-top-grid">
+        <div class="fenomena-chart-card">
+          <div class="fenomena-chart-head">
+            <div>
+              <h1 class="fenomena-card-title">Tren Frekuensi Kejadian Cuaca Ekstrem di Indonesia</h1>
+              <p class="fenomena-card-sub">Rekapitulasi Kejadian Hidrometeorologi (Jul &ndash; Des 2026)</p>
+            </div>
+            <span class="badge-pill-soft">Data Historis</span>
+          </div>
+          <div class="fenomena-chart-box">
+            <canvas id="grafikFenomena" aria-label="Grafik tren frekuensi kejadian cuaca ekstrem"></canvas>
+          </div>
+        </div>
+
+        <aside class="fenomena-status-card">
+          <div>
+            <h2 class="fenomena-card-title">Status Dinamika Atmosfer</h2>
+            <p class="fenomena-card-sub" style="margin-bottom:0.875rem;">
+              Pemantauan Parameter Utama &bull; Desember 2026
+            </p>
+
+            <div class="status-param-list">
+              <div class="status-param-item">
+                <div>
+                  <span class="status-param-label">MJO &amp; Gelombang Rossby</span>
+                  <strong class="status-param-val">Aktif di Benua Maritim</strong>
                 </div>
+                <span class="status-badge green">Aktif</span>
+              </div>
 
-                <!-- Kolom Kanan: Ringkasan Status Fenomena Aktif -->
-                <div class="col-lg-4">
-                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-light d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <h5 class="fw-bold mb-0">Dinamika Atmosfer</h5>
-                                <span id="statusFeedBadge" class="badge bg-success-subtle text-success rounded-pill">Live Feed</span>
-                            </div>
-                            <small class="text-muted d-block mb-3">Update Mingguan • Desember 2026</small>
-
-                            <div class="bg-white p-3 rounded-3 border mb-2 d-flex justify-content-between align-items-center">
-                                <div>
-                                    <small class="text-muted d-block">MJO (Intraseasonal)</small>
-                                    <strong>Fase 4–5 (Benua Maritim)</strong>
-                                </div>
-                                <span class="badge bg-success rounded-pill">Aktif</span>
-                            </div>
-
-                            <div class="bg-white p-3 rounded-3 border mb-2 d-flex justify-content-between align-items-center">
-                                <div>
-                                    <small class="text-muted d-block">ENSO (Niño 3.4)</small>
-                                    <strong>-0.6 °C (La Niña Lemah)</strong>
-                                </div>
-                                <span class="badge bg-info text-dark rounded-pill">Basah</span>
-                            </div>
-
-                            <div class="bg-white p-3 rounded-3 border d-flex justify-content-between align-items-center">
-                                <div>
-                                    <small class="text-muted d-block">Sirkulasi Regional</small>
-                                    <strong>Monsun Asia & Shearline</strong>
-                                </div>
-                                <span class="badge bg-danger rounded-pill">Waspada</span>
-                            </div>
-                        </div>
-
-                        <div class="mt-3 pt-2 border-top d-flex flex-wrap gap-1">
-                            <a href="#berita-hujan" class="btn btn-outline-dark btn-sm rounded-pill">Hujan & Banjir</a>
-                            <a href="#berita-angin" class="btn btn-outline-dark btn-sm rounded-pill">Angin Kencang</a>
-                            <a href="#berita-maritim" class="btn btn-outline-dark btn-sm rounded-pill">Gelombang & Siklon</a>
-                        </div>
-                    </div>
+              <div class="status-param-item">
+                <div>
+                  <span class="status-param-label">Bibit Siklon &amp; Siklon Tropis</span>
+                  <strong class="status-param-val">Bertrand, 90S, 93B, 92W</strong>
                 </div>
-            </section>
+                <span class="status-badge red">Pantauan</span>
+              </div>
 
-            <!-- 2. PORTAL BERITA CUACA TERKINI OTOMATIS (Grid 3 Kolom Ala MSN Cuaca) -->
-
-            <!-- KELOMPOK 1: HUJAN EKSTREM & BANJIR -->
-            <section id="berita-hujan" class="mb-5">
-                <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
-                    <div>
-                        <h4 class="fw-bold mb-0">1. Berita Hujan Ekstrem, Banjir & Tanah Longsor</h4>
-                        <small class="text-muted">Pemicu utama: Aktivitas MJO fase basah, gelombang Rossby, & konvergensi lokal</small>
-                    </div>
-                    <span class="badge bg-primary rounded-pill px-3 py-2">Otomatis RSS</span>
+              <div class="status-param-item">
+                <div>
+                  <span class="status-param-label">Fase Musim</span>
+                  <strong class="status-param-val">Periode Musim Hujan</strong>
                 </div>
-                <div class="row g-3" id="container-hujan">
-                    <!-- Diisi otomatis oleh JavaScript -->
-                </div>
-            </section>
+                <span class="status-badge sky">Waspada</span>
+              </div>
+            </div>
+          </div>
 
-            <!-- KELOMPOK 2: ANGIN KENCANG & PUTING BELIUNG -->
-            <section id="berita-angin" class="mb-5">
-                <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
-                    <div>
-                        <h4 class="fw-bold mb-0">2. Berita Angin Kencang & Puting Beliung</h4>
-                        <small class="text-muted">Pemicu utama: Pertumbuhan awan Cumulonimbus (downdraft) & gradien tekanan udara</small>
-                    </div>
-                    <span class="badge bg-warning text-dark rounded-pill px-3 py-2">Otomatis RSS</span>
-                </div>
-                <div class="row g-3" id="container-angin">
-                    <!-- Diisi otomatis oleh JavaScript -->
-                </div>
-            </section>
+          <p class="fenomena-status-note">
+            Klik pada kartu berita di bawah untuk membuka sumber artikel lengkap.
+          </p>
+        </aside>
+      </section>
 
-            <!-- KELOMPOK 3: GELOMBANG TINGGI & SIKLON TROPIS -->
-            <section id="berita-maritim" class="mb-5">
-                <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
-                    <div>
-                        <h4 class="fw-bold mb-0">3. Berita Gelombang Tinggi, Rob & Sirkulasi Siklonik</h4>
-                        <small class="text-muted">Pemicu utama: Bibit siklon tropis, swell Samudra Hindia, & monsun baratan</small>
-                    </div>
-                    <span class="badge bg-danger rounded-pill px-3 py-2">Otomatis RSS</span>
-                </div>
-                <div class="row g-3" id="container-maritim">
-                    <!-- Diisi otomatis oleh JavaScript -->
-                </div>
-            </section>
+      <!-- PENCARIAN BERITA CUACA -->
+      <section class="fenomena-filter-bar" aria-label="Filter berita fenomena cuaca">
+        <div class="fenomena-filter-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-soft);flex-shrink:0;" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="filterInput"
+            type="search"
+            class="fenomena-filter-input"
+            placeholder="Cari berita cuaca (misal: Blora, siklon, banjir, puting beliung)..."
+            aria-label="Cari berita cuaca"
+          />
+        </div>
+        <span id="filterCountInfo" class="mono" style="font-size:0.75rem;color:var(--ink-muted);">
+          Menampilkan 14 berita cuaca
+        </span>
+      </section>
 
-        </main>
-        <!-- content end -->
+      <!-- 2. PORTAL BERITA CUACA BERKELOMPOK -->
+      <!-- KELOMPOK 1: HUJAN EKSTREM, BANJIR & TANAH LONGSOR -->
+      <section class="news-section">
+        <div class="news-section-header">
+          <div>
+            <h2 class="news-section-title">1. Berita Hujan Ekstrem, Banjir &amp; Tanah Longsor</h2>
+            <p class="news-section-sub">
+              Dipicu periode musim hujan, aktivitas MJO, gelombang Rossby Ekuatorial, dan konvergensi lokal
+            </p>
+          </div>
+          <span id="badge-hujan" class="news-count-badge blue">6 Berita</span>
+        </div>
+        <div class="news-grid" id="grid-hujan"></div>
+      </section>
 
-        <!-- 3. BAGIAN FOOTER -->
-        <footer id="main-footer" class="container py-4 border-top mt-4">
-            <p class="mb-0 text-muted">&copy; 2026 Kelompok 7 SIMET - ME3105 Sistem Informasi Meteorologi</p>
-        </footer>
+      <!-- KELOMPOK 2: ANGIN KENCANG & PUTING BELIUNG -->
+      <section class="news-section">
+        <div class="news-section-header">
+          <div>
+            <h2 class="news-section-title">2. Berita Angin Kencang &amp; Puting Beliung</h2>
+            <p class="news-section-sub">
+              Dipicu masa peralihan cuaca, pertumbuhan awan Cumulonimbus (downdraft), dan hujan es
+            </p>
+          </div>
+          <span id="badge-angin" class="news-count-badge amber">5 Berita</span>
+        </div>
+        <div class="news-grid" id="grid-angin"></div>
+      </section>
 
-        <!-- Script Bootstrap 5.3 & Chart.js -->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-        <script src="js/script.js"></script>
+      <!-- KELOMPOK 3: GELOMBANG TINGGI, ROB & SIRKULASI SIKLONIK -->
+      <section class="news-section" style="margin-bottom:0;">
+        <div class="news-section-header">
+          <div>
+            <h2 class="news-section-title">3. Berita Gelombang Tinggi, Rob &amp; Sirkulasi Siklonik</h2>
+            <p class="news-section-sub">
+              Dipicu Siklon Tropis Bertrand serta Bibit Siklon 90S, 93B, dan 92W
+            </p>
+          </div>
+          <span id="badge-maritim" class="news-count-badge rose">3 Berita</span>
+        </div>
+        <div class="news-grid" id="grid-maritim"></div>
+      </section>
+    </main>
 
-        <!-- Script Grafik Tajam + Penarik Berita RSS Otomatis -->
-        <script>
-            // ==========================================
-            // A. INISIALISASI GRAFIK CHART.JS (RESOLUSI TAJAM)
-            // ==========================================
-            const ctx = document.getElementById('grafikFenomena').getContext('2d');
-            new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: ['Jul 2026', 'Agu 2026', 'Sep 2026', 'Okt 2026', 'Nov 2026', 'Des 2026'],
-                    datasets: [
-                        {
-                            label: 'Hujan Ekstrem & Banjir',
-                            data: [12, 15, 22, 34, 48, 52],
-                            backgroundColor: '#0d6efd',
-                            borderRadius: 6
-                        },
-                        {
-                            label: 'Angin Kencang & Puting Beliung',
-                            data: [8, 10, 18, 29, 35, 31],
-                            backgroundColor: '#ffc107',
-                            borderRadius: 6
-                        },
-                        {
-                            label: 'Gelombang Tinggi & Rob',
-                            data: [14, 16, 12, 19, 24, 28],
-                            backgroundColor: '#dc3545',
-                            borderRadius: 6
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    devicePixelRatio: 2, // Membuat grafik tajam di semua layar
-                    plugins: {
-                        legend: { position: 'bottom' }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            title: { display: true, text: 'Jumlah Kejadian Tercatat' }
-                        }
-                    }
-                }
-            });
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p style="font-family:var(--font-display);font-weight:700;">Meteo Vault</p>
+          <p style="font-size:0.75rem;color:var(--ink-muted);margin-top:0.25rem;">
+            &copy; 2026 Kelompok 7 SIMET &mdash; ME3105 Sistem Informasi Meteorologi
+          </p>
+        </div>
 
-            // ==========================================
-            // B. PENARIK BERITA OTOMATIS (RSS KE JSON)
-            // ==========================================
-            // Foto atmosfer relevan dari Unsplash sebagai cadangan jika RSS tidak menyertakan thumbnail
-            const fotoCadangan = {
-                hujan: [
-                    'https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=600&q=80',
-                    'https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=600&q=80',
-                    'https://images.unsplash.com/photo-1428592953211-077101b2021b?auto=format&fit=crop&w=600&q=80'
-                ],
-                angin: [
-                    'https://images.unsplash.com/photo-1527482797697-8795b05a13fe?auto=format&fit=crop&w=600&q=80',
-                    'https://images.unsplash.com/photo-1509803874385-db7c23652552?auto=format&fit=crop&w=600&q=80',
-                    'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=600&q=80'
-                ],
-                maritim: [
-                    'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=600&q=80',
-                    'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=600&q=80',
-                    'https://images.unsplash.com/photo-1439405326854-014607f694d7?auto=format&fit=crop&w=600&q=80'
-                ]
-            };
+        <nav class="footer-nav" aria-label="Navigasi kaki">
+          <a href="index.html">Beranda</a>
+          <a href="LibraryData.html">Library Data</a>
+          <a href="CuacaTerkini.html">Cuaca Terkini</a>
+          <a href="FenomenaTerkini.html">Fenomena Terkini</a>
+          <a href="TentangKami.html">Tentang Kami</a>
+          <a href="timlogo.html">Profil &amp; Logo</a>
+        </nav>
+      </div>
+    </footer>
 
-            // Data cadangan jika API RSS sedang limit/offline saat demo
-            const beritaFallback = {
-                hujan: [
-                    {
-                        title: 'Peringatan Dini Cuaca Ekstrem: Potensi Hujan Lebat Disertai Kilat di Jawa Barat',
-                        pubDate: 'Desember 2026',
-                        author: 'BMKG',
-                        link: 'https://www.bmkg.go.id/cuaca/peringatan-dini-cuaca.bmkg',
-                        description: 'Aktivitas MJO fase basah dan konvergensi lokal memicu pertumbuhan awan Cumulonimbus di wilayah Jawa Barat.'
-                    },
-                    {
-                        title: 'Intensitas Curah Hujan Tinggi Picu Banjir & Longsor di Sejumlah Wilayah Sumatra',
-                        pubDate: 'Desember 2026',
-                        author: 'BNPB',
-                        link: 'https://bnpb.go.id/berita',
-                        description: 'Interaksi gelombang Rossby Ekuatorial dan efek orografis meningkatkan durasi hujan di pesisir barat.'
-                    },
-                    {
-                        title: 'Analisis Dinamika Atmosfer: Daerah Belokan Angin Perkuat Hujan di Jawa Tengah',
-                        pubDate: 'Desember 2026',
-                        author: 'BMKG Meteorologi',
-                        link: 'https://www.bmkg.go.id',
-                        description: 'Shearline di atas Laut Jawa hingga Pulau Jawa memperlambat aliran massa udara dan memicu hujan lebat.'
-                    }
-                ],
-                angin: [
-                    {
-                        title: 'Angin Kencang & Hujan Lebat Tumbangkan Pohon dan Ganggu Transportasi di Blora',
-                        pubDate: '01 Des 2026',
-                        author: 'BPBD Jateng',
-                        link: 'https://www.bmkg.go.id',
-                        description: 'Hembusan downdraft kuat dari sel awan badai konvektif memicu angin kencang berdurasi singkat.'
-                    },
-                    {
-                        title: 'Waspada Angin Puting Beliung Saat Masa Peralihan Cuaca Siang Menuju Sore',
-                        pubDate: 'Desember 2026',
-                        author: 'BMKG',
-                        link: 'https://www.bmkg.go.id',
-                        description: 'Pemanasan permukaan kuat menciptakan labilitas atmosfer tinggi dan pusaran angin skala lokal.'
-                    },
-                    {
-                        title: 'Kecepatan Angin Meningkat di Perairan Selatan & Nusa Tenggara Akibat Gradien Tekanan',
-                        pubDate: 'Desember 2026',
-                        author: 'BMKG Maritim',
-                        link: 'https://maritim.bmkg.go.id',
-                        description: 'Perbedaan tekanan udara tajam antara belahan bumi utara dan selatan memicu angin permukaan kencang.'
-                    }
-                ],
-                maritim: [
-                    {
-                        title: 'Peringatan Dini Gelombang Tinggi 2.5 - 4.0 Meter di Samudra Hindia Selatan Jawa',
-                        pubDate: 'Desember 2026',
-                        author: 'BMKG Maritim',
-                        link: 'https://maritim.bmkg.go.id',
-                        description: 'Sirkulasi siklonik di Samudra Hindia membangkitkan gelombang alun (swell) menuju pesisir selatan.'
-                    },
-                    {
-                        title: 'Waspada Banjir Pesisir (Rob) di Wilayah Pantura Jawa Saat Fase Pasang Maksimum',
-                        pubDate: 'Desember 2026',
-                        author: 'BMKG Maritim',
-                        link: 'https://maritim.bmkg.go.id',
-                        description: 'Kombinasi pasang astronomis dan dorongan angin monsun baratan memperluas genangan di pesisir.'
-                    },
-                    {
-                        title: 'TCWC Jakarta Pantau Sirkulasi Siklonik di Samudra Hindia Barat Daya Sumatra',
-                        pubDate: 'Desember 2026',
-                        author: 'TCWC BMKG',
-                        link: 'https://tropicalcyclone.bmkg.go.id',
-                        description: 'Pusat tekanan rendah memberikan dampak tidak langsung berupa peningkatan hujan dan angin kencang.'
-                    }
-                ]
-            };
-
-            function bersihkanTeks(html) {
-                const div = document.createElement('div');
-                div.innerHTML = html || '';
-                const teks = div.textContent || div.innerText || '';
-                return teks.length > 115 ? teks.substring(0, 115) + '...' : teks;
-            }
-
-            function formatTanggal(tglStr) {
-                if (!tglStr) return 'Terkini';
-                const d = new Date(tglStr);
-                if (isNaN(d.getTime())) return tglStr;
-                return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
-            }
-
-            function renderKartuBerita(containerId, items, kategoriKey, warnaBadge) {
-                const container = document.getElementById(containerId);
-                container.innerHTML = '';
-
-                items.slice(0, 3).forEach((item, index) => {
-                    const gambar = (item.thumbnail && item.thumbnail.startsWith('http'))
-                        ? item.thumbnail
-                        : fotoCadangan[kategoriKey][index % 3];
-
-                    const sumber = item.author || 'Portal Cuaca';
-                    const ringkasan = bersihkanTeks(item.description) || 'Klik untuk membaca laporan lengkap kejadian cuaca dan analisis terkait.';
-
-                    container.innerHTML += `
-                        <div class="col-md-4">
-                            <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark">
-                                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
-                                    <img src="${gambar}" onerror="this.src='${fotoCadangan[kategoriKey][0]}'" class="card-img-top object-fit-cover" style="height: 165px;" alt="Thumbnail Berita">
-                                    <div class="card-body d-flex flex-column p-3">
-                                        <div class="d-flex justify-content-between align-items-center mb-1">
-                                            <small class="${warnaBadge} fw-semibold text-truncate" style="max-width: 65%;">${sumber}</small>
-                                            <small class="text-muted">${formatTanggal(item.pubDate)}</small>
-                                        </div>
-                                        <h6 class="card-title fw-bold mb-2">${item.title}</h6>
-                                        <p class="card-text text-secondary small mb-3 flex-grow-1">${ringkasan}</p>
-                                        <span class="text-primary small fw-semibold">Baca berita asli ↗</span>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                    `;
-                });
-            }
-
-            async function ambilBeritaRSS(query, containerId, kategoriKey, warnaBadge) {
-                const container = document.getElementById(containerId);
-                container.innerHTML = `<div class="col-12 text-muted small py-3">Memuat berita terkini secara otomatis...</div>`;
-
-                const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=id&gl=ID&ceid=ID:id`;
-                const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
-
-                try {
-                    const response = await fetch(apiUrl);
-                    const data = await response.json();
-
-                    if (data.status === 'ok' && data.items && data.items.length > 0) {
-                        renderKartuBerita(containerId, data.items, kategoriKey, warnaBadge);
-                    } else {
-                        throw new Error('Data RSS kosong');
-                    }
-                } catch (err) {
-                    // Jika RSS gagal/limit, otomatis tampilkan berita cadangan agar halaman tetap penuh
-                    renderKartuBerita(containerId, beritaFallback[kategoriKey], kategoriKey, warnaBadge);
-                    document.getElementById('statusFeedBadge').innerText = 'Arsip Terkurasi';
-                }
-            }
-
-            function muatSemuaBerita() {
-                const tambahanKata = document.getElementById('searchBeritaInput').value.trim();
-                const suffix = tambahanKata ? ` ${tambahanKata}` : '';
-
-                ambilBeritaRSS(`BMKG hujan lebat banjir${suffix}`, 'container-hujan', 'hujan', 'text-primary');
-                ambilBeritaRSS(`BMKG angin kencang puting beliung${suffix}`, 'container-angin', 'angin', 'text-warning-emphasis');
-                ambilBeritaRSS(`BMKG gelombang tinggi siklon rob${suffix}`, 'container-maritim', 'maritim', 'text-danger');
-            }
-
-            // Jalankan otomatis saat halaman dibuka
-            document.addEventListener('DOMContentLoaded', muatSemuaBerita);
-        </script>
-    </body>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/data.js"></script>
+  </body>
 </html>

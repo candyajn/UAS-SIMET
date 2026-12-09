@@ -1,320 +1,250 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Meteorologist Web- SIMET</title>
-        <!-- css bootstrap -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
-        <!-- css milik sendiri -->
-        <link rel="stylesheet" href="css/style.css">
-    </head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library Data — Meteo Vault</title>
+    <meta
+      name="description"
+      content="Katalog 9 dataset meteorologi lengkap dengan tutorial unduh web dan skrip Python Google Colab siap salin."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Pita Latest News -->
+    <div class="advisory-bar">
+      <div class="advisory-inner">
+        <span class="latest-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+            <path d="M12 9v4"></path>
+            <path d="M12 17h.01"></path>
+          </svg>
+          <span>Latest news</span>
+        </span>
+        <div class="ticker-wrapper">
+          <div class="ticker-move">
+            <span class="ticker-text">
+              <span id="advisoryTimestamp" class="ticker-time">01 Des 2026 · 16:15 WIB (Sore)</span>
+              <span class="ticker-sep" aria-hidden="true">&middot;</span>
+              <span>
+                Telah terjadi
+                <strong id="advisoryTitle">Angin Kencang, Hujan Lebat, Pohon Tumbang, Gangguan Transportasi</strong>
+                di <span id="advisoryLocation">Kabupaten Blora, Jawa Tengah</span>.
+              </span>
+            </span>
+          </div>
+        </div>
+        <a href="FenomenaTerkini.html" class="advisory-link">
+          <span>Selengkapnya</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
 
-    <body>
-        <!-- Header & Navigation Bar start-->
-        <header class="container py-3 d-flex align-items-center justify-content-between gap-3">
-            <nav class="navbar xl:navbar-expand rounded-pill px-3 px-md-4 py-2 flex-grow-1 custom-navbar-pill">
-                <div class="container-fluid px-0 d-flex align-items-center justify-content-between gap-3">
-                <!-- logo -->
-                    <a class="navbar-brand d-flex align-items-center gap-2 gap-md-3 py-0" href="index.html">
-                        <img src="img/logo.png" alt="Logo" width="40" height="40" class="d-inline-block align-text-top">
-                        <div class="d-flex flex-column lh-1">
-                            <span class="fw-bold fs-lg fg-1">Meteorologist</span>
-                            <small class="fs-xs fg-3 mt-1">Mengudara!</small>
-                        </div>
-                    </a>
+    <!-- Navbar Sticky -->
+    <header class="site-header">
+      <div class="container navbar-inner">
+        <a href="timlogo.html" class="brand-link" title="Lihat Profil &amp; Logo Meteo Vault">
+          <img src="img/logo.png" alt="Logo Meteo Vault" class="brand-logo" />
+        </a>
 
-                    <!-- agar bisa buka di hp -->
-                    <button class="navbar-toggler border-0" type="button" 
-                    data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-label="Buka navigasi">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <dialog id="navDrawer" class="xl:drawer drawer-end" aria-label="Navigasi">
-                        <div class="drawer-header border-bottom">
-                            <h5 class="drawer-title fw-bold">Navigasi</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Tutup"></button>
-                        </div>
-                        
-                        <div class="drawer-body justify-content-between align-items-xl-center gap-3">
-                            <!-- menu navbar -->
-                            <div class="navbar-nav gap-3 w-100 justify-content-evenly">
-                                <a class="nav-link custom-nav-btn active" aria-current="page" href="index.html">Beranda</a>
-                                <a class="nav-link custom-nav-btn" href="LibraryData.html">Library data</a>
-                                <a class="nav-link custom-nav-btn" href="CuacaTerkini.html">Cuaca terkini</a>
-                                <a class="nav-link custom-nav-btn" href="FenomenaTerkini.html">Fenomena Terkini</a>
-                                <a class="nav-link custom-nav-btn" href="TentangKami.html">Tentang Kami</a>
-                            </div>
-                            <form class="d-flex align-items-center custom-search-box" role="search">
-                                <input class="form-ghost custom-search-input" type="search" placeholder="Cari data..." aria-label="Data yang ingin dicari">
-                                <button class="btn-icon custom-search-btn" type="submit" aria-label="Search">
-                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-                                        <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
-                                    </svg>
-                                </button>
-                            </form>
-                        </div>
-                    </dialog>
-                </div>
-            </nav>
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="index.html" class="nav-link">Beranda</a>
+          <a href="LibraryData.html" class="nav-link active" aria-current="page">Library Data</a>
+          <a href="CuacaTerkini.html" class="nav-link">Cuaca Terkini</a>
+          <a href="FenomenaTerkini.html" class="nav-link">Fenomena Terkini</a>
+          <a href="TentangKami.html" class="nav-link">Tentang Kami</a>
+        </nav>
 
-            <a href="daftar.html" class="btn custom-btn-daftar fw-bold flex-shrink-0">Daftar</a>
-        </header>
+        <div class="nav-actions">
+          <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-label="Buka navigasi">
+            <svg id="menuIconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="7" y2="7"></line>
+              <line x1="4" x2="20" y1="12" y2="12"></line>
+              <line x1="4" x2="20" y1="17" y2="17"></line>
+            </svg>
+            <svg id="menuIconClose" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+          <a href="daftar.html" id="navAuthCta" class="nav-cta">Daftar</a>
+        </div>
+      </div>
+    </header>
 
-            <!-- live fenomena terkini -->
-            <div class="container">
-                <div class="d-flex align-items-center bg-1 border rounded-pill overflow-hidden py-2 px-3">
-                    
-                    <!-- Label Kiri (Diam) -->
-                    <span class="badge bg-danger rounded-pill me-3 px-3 py-2 flex-shrink-0">
-                        Latest news
-                    </span>
+    <!-- Sidebar Navigasi Perangkat Lain (Mobile & Tablet) -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+    <aside id="mobileDrawer" class="mobile-sidebar" aria-hidden="true" aria-label="Sidebar navigasi">
+      <div class="sidebar-header">
+        <a href="timlogo.html" class="sidebar-brand" title="Profil &amp; Logo Meteo Vault">
+          <img src="img/logo.png" alt="Logo Meteo Vault" class="brand-logo" />
+        </a>
+        <button type="button" id="sidebarCloseBtn" class="sidebar-close-btn" aria-label="Tutup sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
 
-                    <!-- Area Teks Berjalan -->
-                    <div class="ticker-wrapper flex-grow-1 overflow-hidden">
-                        <div class="ticker-move">
-                            <span class="ticker-item">
-                                <span class="dot-indicator"></span>
-                                Telah terjadi <strong>Angin Kencang, Hujan Lebat, Pohon Tumbang, Gangguan Transportasi</strong> di Kabupaten Blora, Jawa Tengah pada 01 Des 2026 16:15 WIB (sore) 
-                                <a href="CuacaTerkini.html" class="ms-2 text-decoration-none fw-semibold">Selengkapnya</a>
-                            </span>
-                        </div>
-                    </div>
-                </div>
+      <div class="sidebar-body">
+        <div>
+          <p class="sidebar-section-label">Cari Cepat</p>
+          <form id="sidebarSearchForm" class="search-box" role="search">
+            <div class="search-input-wrap">
+              <input
+                type="search"
+                id="sidebarSearchInput"
+                class="search-input"
+                placeholder="Cari data atau wilayah..."
+                aria-label="Cari di portal"
+                autocomplete="off"
+              />
+              <button type="button" id="sidebarSearchClear" class="search-clear-btn hidden" aria-label="Hapus pencarian">&times;</button>
+              <button type="submit" class="search-submit-btn">Cari</button>
             </div>
-        <!-- Header & Navigation Bar end -->
-        
-        <!-- content -->
-        <h1 class="container">Library Data</h1>
-            
-        <div class="row row-cols-1 md:row-cols-2 lg:row-cols-4 g-4 container">
-                <!-- 1 -->
-            <div class="col">
-                    <div class="card h-100">
-                    <img src="img/copernicus.png" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h4 class="card-title">Copernicus</h4>
-                        <p class="card-text">Deskripsi:</p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Jenis: Reanalisis</li>
-                        <li class="list-group-item">Variabel utama: suhu, kelembapan, angin, tekanan, presipitasi</li>
-                        <li class="list-group-item">Resolusi: ~0.25°, per jam, 1940-sekarang, global</li>
-                        <li class="list-group-item">Akses: Akun gratis + API</li>
-                        <li class="list-group-item">
-                            <a href="https://cds.climate.copernicus.eu" target="_blank" class="text-decoration-none">
-                                URL: cds.climate.copernicus.eu
-                            </a>
-                        </li>
-                    </ul>
-                    <div class="card-body flex-row gap-4">
-                        <a href="#">Tutorial</a>
-                        <a href="#">Script Download Data (Google Colab)</a>
-                    </div>
-                    </div>
-                </div>
-                <div class="col">
-                    <div class="card h-100">
-                    <img src="img/gpm-imerg.png" class="card-img-top" alt="logo gpm imerg" href="https://gpm.nasa.gov">
-                    <div class="card-body">
-                        <h4 class="card-title">NASA GPM IMERG</h4>
-                        <p class="card-text">Deskripsi:</p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Jenis: Satelit</li>
-                        <li class="list-group-item">Variabel utama: presipitasi</li>
-                        <li class="list-group-item">Resolusi: ~0.1°, 30 menit</li>
-                        <li class="list-group-item">Akses: Akun NASA Earthdata</li>
-                        <li class="list-group-item">
-                            <a href="https://gpm.nasa.gov" target="_blank" class="text-decoration-none">
-                                URL: gpm.nasa.gov
-                            </a>
-                        </li>
-                    </ul>
-                    <div class="card-body flex-row gap-4">
-                        <a href="#">Tutorial</a>
-                        <a href="#">Script Download Data (Google Colab)</a>
-                    </div>
-                    </div>
-                </div>
-                <div class="col">
-                    <div class="card h-100">
-                    <img src="img/chirps.png" class="card-img-top" alt="logo chirps" href="https://chc.ucsb.edu/data/chirps">
-                    <div class="card-body">
-                        <h4 class="card-title">CHIRPS</h4>
-                        <p class="card-text">Deskripsi:</p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Jenis: Satelit + stasiun</li>
-                        <li class="list-group-item">Variabel utama: curah hujan</li>
-                        <li class="list-group-item">Resolusi: ~0.05°, harian, 1981-sekarang</li>
-                        <li class="list-group-item">Akses: Terbuka</li>
-                        <li class="list-group-item">
-                            <a href="https://chc.ucsb.edu/data/chirps" target="_blank" class="text-decoration-none">
-                                URL: chc.ucsb.edu/data/chirps
-                            </a>
-                        </li>
-                    </ul>
-                    <div class="card-body flex-row gap-4">
-                        <a href="#">Tutorial</a>
-                        <a href="#">Script Download Data (Google Colab)</a>
-                    </div>
-                    </div>
-                </div>
-                <div class="col">
-                    <div class="card h-100">
-                    <img src="img/merra2.avif" class="card-img-top" alt="logo merra2" href="https://climatedataguide.ucar.edu/climate-data/nasas-merra2-reanalysis">
-                    <div class="card-body">
-                        <h4 class="card-title">NASA MERRA-2</h4>
-                        <p class="card-text">Deskripsi:</p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Jenis: Reanalisis</li>
-                        <li class="list-group-item">Variabel utama: suhu, angin, uap air, aerosol</li>
-                        <li class="list-group-item">Resolusi: ~0.5°×0.625°, per jam</li>
-                        <li class="list-group-item">Akses: Akun Earthdata</li>
-                        <li class="list-group-item">
-                            <a href="https://disc.gsfc.nasa.gov" target="_blank" class="text-decoration-none">
-                                URL: disc.gsfc.nasa.gov
-                            </a>
-                        </li>
-                    </ul>
-                    <div class="card-body flex-row gap-4">
-                        <a href="#">Tutorial</a>
-                        <a href="#">Script Download Data (Google Colab)</a>
-                    </div>
-                    </div>
-                </div>
-                
-                <div class="col">
-                    <div class="card h-100">
-                    <img src="img/noaa-gfs.jfif" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h4 class="card-title">NOAA GFS</h4>
-                        <p class="card-text">Deskripsi:</p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Jenis: Prakiraan model</li>
-                        <li class="list-group-item">Variabel utama: hampir semua variabel atmosfer</li>
-                        <li class="list-group-item">Resolusi: 0.25°, 4×/hari</li>
-                        <li class="list-group-item">Akses: Terbuka</li>
-                        <li class="list-group-item">
-                            <a href="https://nco.ncep.noaa.gov" target="_blank" class="text-decoration-none">
-                                URL: nco.ncep.noaa.gov
-                            </a>
-                        </li>
-                    </ul>
-                    <div class="card-body flex-row gap-4">
-                        <a href="#">Tutorial</a>
-                        <a href="#">Script Download Data (Google Colab)</a>
-                    </div>
-                    </div>
-                </div>
-                <div class="col">
-                    <div class="card h-100">
-                    <img src="img/ecmwf.png" class="card-img-top" alt="logo ecmwf" href="https://ecds.ecmwf.int/"">
-                    <div class="card-body">
-                        <h4 class="card-title">ECMWF Open Data</h4>
-                        <p class="card-text">Deskripsi:</p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Jenis: Prakiraan model</li>
-                        <li class="list-group-item">Variabel utama: variabel atmosfer</li>
-                        <li class="list-group-item">Resolusi: ~0.25°</li>
-                        <li class="list-group-item">Akses: Terbuka</li>
-                        <li class="list-group-item">
-                            <a href="https://www.ecmwf.int" target="_blank" class="text-decoration-none">
-                                URL: ecmwf.int
-                            </a>
-                        </li>
-                    </ul>
-                    <div class="card-body flex-row gap-4">
-                        <a href="#">Tutorial</a>
-                        <a href="#">Script Download Data (Google Colab)</a>
-                    </div>
-                    </div>
-                </div>
-                <div class="col">
-                    <div class="card h-100">
-                    <img src="img/file-zilla.png" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h4 class="card-title">JMA Himawari</h4>
-                        <p class="card-text">Deskripsi:</p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Jenis: Satelit geostasioner</li>
-                        <li class="list-group-item">Variabel utama: citra awan, IR, uap air</li>
-                        <li class="list-group-item">Resolusi: Asia-Pasifik, 10 menit</li>
-                        <li class="list-group-item">Akses: Beberapa produk perlu registrasi</li>
-                        <li class="list-group-item">
-                            <a href="https://www.eorc.jaxa.jp/ptree" target="_blank" class="text-decoration-none">
-                                URL: eorc.jaxa.jp/ptree
-                            </a>
-                        </li>
-                    </ul>
-                    <div class="card-body flex-row gap-4">
-                        <a href="#">Tutorial</a>
-                        <a href="#">Script Download Data (Google Colab)</a>
-                    </div>
-                    </div>
-                </div>
-                <div class="col">
-                    <div class="card h-100">
-                    <img src="img/bmkg.png" class="card-img-top" alt="logo bmkg" href="https://dataonline.bmkg.go.id/dataonline-home">
-                    <div class="card-body">
-                        <h4 class="card-title">BMKG Data Online / Open Data</h4>
-                        <p class="card-text">Deskripsi:</p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Jenis: Observasi + prakiraan Indonesia</li>
-                        <li class="list-group-item">Variabel utama: suhu, hujan, angin, kelembapan</li>
-                        <li class="list-group-item">Resolusi: Stasiun Indonesia</li>
-                        <li class="list-group-item">Akses: Data Online perlu akun</li>
-                        <li class="list-group-item">
-                            <a href="https://dataonline.bmkg.go.id" target="_blank" class="text-decoration-none">
-                                URL: dataonline.bmkg.go.id
-                            </a>
-                        </li>
-                    </ul>
-                    <div class="card-body flex-row gap-4">
-                        <a href="#">Tutorial</a>
-                        <a href="#">Script Download Data (Google Colab)</a>
-                    </div>
-                    </div>
-                </div>
-                <div class="col">
-                    <div class="card h-100">
-                    <img src="img/open-meteo.png" class="card-img-top" alt="logo open meteo" href="https://open-meteo.com/">
-                    <div class="card-body">
-                        <h4 class="card-title">Open-Meteo</h4>
-                        <p class="card-text">Deskripsi:</p>
-                    </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">Jenis: Agregator API</li>
-                        <li class="list-group-item">Variabel utama: cuaca historis + prakiraan</li>
-                        <li class="list-group-item">Resolusi: Bervariasi per model</li>
-                        <li class="list-group-item">Akses: API gratis, tanpa key</li>
-                        <li class="list-group-item">
-                            <a href="https://open-meteo.com" target="_blank" class="text-decoration-none">
-                                URL: open-meteo.com
-                            </a>
-                        </li>
-                    </ul>
-                    <div class="card-body flex-row gap-4">
-                        <a href="#">Tutorial</a>
-                        <a href="#">Script Download Data (Google Colab)</a>
-                    </div>
-                    </div>
-                </div> 
+            <div id="sidebarSearchDropdown" class="search-dropdown hidden"></div>
+          </form>
         </div>
 
-        <!-- 3. BAGIAN FOOTER -->
-        <footer id="main-footer">
-            <h2>Ya</h2>
-            <p>&copy; 2026 Kelompok 7 SIMET - ME3105 Sistem Informasi Meteorologi</p>
-        </footer>
+        <div>
+          <p class="sidebar-section-label">Menu Portal</p>
+          <nav class="mobile-nav-list" aria-label="Navigasi seluler">
+            <a href="index.html" class="mobile-nav-link"><span>Beranda</span><span>&rarr;</span></a>
+            <a href="LibraryData.html" class="mobile-nav-link active" aria-current="page"><span>Library Data</span><span>&rarr;</span></a>
+            <a href="CuacaTerkini.html" class="mobile-nav-link"><span>Cuaca Terkini</span><span>&rarr;</span></a>
+            <a href="FenomenaTerkini.html" class="mobile-nav-link"><span>Fenomena Terkini</span><span>&rarr;</span></a>
+            <a href="TentangKami.html" class="mobile-nav-link"><span>Tentang Kami</span><span>&rarr;</span></a>
+            <a href="timlogo.html" class="mobile-nav-link"><span>Profil &amp; Logo</span><span>&rarr;</span></a>
+          </nav>
+        </div>
+      </div>
 
-        <!-- Menghubungkan ke file JavaScript -->
-        <script src="https://jsdelivr.net" crossorigin="anonymous"></script>
-        <script src="js/script.js"></script>
-    </body>
+      <div class="sidebar-footer">
+        <a href="daftar.html" id="sidebarAuthCta" class="sidebar-cta-btn">Daftar</a>
+        <p class="sidebar-meta mono">Kelompok 7 SIMET &middot; ME3105</p>
+      </div>
+    </aside>
+
+    <main class="container page-wrap">
+      <div class="breadcrumb-bar">
+        <a href="index.html" class="breadcrumb-back">&larr; Kembali ke Beranda</a>
+        <span aria-hidden="true">/</span>
+        <span style="color:var(--ink-primary);font-weight:500;">Library Data</span>
+      </div>
+
+      <div class="page-header">
+        <div>
+          <p class="mono" style="font-size:0.75rem;color:var(--emerald-text);font-weight:600;">
+            9 Sumber Data · Tutorial Web &amp; Skrip Google Colab
+          </p>
+          <h1 class="page-title">Library Data Meteorologi</h1>
+          <p class="page-lead">
+            Katalog lengkap data reanalisis, satelit, model NWP, dan observasi Indonesia. Klik
+            <strong>Tutorial Web</strong> atau <strong>Script Colab</strong> pada kartu mana saja
+            untuk membuka panduan dan kode Python siap pakai.
+          </p>
+        </div>
+
+        <div class="search-box" style="width:100%;max-width:18rem;">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="librarySearchInput"
+            type="search"
+            class="search-input"
+            placeholder="Filter dataset atau variabel..."
+            aria-label="Filter katalog dataset"
+          />
+        </div>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div id="categoryTabGroup" class="tab-group">
+          <button type="button" class="tab-btn active" data-cat="Semua">Semua</button>
+          <button type="button" class="tab-btn" data-cat="Reanalisis">Reanalisis</button>
+          <button type="button" class="tab-btn" data-cat="Satelit">Satelit</button>
+          <button type="button" class="tab-btn" data-cat="Model NWP">Model NWP</button>
+          <button type="button" class="tab-btn" data-cat="Observasi &amp; API">Observasi &amp; API</button>
+        </div>
+        <span id="catalogCount" class="mono" style="font-size:0.75rem;color:var(--ink-muted);">
+          Menampilkan 9 dari 9 sumber data
+        </span>
+      </div>
+
+      <div id="catalogEmpty" class="panel hidden" style="text-align:center;padding:2.5rem;">
+        <p style="font-size:0.875rem;font-weight:600;">
+          Dataset tidak ditemukan untuk kata kunci &ldquo;<span id="catalogEmptyQuery"></span>&rdquo;.
+        </p>
+        <button
+          type="button"
+          id="resetLibraryFilterBtn"
+          class="btn-secondary btn-sm"
+          style="margin-top:0.75rem;color:var(--blue-primary);background:var(--blue-soft);"
+        >
+          Reset Filter
+        </button>
+      </div>
+
+      <div id="catalogGrid" class="catalog-grid"></div>
+    </main>
+
+    <!-- Modal Tutorial & Google Colab -->
+    <div
+      id="datasetModal"
+      class="modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-dataset-title"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <p id="modalDatasetMeta" class="mono" style="font-size:0.75rem;color:var(--blue-primary);font-weight:600;"></p>
+            <h2 id="modal-dataset-title" style="font-size:1.125rem;font-weight:700;"></h2>
+          </div>
+          <button type="button" id="modalCloseBtn" class="modal-close-btn" aria-label="Tutup jendela">&#10005;</button>
+        </div>
+
+        <div class="modal-tabs">
+          <button type="button" id="modalTabTutorial" class="modal-tab-btn active">Tutorial Unduh via Web</button>
+          <button type="button" id="modalTabColab" class="modal-tab-btn">Script Python (Google Colab)</button>
+        </div>
+
+        <div id="modalBodyContent" class="modal-content"></div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p style="font-family:var(--font-display);font-weight:700;">Meteo Vault</p>
+          <p style="font-size:0.75rem;color:var(--ink-muted);margin-top:0.25rem;">
+            &copy; 2026 Kelompok 7 SIMET &mdash; ME3105 Sistem Informasi Meteorologi
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Navigasi kaki">
+          <a href="index.html">Beranda</a>
+          <a href="LibraryData.html">Library Data</a>
+          <a href="CuacaTerkini.html">Cuaca Terkini</a>
+          <a href="FenomenaTerkini.html">Fenomena Terkini</a>
+          <a href="TentangKami.html">Tentang Kami</a>
+          <a href="timlogo.html">Profil &amp; Logo</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+  </body>
 </html>
