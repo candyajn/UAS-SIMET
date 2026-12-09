@@ -125,4 +125,315 @@
                         <div id="sub-lokasi" class="small fg-3 mb-2">Jawa Barat, Indonesia</div>
                         <div id="suhu-utama" class="display-1 fw-bold lh-1 my-2">--&deg;</div>
                         <div id="status-hujan" class="fs-5 fw-semibold mb-1">Memuat cuaca...</div>
-                        <div id="min-max-suhu" class="small fg-3">Tertinggi -- &deg
+                        <div id="min-max-suhu" class="small fg-3">Tertinggi -- &deg; &bull; Terendah -- &deg;</div>
+                    </div>
+
+                    <!-- Detail Ringkas -->
+                    <div class="row g-2 text-center my-3">
+                        <div class="col-6 col-sm-3">
+                            <div class="p-3 border rounded-3 h-100">
+                                <div class="small fg-3">Peluang Hujan</div>
+                                <div id="peluang-hujan" class="fs-5 fw-bold mt-1">--%</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <div class="p-3 border rounded-3 h-100">
+                                <div class="small fg-3">Curah Hujan</div>
+                                <div id="curah-hujan" class="fs-5 fw-bold mt-1">-- mm</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <div class="p-3 border rounded-3 h-100">
+                                <div class="small fg-3">Kelembapan</div>
+                                <div id="kelembapan" class="fs-5 fw-bold mt-1">--%</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <div class="p-3 border rounded-3 h-100">
+                                <div class="small fg-3">Angin</div>
+                                <div id="angin" class="fs-5 fw-bold mt-1">-- km/j</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prakiraan Beberapa Jam ke Depan -->
+                    <div class="mt-4">
+                        <div class="small fw-semibold fg-3 mb-2">Beberapa Jam ke Depan</div>
+                        <div id="daftar-jam" class="d-flex gap-2 overflow-auto pb-2"></div>
+                    </div>
+
+                    <div id="waktu-update" class="text-end small fg-3 mt-2">--</div>
+                </div>
+            </section>
+
+            <!-- Peta Windy Sinkron Lokasi -->
+            <section id="peta-windy" class="card shadow-sm rounded-4 border-0 overflow-hidden">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <h2 class="h6 fw-bold mb-0" id="judul-peta-windy">Peta Interaktif Windy — Bandung</h2>
+                        <small class="fg-3">Visualisasi angin, hujan, dan awan</small>
+                    </div>
+                    <span class="badge badge-subtle theme-info">Windy • ECMWF</span>
+                </div>
+
+                <div class="card-body p-0">
+                    <iframe 
+                        id="iframe-windy"
+                        src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=km/h&zoom=8&overlay=wind&product=ecmwf&level=surface&lat=-6.9175&lon=107.6191" 
+                        title="Peta Cuaca Windy"
+                        class="w-100 d-block border-0"
+                        style="height: 460px; min-height: 320px;"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </section>
+        </main>
+        <!-- content end -->
+
+        <!-- 3. BAGIAN FOOTER -->
+        <footer id="main-footer">
+            <p>&copy; 2026 Kelompok 7 SIMET - ME3105 Sistem Informasi Meteorologi</p>
+        </footer>
+
+        <script>
+            const LOKASI_DEFAULT = {
+                nama: "Bandung",
+                sub: "Jawa Barat, Indonesia",
+                lat: -6.9175,
+                lon: 107.6191,
+                tz: "Asia/Jakarta"
+            };
+
+            const deskripsiCuaca = {
+                0: "Cerah",
+                1: "Cerah Berawan",
+                2: "Berawan",
+                3: "Mendung / Berawan Tebal",
+                45: "Berkabut",
+                48: "Berkabut",
+                51: "Gerimis Ringan",
+                53: "Gerimis",
+                55: "Gerimis Lebat",
+                61: "Hujan Ringan",
+                63: "Hujan Sedang",
+                65: "Hujan Lebat",
+                80: "Hujan Lokal Ringan",
+                81: "Hujan Lokal Sedang",
+                82: "Hujan Lokal Lebat",
+                95: "Hujan Petir",
+                96: "Hujan Petir",
+                99: "Hujan Petir"
+            };
+
+            const kodeHujan = new Set([51, 53, 55, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99]);
+
+            const formCari = document.getElementById("form-cari-kota");
+            const inputKota = document.getElementById("input-kota");
+            const btnLokasiSaya = document.getElementById("btn-lokasi-saya");
+            const pesanError = document.getElementById("pesan-error");
+
+            const namaLokasi = document.getElementById("nama-lokasi");
+            const subLokasi = document.getElementById("sub-lokasi");
+            const suhuUtama = document.getElementById("suhu-utama");
+            const statusHujan = document.getElementById("status-hujan");
+            const minMaxSuhu = document.getElementById("min-max-suhu");
+            const peluangHujan = document.getElementById("peluang-hujan");
+            const curahHujan = document.getElementById("curah-hujan");
+            const kelembapan = document.getElementById("kelembapan");
+            const angin = document.getElementById("angin");
+            const daftarJam = document.getElementById("daftar-jam");
+            const waktuUpdate = document.getElementById("waktu-update");
+
+            const judulPetaWindy = document.getElementById("judul-peta-windy");
+            const iframeWindy = document.getElementById("iframe-windy");
+
+            function tampilError(pesan) {
+                pesanError.textContent = pesan;
+                pesanError.classList.remove("d-none");
+            }
+
+            function sembunyiError() {
+                pesanError.classList.add("d-none");
+                pesanError.textContent = "";
+            }
+
+            function sinkronkanPetaWindy(nama, lat, lon) {
+                judulPetaWindy.textContent = `Peta Interaktif Windy — ${nama}`;
+                iframeWindy.src = `https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=km/h&zoom=8&overlay=wind&product=ecmwf&level=surface&lat=${lat}&lon=${lon}`;
+            }
+
+            async function cariLokasiDariNama(query) {
+                if (query.trim().toLowerCase() === "bandung") {
+                    return LOKASI_DEFAULT;
+                }
+
+                const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query.trim())}&count=1&language=id&format=json`);
+                if (!res.ok) throw new Error("Gagal mencari wilayah.");
+                const data = await res.json();
+                if (!data.results || data.results.length === 0) {
+                    throw new Error(`Wilayah "${query}" tidak ditemukan.`);
+                }
+
+                const item = data.results[0];
+                return {
+                    nama: item.name,
+                    sub: [item.admin1, item.country].filter(Boolean).join(", "),
+                    lat: item.latitude,
+                    lon: item.longitude,
+                    tz: item.timezone || "auto"
+                };
+            }
+
+            async function namaWilayahDariKoordinat(lat, lon) {
+                try {
+                    const res = await fetch(`https://geocoding-api.open-meteo.com/v1/reverse?latitude=${lat}&longitude=${lon}&count=1&language=id&format=json`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data.results && data.results.length > 0) {
+                            const item = data.results[0];
+                            return {
+                                nama: item.name || "Lokasi Anda",
+                                sub: [item.admin2 || item.admin1, item.country].filter(Boolean).join(", ") || `${lat.toFixed(2)}, ${lon.toFixed(2)}`
+                            };
+                        }
+                    }
+                } catch (_) {}
+                return {
+                    nama: "Lokasi Terdeteksi",
+                    sub: `Koordinat ${lat.toFixed(2)}, ${lon.toFixed(2)}`
+                };
+            }
+
+            async function tampilkanCuacaUntukKoordinat(loc) {
+                sembunyiError();
+                statusHujan.textContent = "Memuat cuaca...";
+
+                try {
+                    const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&current=temperature_2m,relative_humidity_2m,rain,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=${encodeURIComponent(loc.tz || "auto")}&forecast_days=2`;
+
+                    const res = await fetch(url);
+                    if (!res.ok) throw new Error("Gagal mengambil data cuaca.");
+                    const data = await res.json();
+
+                    const curr = data.current;
+                    const kondisi = deskripsiCuaca[curr.weather_code] || "Berawan";
+                    const sedangHujan = curr.rain > 0 || kodeHujan.has(curr.weather_code);
+
+                    const maxHariIni = Math.round(data.daily.temperature_2m_max[0]);
+                    const minHariIni = Math.round(data.daily.temperature_2m_min[0]);
+                    const probMaxHariIni = data.daily.precipitation_probability_max[0];
+
+                    namaLokasi.textContent = loc.nama;
+                    subLokasi.textContent = loc.sub;
+                    suhuUtama.innerHTML = `${Math.round(curr.temperature_2m)}&deg;`;
+                    statusHujan.textContent = sedangHujan
+                        ? `Bakal / Sedang Hujan • ${kondisi}`
+                        : `Kemungkinan Kecil Hujan • ${kondisi}`;
+                    minMaxSuhu.innerHTML = `Tertinggi ${maxHariIni}&deg; &bull; Terendah ${minHariIni}&deg;`;
+
+                    peluangHujan.textContent = probMaxHariIni !== undefined ? `${probMaxHariIni}%` : "--%";
+                    curahHujan.textContent = `${curr.rain ?? 0} mm`;
+                    kelembapan.textContent = `${curr.relative_humidity_2m}%`;
+                    angin.textContent = `${Math.round(curr.wind_speed_10m)} km/j`;
+                    waktuUpdate.textContent = `Pembaruan: ${curr.time.replace("T", " ")}`;
+
+                    sinkronkanPetaWindy(loc.nama, loc.lat, loc.lon);
+
+                    const idxSekarang = data.hourly.time.findIndex((t) => t >= curr.time);
+                    const startIdx = idxSekarang >= 0 ? idxSekarang : 0;
+                    daftarJam.innerHTML = "";
+
+                    for (let i = startIdx; i < Math.min(startIdx + 8, data.hourly.time.length); i++) {
+                        const jamStr = data.hourly.time[i].slice(11, 16);
+                        const suhuJam = Math.round(data.hourly.temperature_2m[i]);
+                        const probJam = data.hourly.precipitation_probability[i] ?? 0;
+                        const labelJam = deskripsiCuaca[data.hourly.weather_code[i]] || "Berawan";
+
+                        const itemJam = document.createElement("div");
+                        itemJam.className = "border rounded-3 p-2 text-center flex-shrink-0";
+                        itemJam.style.minWidth = "92px";
+                        itemJam.innerHTML = `
+                            <div class="small fw-semibold">${jamStr}</div>
+                            <div class="fs-6 fw-bold my-1">${suhuJam}&deg;</div>
+                            <div class="small text-primary">${probJam}% hujan</div>
+                            <div class="small fg-3 text-truncate" title="${labelJam}">${labelJam}</div>
+                        `;
+                        daftarJam.appendChild(itemJam);
+                    }
+                } catch (err) {
+                    tampilError(err.message || "Terjadi kesalahan saat memuat cuaca.");
+                    statusHujan.textContent = "Gagal memuat data";
+                }
+            }
+
+            async function muatCuacaDariNama(query) {
+                try {
+                    const loc = await cariLokasiDariNama(query);
+                    await tampilkanCuacaUntukKoordinat(loc);
+                } catch (err) {
+                    tampilError(err.message || "Wilayah tidak ditemukan.");
+                    statusHujan.textContent = "Pencarian gagal";
+                }
+            }
+
+            function deteksiLokasiOtomatis(pakaiFallbackBandung = true) {
+                if (!navigator.geolocation) {
+                    if (pakaiFallbackBandung) tampilkanCuacaUntukKoordinat(LOKASI_DEFAULT);
+                    return;
+                }
+
+                statusHujan.textContent = "Mendeteksi lokasi...";
+                navigator.geolocation.getCurrentPosition(
+                    async (posisi) => {
+                        const lat = posisi.coords.latitude;
+                        const lon = posisi.coords.longitude;
+                        const infoWilayah = await namaWilayahDariKoordinat(lat, lon);
+                        await tampilkanCuacaUntukKoordinat({
+                            nama: infoWilayah.nama,
+                            sub: infoWilayah.sub,
+                            lat,
+                            lon,
+                            tz: "auto"
+                        });
+                    },
+                    () => {
+                        if (pakaiFallbackBandung) {
+                            tampilkanCuacaUntukKoordinat(LOKASI_DEFAULT);
+                        } else {
+                            tampilError("Izin lokasi ditolak atau tidak tersedia. Silakan cari wilayah secara manual.");
+                            statusHujan.textContent = "Lokasi tidak aktif";
+                        }
+                    },
+                    { enableHighAccuracy: true, timeout: 8000, maximumAge: 300000 }
+                );
+            }
+
+            formCari.addEventListener("submit", function (e) {
+                e.preventDefault();
+                if (!inputKota.value.trim()) {
+                    tampilError("Masukkan nama kota atau daerah terlebih dahulu.");
+                    return;
+                }
+                muatCuacaDariNama(inputKota.value.trim());
+            });
+
+            document.querySelectorAll(".btn-kota").forEach((btn) => {
+                btn.addEventListener("click", function () {
+                    const kota = this.dataset.kota;
+                    inputKota.value = kota;
+                    muatCuacaDariNama(kota);
+                });
+            });
+
+            btnLokasiSaya.addEventListener("click", function () {
+                deteksiLokasiOtomatis(false);
+            });
+
+            window.addEventListener("DOMContentLoaded", function () {
+                deteksiLokasiOtomatis(true);
+            });
+        </script>
+        <script src="js/script.js"></script>
+    </body>
+</html>
