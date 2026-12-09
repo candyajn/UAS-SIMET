@@ -1,162 +1,86 @@
-/* ============================================================
-   Meteorologist Mengudara! - gaya terinspirasi Airbnb
-   Terang, bersih, sudut membulat, aksen merah-koral
-   Catatan: hapus data-bs-theme="dark" dari tag <html> agar
-   Bootstrap memakai tema terang.
-   ============================================================ */
-
-:root {
-    --brand: #ff385c;
-    --brand-dark: #e00b41;
-    --ink: #222222;
-    --muted: #717171;
-    --line: #ebebeb;
-    --surface: #ffffff;
-    --soft: #f7f7f7;
-    --radius-lg: 1rem;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
-    --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.12);
-}
-
-body {
-    background-color: var(--surface);
-    color: var(--ink);
-    font-family: "Inter", "Circular", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-
-/* ---------- Navbar ---------- */
+/* Warna latar kapsul utama navbar */
 .custom-navbar-pill {
-    background-color: var(--surface);
-    border-bottom: 1px solid var(--line);
-    box-shadow: var(--shadow-sm);
+    background-color: #e2e2e2;
 }
 
+/* Lingkaran hitam untuk placeholder logo */
 .logo-circle {
-    width: 44px;
-    height: 44px;
-    background-color: var(--brand);
+    width: 48px;
+    height: 48px;
+    background-color: #000000;
     color: #ffffff;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 0.75rem;
-    font-weight: 700;
     flex-shrink: 0;
 }
 
-/* Item menu: teks polos, garis bawah saat aktif (seperti tab Airbnb) */
+/* Gaya kotak abu-abu pada setiap item menu */
 .custom-nav-btn {
-    background-color: transparent !important;
-    color: var(--muted) !important;
-    font-weight: 600;
+    background-color: #bdbdbd !important;
+    color: #000000 !important;
+    font-weight: 700;
     font-size: 0.9rem;
-    border-radius: 0 !important;
-    padding: 0.5rem 0.75rem !important;
+    border-radius: 0.65rem;
+    padding: 0.5rem 1rem !important;
     text-align: center;
-    white-space: nowrap;
-    border-bottom: 2px solid transparent;
-    transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.custom-nav-btn:hover {
-    color: var(--ink) !important;
-    border-bottom-color: var(--line);
-}
-
-.custom-nav-btn.active {
-    color: var(--ink) !important;
-    border-bottom-color: var(--ink);
-}
-
-/* ---------- Kotak cari kapsul ---------- */
-.custom-search-box {
-    background-color: var(--surface);
-    border-radius: 50rem;
-    padding: 0.3rem 0.35rem 0.3rem 1.1rem;
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow-sm);
-    min-width: 200px;
-    max-width: 320px;
-    transition: box-shadow 0.2s ease;
-}
-
-.custom-search-box:hover,
-.custom-search-box:focus-within {
-    box-shadow: var(--shadow-md);
-}
-
-.custom-search-input {
-    font-size: 0.875rem;
-    color: var(--ink);
-    background: transparent;
-}
-
-.custom-search-btn {
-    background-color: var(--brand);
-    color: #ffffff;
-    border-radius: 50%;
-    width: 34px;
-    height: 34px;
-    min-height: 34px;
-    flex-shrink: 0;
-    border: none;
-}
-
-.custom-search-btn:hover {
-    background-color: var(--brand-dark);
-}
-
-/* ---------- Tombol Daftar ---------- */
-.custom-btn-daftar {
-    background-color: var(--ink);
-    color: #ffffff;
-    border-radius: 50rem;
-    padding: 0.6rem 1.4rem;
-    border: none;
-    font-weight: 600;
     white-space: nowrap;
     transition: background-color 0.2s ease;
 }
 
+.custom-nav-btn:hover,
+.custom-nav-btn.active {
+    background-color: #a6a6a6 !important;
+    color: #000000 !important;
+}
+
+/* Kotak Search Kapsul di dalam Navbar */
+.custom-search-box {
+    background-color: #ffffff;
+    border-radius: 50rem;
+    padding: 0.2rem 0.25rem 0.2rem 0.9rem;
+    border: 1px solid #bdbdbd;
+    min-width: 160px;
+    max-width: 210px;
+}
+
+.custom-search-input {
+    font-size: 0.875rem;
+    color: #000000;
+}
+
+.custom-search-btn {
+    background-color: #bdbdbd;
+    color: #000000;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+    flex-shrink: 0;
+}
+
+.custom-search-btn:hover {
+    background-color: #a6a6a6;
+}
+
+/* Gaya tombol "Daftar" di luar kapsul sebelah kanan */
+.custom-btn-daftar {
+    background-color: #d6d6d6;
+    color: #000000;
+    border-radius: 0.65rem;
+    padding: 0.65rem 1.5rem;
+    border: none;
+    white-space: nowrap;
+}
+
 .custom-btn-daftar:hover {
-    background-color: #000000;
-    color: #ffffff;
+    background-color: #bdbdbd;
+    color: #000000;
 }
 
-/* ---------- Kartu konten ---------- */
-.card {
-    background-color: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
-}
-
-.card-header {
-    background-color: var(--soft);
-    border-bottom: 1px solid var(--line);
-    font-weight: 700;
-}
-
-.card .btn {
-    border-radius: 50rem;
-    font-weight: 600;
-}
-
-/* Lencana kecil di kanan header kartu */
-.badge {
-    border-radius: 50rem;
-    font-weight: 600;
-}
-
-/* ---------- Ticker berita ---------- */
+/* Wadah pembungkus teks berjalan */
 .ticker-wrapper {
     width: 100%;
     overflow: hidden;
@@ -164,12 +88,14 @@ body {
     position: relative;
 }
 
+/* Animasi pergerakan teks dari kanan ke kiri */
 .ticker-move {
     display: inline-block;
     padding-left: 100%;
     animation: ticker-scroll 22s linear infinite;
 }
 
+/* Berhenti sejenak saat kursor diarahkan ke teks agar mudah dibaca/diklik */
 .ticker-wrapper:hover .ticker-move {
     animation-play-state: paused;
 }
@@ -178,13 +104,14 @@ body {
     display: inline-flex;
     align-items: center;
     font-size: 0.9rem;
-    color: var(--ink); /* sebelumnya var(--bs-fg-body), variabel itu tidak ada di Bootstrap */
+    color: var(--bs-fg-body);
 }
 
+/* Pengganti ikon titik hitam (<i class="fa fa-circle">) tanpa perlu FontAwesome */
 .dot-indicator {
     width: 10px;
     height: 10px;
-    background-color: var(--brand);
+    background-color: #212529;
     border-radius: 50%;
     display: inline-block;
     margin-right: 0.5rem;
@@ -198,11 +125,4 @@ body {
     100% {
         transform: translateX(-100%);
     }
-}
-
-/* ---------- Footer ---------- */
-footer {
-    color: var(--muted);
-    border-top: 1px solid var(--line);
-    background-color: var(--soft);
 }
