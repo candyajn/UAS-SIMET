@@ -142,7 +142,7 @@
                                 type="text" 
                                 id="input-wilayah" 
                                 class="form-control rounded-pill px-4" 
-                                placeholder="Cari kota atau daerah lain (contoh: Bandung, Magelang, Blora, Semarang, Jakarta)..." 
+                                placeholder="Cari kota atau daerah lain (contoh: Bandung, Magelang, Blora, Semarang, Tokyo)..." 
                                 aria-label="Cari kota atau daerah">
                         </div>
                         <div class="col-6 col-md-2 d-grid">
@@ -306,6 +306,7 @@
             const LOKASI_DEFAULT = {
                 nama: "Bandung",
                 sub: "Jawa Barat, Indonesia",
+                countryCode: "ID",
                 lat: -6.9175,
                 lon: 107.6191,
                 tz: "Asia/Jakarta"
@@ -350,6 +351,8 @@
             const btnLokasiSaya = document.getElementById("btn-lokasi-saya");
             const btnModeGrafik = document.getElementById("btn-mode-grafik");
             const btnModePeta = document.getElementById("btn-mode-peta");
+            const btnBmkg = document.querySelector('.model-btn[data-model="bmkg"]');
+            const btnEcmwf = document.querySelector('.model-btn[data-model="ecmwf"]');
 
             function arahAnginIndonesia(deg) {
                 if (deg === undefined || deg === null || Number.isNaN(deg)) return "--";
@@ -365,6 +368,25 @@
                 const ns = lat >= 0 ? "N" : "S";
                 const ew = lon >= 0 ? "E" : "W";
                 return `${Math.abs(lat).toFixed(2)}°${ns} ${Math.abs(lon).toFixed(2)}°${ew}`;
+            }
+
+            function adalahWilayahIndonesia(loc) {
+                if (!loc) return true;
+                if (loc.countryCode) return loc.countryCode.toUpperCase() === "ID";
+                return /indonesia/i.test(loc.sub || "");
+            }
+
+            function sesuaikanTombolModel(loc) {
+                const diIndonesia = adalahWilayahIndonesia(loc);
+                if (btnBmkg) {
+                    btnBmkg.classList.toggle("d-none", !diIndonesia);
+                }
+
+                if (!diIndonesia && modelAktif === "bmkg") {
+                    modelAktif = "ecmwf";
+                    document.querySelectorAll(".model-btn").forEach((b) => b.classList.remove("active"));
+                    if (btnEcmwf) btnEcmwf.classList.add("active");
+                }
             }
 
             function tampilError(msg) {
@@ -483,6 +505,7 @@
                 return {
                     nama: item.name,
                     sub: [item.admin1, item.country].filter(Boolean).join(", "),
+                    countryCode: item.country_code || "",
                     lat: item.latitude,
                     lon: item.longitude,
                     tz: item.timezone || "auto"
@@ -500,7 +523,8 @@
                             if (namaKota) {
                                 return {
                                     nama: namaKota,
-                                    sub: [item.admin1, item.country].filter(Boolean).join(", ") || "Indonesia"
+                                    sub: [item.admin1, item.country].filter(Boolean).join(", ") || "Indonesia",
+                                    countryCode: item.country_code || ""
                                 };
                             }
                         }
@@ -515,7 +539,8 @@
                         if (namaKota) {
                             return {
                                 nama: namaKota,
-                                sub: [bdc.principalSubdivision, bdc.countryName].filter(Boolean).join(", ") || "Indonesia"
+                                sub: [bdc.principalSubdivision, bdc.countryName].filter(Boolean).join(", ") || "Indonesia",
+                                countryCode: bdc.countryCode || ""
                             };
                         }
                     }
@@ -531,7 +556,9 @@
 
                 lokasiAktif = loc;
                 modelAktif = modelKey;
-                const cfg = KONFIG_MODEL[modelKey] || KONFIG_MODEL.ecmwf;
+                sesuaikanTombolModel(loc);
+
+                const cfg = KONFIG_MODEL[modelAktif] || KONFIG_MODEL.ecmwf;
 
                 judulWilayah.textContent = `Pantauan & Prakiraan Atmosfer — ${loc.nama}`;
                 statusRingkas.textContent = `${loc.sub} • Memperbarui data (${cfg.label})...`;
@@ -635,6 +662,7 @@
                         await muatDataCuaca({
                             nama: info.nama,
                             sub: info.sub,
+                            countryCode: info.countryCode,
                             lat: pos.coords.latitude,
                             lon: pos.coords.longitude,
                             tz: "auto"
@@ -671,6 +699,7 @@
                             await muatDataCuaca({
                                 nama: info.nama,
                                 sub: info.sub,
+                                countryCode: info.countryCode,
                                 lat: pos.coords.latitude,
                                 lon: pos.coords.longitude,
                                 tz: "auto"
