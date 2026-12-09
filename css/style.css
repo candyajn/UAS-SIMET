@@ -64,7 +64,7 @@
 
   /* [E] HEADER, PITA LATEST NEWS & FOOTER */
   --header-bg: rgba(255, 255, 255, 0.95);
-  --header-height: 4rem;
+  --header-height: 4.5rem;
   --ticker-speed: 24s;
   --footer-bg: var(--bg-white);
 
@@ -77,7 +77,7 @@
   --radius-xl: 1rem;
   --shadow-card: 0 2px 8px rgba(11, 60, 120, 0.05);
   --shadow-card-hover: 0 10px 24px rgba(11, 60, 120, 0.12);
-  --brand-logo-height: 3.125rem;
+  --brand-logo-height: 3.375rem;
   --news-img-height: 175px;
   --map-height: 440px;
 
@@ -317,7 +317,7 @@ main {
 .brand-logo {
   height: var(--brand-logo-height);
   width: auto;
-  max-width: 11rem;
+  max-width: 16rem;
   object-fit: contain;
   display: block;
 }
