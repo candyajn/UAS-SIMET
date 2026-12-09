@@ -213,7 +213,7 @@
           </div>
 
           <!-- Kartu Pantauan Cepat -->
-          <div id="heroQuickBox" class="hero-visual hero-quick-box">
+          <div class="hero-visual hero-quick-box">
             <div class="hero-quick-top">
               <div>
                 <p class="hero-quick-kicker">PANTAUAN CEPAT</p>
@@ -450,4 +450,161 @@
                     </a>
                   </li>
                   <li>
-                    <a href="LibraryData.html?dataset=nasa-
+                    <a href="LibraryData.html?dataset=nasa-merra2" class="quick-list-link">
+                      <div>
+                        <p class="quick-list-title">NASA MERRA-2</p>
+                        <p class="quick-list-sub">Reanalisis · ~0.5° × 0.625° · Per Jam</p>
+                      </div>
+                      <span class="quick-list-action">Buka &rarr;</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <a href="LibraryData.html" class="text-link-emerald">
+                  <span>Lihat Semua 9 Library Data</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Card 04: Tentang Kami & Profil -->
+            <article class="card split-card span-7">
+              <div class="split-card-img">
+                <img
+                  src="img/synoptic-lab.jpg"
+                  alt="Meja riset laboratorium meteorologi menampilkan peta tekanan sinoptik dan garis angin"
+                />
+              </div>
+
+              <div class="split-card-content">
+                <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                  <div class="card-index">
+                    <span class="card-index-num" style="color:var(--ink-primary);">04</span>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>Kelompok 7 SIMET</span>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>ME3105</span>
+                  </div>
+
+                  <h3 class="card-title">Tentang Kami &amp; Profil Portal</h3>
+
+                  <p class="card-body" style="margin-top:0;">
+                    Mengenal 7 anggota tim pengembang Kelompok 7 SIMET serta halaman profil &amp;
+                    pencarian cepat Meteo Vault.
+                  </p>
+
+                  <div class="split-meta-grid">
+                    <div>
+                      <p style="color:var(--ink-muted);">Anggota Tim</p>
+                      <p style="font-weight:600;margin-top:0.125rem;">7 Mahasiswa (Nama &amp; NIM)</p>
+                    </div>
+                    <div>
+                      <p style="color:var(--ink-muted);">Mata Kuliah</p>
+                      <p style="font-weight:600;margin-top:0.125rem;">ME3105 SIMET</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cta-row">
+                  <a href="TentangKami.html" class="text-link-blue" style="color:var(--ink-primary);">
+                    <span>Tentang Kami</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                  <a href="timlogo.html" class="text-link-blue">
+                    <span>Buka Profil &amp; Logo</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- 4. FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p style="font-family:var(--font-display);font-weight:700;">Meteo Vault</p>
+          <p style="font-size:0.75rem;color:var(--ink-muted);margin-top:0.25rem;">
+            &copy; 2026 Kelompok 7 SIMET &mdash; ME3105 Sistem Informasi Meteorologi
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Navigasi kaki">
+          <a href="index.html">Beranda</a>
+          <a href="LibraryData.html">Library Data</a>
+          <a href="CuacaTerkini.html">Cuaca Terkini</a>
+          <a href="FenomenaTerkini.html">Fenomena Terkini</a>
+          <a href="TentangKami.html">Tentang Kami</a>
+          <a href="timlogo.html">Profil &amp; Logo</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Library Chart.js + Skrip Vanilla JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/data.js"></script>
+    <script>
+      (function () {
+        const KOTA_HERO = {
+          Bandung: { lat: -6.9175, lon: 107.6191, sub: "Jawa Barat, Indonesia" },
+          Jakarta: { lat: -6.2088, lon: 106.8456, sub: "DKI Jakarta, Indonesia" },
+          Surabaya: { lat: -7.2575, lon: 112.7521, sub: "Jawa Timur, Indonesia" }
+        };
+
+        const elCity = document.getElementById("heroQuickCity");
+        const elRegion = document.getElementById("heroQuickRegion");
+        const elTemp = document.getElementById("heroQuickTemp");
+        const elWind = document.getElementById("heroQuickWind");
+        const elHum = document.getElementById("heroQuickHum");
+        const pills = document.querySelectorAll(".hero-city-pill");
+
+        if (!elCity || !elTemp) return;
+
+        async function muatPantauanCepat(namaKota = "Bandung") {
+          const info = KOTA_HERO[namaKota] || KOTA_HERO.Bandung;
+          elCity.textContent = namaKota;
+          elRegion.textContent = info.sub;
+          elTemp.textContent = "...";
+
+          pills.forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.city === namaKota);
+          });
+
+          try {
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${info.lat}&longitude=${info.lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=Asia%2FJakarta`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error("Respon API gagal");
+            const data = await res.json();
+            const c = data.current || {};
+
+            if (typeof c.temperature_2m === "number") {
+              elTemp.textContent = `${Math.round(c.temperature_2m)}°C`;
+            }
+            if (typeof c.wind_speed_10m === "number") {
+              elWind.textContent = `${Math.round(c.wind_speed_10m)} km/j`;
+            }
+            if (typeof c.relative_humidity_2m === "number") {
+              elHum.textContent = `${Math.round(c.relative_humidity_2m)}%`;
+            }
+          } catch (_) {
+            elTemp.textContent = "--°C";
+            elWind.textContent = "-- km/j";
+            elHum.textContent = "--%";
+          }
+        }
+
+        pills.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            muatPantauanCepat(btn.dataset.city);
+          });
+        });
+
+        muatPantauanCepat("Bandung");
+      })();
+    </script>
+  </body>
+</html>
