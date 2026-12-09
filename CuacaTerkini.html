@@ -286,24 +286,46 @@
             }
 
             async function namaWilayahDariKoordinat(lat, lon) {
-                try {
-                    const res = await fetch(`https://geocoding-api.open-meteo.com/v1/reverse?latitude=${lat}&longitude=${lon}&count=1&language=id&format=json`);
-                    if (res.ok) {
-                        const data = await res.json();
-                        if (data.results && data.results.length > 0) {
-                            const item = data.results[0];
-                            return {
-                                nama: item.name || "Lokasi Anda",
-                                sub: [item.admin2 || item.admin1, item.country].filter(Boolean).join(", ") || `${lat.toFixed(2)}, ${lon.toFixed(2)}`
-                            };
-                        }
-                    }
-                } catch (_) {}
+    // 1. Coba reverse geocoding Open-Meteo
+    try {
+        const res = await fetch(`https://geocoding-api.open-meteo.com/v1/reverse?latitude=${lat}&longitude=${lon}&count=1&language=id&format=json`);
+        if (res.ok) {
+            const data = await res.json();
+            if (data.results && data.results.length > 0) {
+                const item = data.results[0];
+                const namaKota = item.city || item.name || item.locality || item.district || item.admin3 || item.admin2;
+                const daerah = [item.admin1, item.country].filter(Boolean).join(", ");
+                if (namaKota) {
+                    return {
+                        nama: namaKota,
+                        sub: daerah || "Indonesia"
+                    };
+                }
+            }
+        }
+    } catch (_) {}
+
+    // 2. Cadangan pakai BigDataCloud agar nama kota tetap ketemu
+    try {
+        const resBdc = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=id`);
+        if (resBdc.ok) {
+            const bdc = await resBdc.json();
+            const namaKota = bdc.city || bdc.locality || (bdc.行政区域 && bdc.行政区域[0]) || bdc.principalSubdivision;
+            const daerah = [bdc.principalSubdivision, bdc.countryName].filter(Boolean).filter((v, i, a) => v && v !== namaKota && a.indexOf(v) === i).join(", ");
+            if (namaKota) {
                 return {
-                    nama: "Lokasi Terdeteksi",
-                    sub: `Koordinat ${lat.toFixed(2)}, ${lon.toFixed(2)}`
+                    nama: namaKota,
+                    sub: daerah || "Indonesia"
                 };
             }
+        }
+    } catch (_) {}
+
+    return {
+        nama: "Bandung",
+        sub: "Jawa Barat, Indonesia"
+    };
+}
 
             async function tampilkanCuacaUntukKoordinat(loc) {
                 sembunyiError();
