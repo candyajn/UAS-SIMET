@@ -184,4 +184,437 @@
                     id="heroSearchInput"
                     type="search"
                     class="search-input"
-                    placeholder
+                    placeholder="Cari dataset ERA5, Himawari, stasiun Blora, atau fenomena..."
+                    aria-label="Cari data meteorologi"
+                  />
+                  <button
+                    type="button"
+                    id="heroSearchClear"
+                    class="search-clear-btn hidden"
+                    aria-label="Hapus kata kunci"
+                  >
+                    &#10005;
+                  </button>
+                  <button type="submit" class="search-submit-btn">Cari</button>
+                </div>
+                <div id="heroSearchDropdown" class="search-dropdown hidden"></div>
+              </form>
+
+              <div class="cta-row">
+                <a href="CuacaTerkini.html" class="btn-primary">
+                  <span>Pantau Cuaca Terkini</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+                <a href="LibraryData.html" class="btn-secondary">
+                  <span>Buka Library Data (9)</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kartu Pantauan Cepat -->
+          <div id="heroQuickBox" class="hero-visual hero-quick-box">
+            <div class="hero-quick-top">
+              <div>
+                <p class="hero-quick-kicker">PANTAUAN CEPAT</p>
+                <h2 id="heroQuickCity" class="hero-quick-city">Bandung</h2>
+                <p id="heroQuickRegion" class="hero-quick-sub">Jawa Barat, Indonesia</p>
+              </div>
+              <span class="hero-quick-badge">Open-Meteo</span>
+            </div>
+
+            <div class="hero-quick-stats">
+              <div>
+                <span class="hero-quick-label">Suhu Saat Ini</span>
+                <div id="heroQuickTemp" class="hero-quick-temp">--°C</div>
+              </div>
+              <div class="hero-quick-meta">
+                <div>Angin: <strong id="heroQuickWind">-- km/j</strong></div>
+                <div>Kelembapan: <strong id="heroQuickHum">--%</strong></div>
+              </div>
+            </div>
+
+            <div class="hero-quick-bottom">
+              <div class="hero-quick-pills">
+                <button type="button" class="hero-city-pill active" data-city="Bandung">Bandung</button>
+                <button type="button" class="hero-city-pill" data-city="Jakarta">Jakarta</button>
+                <button type="button" class="hero-city-pill" data-city="Surabaya">Surabaya</button>
+              </div>
+              <a href="CuacaTerkini.html" class="hero-quick-link">Detail &rarr;</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 4-Column Synoptic Summary Strip -->
+      <section class="summary-strip-wrap" aria-label="Ringkasan sistem informasi meteorologi">
+        <div class="container">
+          <div class="summary-strip">
+            <a href="CuacaTerkini.html" class="summary-cell">
+              <p class="summary-cell-label">Model Ensemble</p>
+              <p class="summary-cell-val">ECMWF · GFS · ICON · BMKG</p>
+            </a>
+            <a href="CuacaTerkini.html?station=blora" class="summary-cell">
+              <p class="summary-cell-label">Stasiun Pantauan</p>
+              <p class="summary-cell-val">Blora · Semarang · Bandung</p>
+            </a>
+            <a href="LibraryData.html" class="summary-cell">
+              <p class="summary-cell-label">Katalog Dataset</p>
+              <p class="summary-cell-val">9 Sumber · Tutorial &amp; Colab</p>
+            </a>
+            <a href="FenomenaTerkini.html" class="summary-cell">
+              <p class="summary-cell-label">Sorotan Kejadian</p>
+              <p id="summarySorotanTime" class="summary-cell-val">01 Des 2026 · 16:15 WIB</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Asymmetric 4-Card Bento Grid -->
+      <div class="container">
+        <section class="bento-section">
+          <div class="bento-header">
+            <div>
+              <p class="section-kicker">Direktori Portal SIMET</p>
+              <h2 class="section-title">Eksplorasi Modul &amp; Informasi Cuaca</h2>
+            </div>
+            <p class="section-desc">
+              Klik kartu atau tab di bawah untuk langsung meninjau prakiraan, laporan kejadian, dan
+              skrip data.
+            </p>
+          </div>
+
+          <div class="bento-grid">
+            <!-- Card 01: Cuaca Terkini -->
+            <article class="card bento-card span-7">
+              <div style="display:flex;flex-direction:column;gap:1rem;">
+                <div class="card-meta-row">
+                  <div class="card-index">
+                    <span class="card-index-num">01</span>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>Ensemble Forecast</span>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>Kabupaten Blora</span>
+                  </div>
+
+                  <div id="homeModelTabs" class="tab-group" role="tablist" aria-label="Pilih model prakiraan">
+                    <button type="button" role="tab" class="tab-btn active" data-model="ECMWF" aria-selected="true">ECMWF</button>
+                    <button type="button" role="tab" class="tab-btn" data-model="GFS" aria-selected="false">GFS</button>
+                    <button type="button" role="tab" class="tab-btn" data-model="ICON" aria-selected="false">ICON</button>
+                    <button type="button" role="tab" class="tab-btn" data-model="BMKG" aria-selected="false">BMKG</button>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 class="card-title">Cuaca Terkini — Pantauan &amp; Prakiraan Atmosfer</h3>
+                  <p id="homeModelDesc" class="card-body">
+                    Cuplikan kondisi suhu udara, kecepatan angin, dan peluang hujan dari gabungan
+                    model ECMWF IFS HRES (9 km · Global).
+                  </p>
+                </div>
+
+                <div class="kpi-strip">
+                  <div>
+                    <p class="kpi-label">Suhu 18:00 WIB</p>
+                    <p id="homeTempPeak" class="kpi-val">26.4 <span class="kpi-unit">°C</span></p>
+                  </div>
+                  <div>
+                    <p class="kpi-label">Kecepatan Angin</p>
+                    <p id="homeWindPeak" class="kpi-val">22 <span class="kpi-unit">kt</span></p>
+                  </div>
+                  <div>
+                    <p class="kpi-label">Peluang Hujan</p>
+                    <p id="homeRainPeak" class="kpi-val blue">90 <span class="kpi-unit">%</span></p>
+                  </div>
+                  <div>
+                    <p class="kpi-label">Tekanan Udara</p>
+                    <p id="homePressPeak" class="kpi-val">1007.5 <span class="kpi-unit">hPa</span></p>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="chart-header">
+                    <div class="chart-legend">
+                      <span class="legend-item"><span class="legend-line-blue" aria-hidden="true"></span>Suhu (°C)</span>
+                      <span class="legend-item"><span class="legend-line-sky" aria-hidden="true"></span>Peluang Hujan (%)</span>
+                    </div>
+                    <span id="homeChartStatus" class="mono" style="color:var(--ink-soft);">Arahkan kursor ke grafik untuk detail</span>
+                  </div>
+                  <div class="chart-canvas-wrap">
+                    <canvas id="ensembleChartHome" aria-label="Grafik prakiraan suhu udara dan peluang hujan"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-footer-row">
+                <span id="homeModelCycle" class="mono" style="font-size:0.75rem;color:var(--ink-soft);">Siklus 12 UTC</span>
+                <a href="CuacaTerkini.html?station=blora" class="text-link-blue">
+                  <span>Lihat Cuaca Terkini &amp; Peta</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Card 02: Fenomena Terkini -->
+            <article class="dark-card span-5">
+              <div class="dark-card-media">
+                <img
+                  src="img/blora-storm.jpg"
+                  alt="Kondisi hujan lebat dan angin kencang menerjang jalanan Kabupaten Blora pada sore hari"
+                />
+                <div class="dark-card-media-overlay" aria-hidden="true"></div>
+                <div class="dark-card-media-tag">
+                  <span>02 · Sorotan Kejadian</span>
+                  <span id="homeHighlightTime">01 Des 2026 · 16:15 WIB</span>
+                </div>
+              </div>
+
+              <div class="dark-card-body">
+                <div>
+                  <h3 id="homeHighlightHeadline" class="dark-card-title">
+                    Fenomena Terkini — Cuaca Ekstrem Kab. Blora
+                  </h3>
+                  <p id="homeHighlightSummary" class="dark-card-text">
+                    Ringkasan kejadian angin kencang dan hujan lebat pada 16:15 WIB yang memicu
+                    pohon tumbang serta gangguan transportasi di Jawa Tengah.
+                  </p>
+
+                  <ul class="dark-impact-list">
+                    <li class="dark-impact-item">
+                      <span class="dark-impact-dash" aria-hidden="true">&mdash;</span>
+                      <span>Hembusan angin kencang sesaat terpantau mencapai 24–28 knot</span>
+                    </li>
+                    <li class="dark-impact-item">
+                      <span class="dark-impact-dash" aria-hidden="true">&mdash;</span>
+                      <span>Curah hujan berintensitas lebat dalam durasi singkat (15:45–17:10 WIB)</span>
+                    </li>
+                    <li class="dark-impact-item">
+                      <span class="dark-impact-dash" aria-hidden="true">&mdash;</span>
+                      <span>Pohon tumbang di beberapa ruas jalan penghubung antarkecamatan</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div style="padding-top:0.5rem;">
+                  <a href="FenomenaTerkini.html" class="btn-amber">
+                    <span>Baca Fenomena Terkini</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 03: Library Data -->
+            <article class="card bento-card span-5">
+              <div style="display:flex;flex-direction:column;gap:1rem;">
+                <div class="card-index">
+                  <span class="card-index-num" style="color:var(--emerald-text);">03</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>9 Dataset · Tutorial &amp; Colab</span>
+                </div>
+
+                <div>
+                  <h3 class="card-title">Library Data — Katalog Sumber Meteorologi</h3>
+                  <p class="card-body">
+                    Klik sumber data di bawah untuk langsung membuka panduan web dan skrip Python
+                    Google Colab-nya.
+                  </p>
+                </div>
+
+                <ul class="quick-list">
+                  <li>
+                    <a href="LibraryData.html?dataset=copernicus-era5" class="quick-list-link">
+                      <div>
+                        <p class="quick-list-title">Copernicus (ERA5)</p>
+                        <p class="quick-list-sub">Reanalisis · ~0.25° · Per Jam</p>
+                      </div>
+                      <span class="quick-list-action">Buka &rarr;</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="LibraryData.html?dataset=nasa-gpm-imerg" class="quick-list-link">
+                      <div>
+                        <p class="quick-list-title">NASA GPM IMERG</p>
+                        <p class="quick-list-sub">Satelit · ~0.1° · 30 Menit</p>
+                      </div>
+                      <span class="quick-list-action">Buka &rarr;</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="LibraryData.html?dataset=chirps" class="quick-list-link">
+                      <div>
+                        <p class="quick-list-title">CHIRPS</p>
+                        <p class="quick-list-sub">Satelit · ~0.05° · Harian</p>
+                      </div>
+                      <span class="quick-list-action">Buka &rarr;</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="LibraryData.html?dataset=nasa-merra2" class="quick-list-link">
+                      <div>
+                        <p class="quick-list-title">NASA MERRA-2</p>
+                        <p class="quick-list-sub">Reanalisis · ~0.5° × 0.625° · Per Jam</p>
+                      </div>
+                      <span class="quick-list-action">Buka &rarr;</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <a href="LibraryData.html" class="text-link-emerald">
+                  <span>Lihat Semua 9 Library Data</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Card 04: Tentang Kami & Profil -->
+            <article class="card bento-card span-7 about-bento-card">
+              <div style="display:flex;flex-direction:column;gap:1rem;">
+                <div class="card-meta-row">
+                  <div class="card-index">
+                    <span class="card-index-num" style="color:var(--blue-primary);">04</span>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>Kelompok 7 SIMET</span>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>ME3105</span>
+                  </div>
+                  <span class="about-pill-tag">Tim Pengembang</span>
+                </div>
+
+                <div>
+                  <h3 class="card-title">Tentang Kami &amp; Profil Portal</h3>
+                  <p class="card-body">
+                    Dikembangkan oleh Kelompok 7 mata kuliah ME3105 Sistem Informasi Meteorologi untuk
+                    menyatukan pemantauan cuaca, arsip fenomena ekstrem, dan katalog dataset atmosfer.
+                  </p>
+                </div>
+
+                <div class="about-highlight-box">
+                  <div>
+                    <p class="about-meta-label">Formasi Tim</p>
+                    <p class="about-meta-val">7 Anggota SIMET</p>
+                  </div>
+                  <div>
+                    <p class="about-meta-label">Mata Kuliah</p>
+                    <p class="about-meta-val">ME3105 · 2026</p>
+                  </div>
+                  <div>
+                    <p class="about-meta-label">Identitas Portal</p>
+                    <p class="about-meta-val">Meteo Vault</p>
+                  </div>
+                </div>
+
+                <ul class="about-feature-list">
+                  <li class="about-feature-item">
+                    <span class="about-feature-dot" aria-hidden="true"></span>
+                    <span>Lihat profil lengkap seluruh anggota tim di halaman Tentang Kami.</span>
+                  </li>
+                  <li class="about-feature-item">
+                    <span class="about-feature-dot" aria-hidden="true"></span>
+                    <span>Cek identitas logo dan ringkasan portal pada halaman Profil &amp; Logo.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="card-footer-row about-card-footer">
+                <a href="TentangKami.html" class="btn-primary btn-sm">
+                  <span>Tentang Kami</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+                <a href="timlogo.html" class="btn-secondary btn-sm">
+                  <span>Buka Profil &amp; Logo</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- 4. FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p style="font-family:var(--font-display);font-weight:700;">Meteo Vault</p>
+          <p style="font-size:0.75rem;color:var(--ink-muted);margin-top:0.25rem;">
+            &copy; 2026 Kelompok 7 SIMET &mdash; ME3105 Sistem Informasi Meteorologi
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Navigasi kaki">
+          <a href="index.html">Beranda</a>
+          <a href="LibraryData.html">Library Data</a>
+          <a href="CuacaTerkini.html">Cuaca Terkini</a>
+          <a href="FenomenaTerkini.html">Fenomena Terkini</a>
+          <a href="TentangKami.html">Tentang Kami</a>
+          <a href="timlogo.html">Profil &amp; Logo</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Library Chart.js + Skrip Vanilla JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/data.js"></script>
+    <script>
+      (function () {
+        const KOTA_HERO = {
+          Bandung: { lat: -6.9175, lon: 107.6191, sub: "Jawa Barat, Indonesia" },
+          Jakarta: { lat: -6.2088, lon: 106.8456, sub: "DKI Jakarta, Indonesia" },
+          Surabaya: { lat: -7.2575, lon: 112.7521, sub: "Jawa Timur, Indonesia" }
+        };
+
+        const elCity = document.getElementById("heroQuickCity");
+        const elRegion = document.getElementById("heroQuickRegion");
+        const elTemp = document.getElementById("heroQuickTemp");
+        const elWind = document.getElementById("heroQuickWind");
+        const elHum = document.getElementById("heroQuickHum");
+        const pills = document.querySelectorAll(".hero-city-pill");
+
+        if (!elCity || !elTemp) return;
+
+        async function muatPantauanCepat(namaKota = "Bandung") {
+          const info = KOTA_HERO[namaKota] || KOTA_HERO.Bandung;
+          elCity.textContent = namaKota;
+          elRegion.textContent = info.sub;
+          elTemp.textContent = "...";
+
+          pills.forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.city === namaKota);
+          });
+
+          try {
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${info.lat}&longitude=${info.lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=Asia%2FJakarta`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error("Respon API gagal");
+            const data = await res.json();
+            const c = data.current || {};
+
+            if (typeof c.temperature_2m === "number") {
+              elTemp.textContent = `${Math.round(c.temperature_2m)}°C`;
+            }
+            if (typeof c.wind_speed_10m === "number") {
+              elWind.textContent = `${Math.round(c.wind_speed_10m)} km/j`;
+            }
+            if (typeof c.relative_humidity_2m === "number") {
+              elHum.textContent = `${Math.round(c.relative_humidity_2m)}%`;
+            }
+          } catch (_) {
+            elTemp.textContent = "--°C";
+            elWind.textContent = "-- km/j";
+            elHum.textContent = "--%";
+          }
+        }
+
+        pills.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            muatPantauanCepat(btn.dataset.city);
+          });
+        });
+
+        muatPantauanCepat("Bandung");
+      })();
+    </script>
+  </body>
+</html>
