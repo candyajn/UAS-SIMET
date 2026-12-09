@@ -3044,8 +3044,8 @@ h1, h2, h3, h4, .hero-title {
 }
 
 .site-header .brand-logo {
-  height: 3.5rem;
+  height: 4rem;
   max-height: none;
-  max-width: 18rem;
+  max-width: 20rem;
   width: auto;
 }
