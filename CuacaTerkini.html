@@ -44,7 +44,7 @@
                                 <a class="nav-link custom-nav-btn" href="FenomenaTerkini.html">Fenomena Terkini</a>
                                 <a class="nav-link custom-nav-btn" href="TentangKami.html">Tentang Kami</a>
                             </div>
-                            <form class="d-flex align-items-center custom-search-box" role="search">
+                            <form class="d-flex align-items-center custom-search-box" role="search" onsubmit="return false;">
                                 <input class="form-ghost custom-search-input" type="search" placeholder="Cari data..." aria-label="Data yang ingin dicari">
                                 <button class="btn-icon custom-search-btn" type="submit" aria-label="Search">
                                     <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
@@ -81,32 +81,260 @@
             </div>
         </div>
         <!-- Header & Navigation Bar end -->
-        
+
         <!-- content start -->
-        <section id="peta-windy" class="container my-4">
-            <div class="card shadow-sm overflow-hidden">
-                <!-- Header Kartu Peta -->
-                <div class="card-header d-flex flex-row justify-content-between align-items-center">
+        <main class="container my-4">
+            <!-- Kartu Pencarian & Cuaca Terkini -->
+            <section id="cuaca-terkini" class="card shadow-sm mb-4">
+                <div class="card-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
                     <div>
-                        <h2 class="h5 fw-bold mb-0">Peta Prakiraan Cuaca Global</h2>
-                        <small class="fg-3">Visualisasi angin, awan, suhu, dan curah hujan sedunia secara real-time</small>
+                        <h1 class="h5 fw-bold mb-0">Cuaca Terkini per Wilayah</h1>
+                        <small class="fg-3">Default terbuka di Bandung • Ketik kota atau daerah lain untuk mengecek kondisi terkini</small>
                     </div>
-                    <span class="badge badge-subtle theme-info">Windy • ECMWF</span>
+                    <span id="status-update" class="badge badge-subtle theme-info">Memuat data...</span>
                 </div>
 
-               <!-- Wadah Peta Responsif -->
+                <div class="card-body">
+                    <!-- Form Pencarian Daerah -->
+                    <form id="form-cari-kota" class="row g-2 mb-4">
+                        <div class="col-12 col-sm-9 col-md-10">
+                            <input 
+                                type="text" 
+                                id="input-kota" 
+                                class="form-control" 
+                                placeholder="Cari nama kota atau daerah (contoh: Bandung, Jakarta, Surabaya, Tokyo, London)..." 
+                                aria-label="Nama kota atau daerah">
+                        </div>
+                        <div class="col-12 col-sm-3 col-md-2 d-grid">
+                            <button type="submit" class="btn btn-primary fw-semibold">Cari</button>
+                        </div>
+                    </form>
+
+                    <!-- Tombol Pintasan Cepat -->
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <button type="button" class="btn btn-sm btn-outline-secondary btn-kota-cepat" data-kota="Bandung">Bandung</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary btn-kota-cepat" data-kota="Jakarta">Jakarta</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary btn-kota-cepat" data-kota="Surabaya">Surabaya</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary btn-kota-cepat" data-kota="Denpasar">Denpasar</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary btn-kota-cepat" data-kota="Medan">Medan</button>
+                    </div>
+
+                    <!-- Pesan Error / Info -->
+                    <div id="pesan-cuaca" class="alert alert-danger d-none" role="alert"></div>
+
+                    <!-- Ringkasan Cuaca Terkini -->
+                    <div class="row g-3 align-items-center">
+                        <div class="col-12 col-md-5">
+                            <div class="p-3 border rounded-3 bg-light">
+                                <div class="small fg-3" id="label-wilayah">Bandung, Jawa Barat</div>
+                                <div class="d-flex align-items-baseline gap-2 mt-1">
+                                    <span id="suhu-terkini" class="display-5 fw-bold">--&deg;C</span>
+                                    <span id="kondisi-cuaca" class="fw-semibold">Memuat...</span>
+                                </div>
+                                <div class="small fg-3 mt-1" id="koordinat-wilayah">Lat: -6.9175, Lon: 107.6191</div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-7">
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="p-3 border rounded-3 h-100">
+                                        <div class="small fg-3">Kelembapan Udara</div>
+                                        <div id="kelembapan-terkini" class="h4 fw-bold mt-1 mb-0">--%</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="p-3 border rounded-3 h-100">
+                                        <div class="small fg-3">Kecepatan Angin</div>
+                                        <div id="angin-terkini" class="h4 fw-bold mt-1 mb-0">-- km/j</div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="p-3 border rounded-3">
+                                        <div class="small fg-3">Waktu Observasi / Pembaruan</div>
+                                        <div id="waktu-observasi" class="fw-semibold mt-1">--</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kartu Peta Windy -->
+            <section id="peta-windy" class="card shadow-sm overflow-hidden">
+                <div class="card-header d-flex flex-row justify-content-between align-items-center">
+                    <div>
+                        <h2 class="h5 fw-bold mb-0" id="judul-peta-windy">Peta Prakiraan Cuaca Interaktif — Bandung</h2>
+                        <small class="fg-3">Visualisasi angin, awan, dan curah hujan secara real-time</small>
+                    </div>
+                    <span class="badge badge-subtle theme-info">Windy • Open-Meteo</span>
+                </div>
+
                 <div class="card-body p-0">
                     <iframe 
-                        src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=km/h&zoom=3&overlay=wind&product=ecmwf&level=surface&lat=10&lon=110" 
-                        title="Peta Cuaca Global Windy"
+                        id="iframe-windy"
+                        src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=km/h&zoom=8&overlay=wind&product=ecmwf&level=surface&lat=-6.9175&lon=107.6191" 
+                        title="Peta Cuaca Windy"
                         class="w-100 d-block border-0"
-                        style="height: 540px; min-height: 360px;"
+                        style="height: 480px; min-height: 340px;"
                         loading="lazy"
                         allowfullscreen>
                     </iframe>
                 </div>
 
-                <!-- Footer Kartu Peta -->
                 <div class="card-footer d-flex justify-content-between align-items-center small fg-3">
-                    <span>Cakupan Wilayah: Global / Sedunia (Geser &amp; zoom peta untuk melihat wilayah lain)</span>
-                    <a href="FenomenaTerkini.html" class
+                    <span id="footer-koordinat">Koordinat Fokus: Bandung (-6.92&deg;, 107.62&deg;)</span>
+                    <a href="FenomenaTerkini.html" class="fw-semibold text-decoration-none">Lihat Fenomena Terkini &rarr;</a>
+                </div>
+            </section>
+        </main>
+        <!-- content end -->
+
+        <!-- 3. BAGIAN FOOTER -->
+        <footer id="main-footer">
+            <p>&copy; 2026 Kelompok 7 SIMET - ME3105 Sistem Informasi Meteorologi</p>
+        </footer>
+
+        <script>
+            const kodeCuaca = {
+                0: "Cerah",
+                1: "Cerah Berawan",
+                2: "Berawan Sebagian",
+                3: "Berawan Tebal",
+                45: "Berkabut",
+                48: "Kabut Beku",
+                51: "Gerimis Ringan",
+                53: "Gerimis Sedang",
+                55: "Gerimis Lebat",
+                61: "Hujan Ringan",
+                63: "Hujan Sedang",
+                65: "Hujan Lebat",
+                80: "Hujan Lokal Ringan",
+                81: "Hujan Lokal Sedang",
+                82: "Hujan Lokal Lebat",
+                95: "Badai Petir",
+                96: "Badai Petir & Hujan Es Ringan",
+                99: "Badai Petir & Hujan Es Lebat"
+            };
+
+            const formCari = document.getElementById("form-cari-kota");
+            const inputKota = document.getElementById("input-kota");
+            const pesanCuaca = document.getElementById("pesan-cuaca");
+            const statusUpdate = document.getElementById("status-update");
+
+            const labelWilayah = document.getElementById("label-wilayah");
+            const suhuTerkini = document.getElementById("suhu-terkini");
+            const kondisiCuaca = document.getElementById("kondisi-cuaca");
+            const koordinatWilayah = document.getElementById("koordinat-wilayah");
+            const kelembapanTerkini = document.getElementById("kelembapan-terkini");
+            const anginTerkini = document.getElementById("angin-terkini");
+            const waktuObservasi = document.getElementById("waktu-observasi");
+
+            const judulPetaWindy = document.getElementById("judul-peta-windy");
+            const iframeWindy = document.getElementById("iframe-windy");
+            const footerKoordinat = document.getElementById("footer-koordinat");
+
+            function tampilkanError(teks) {
+                pesanCuaca.textContent = teks;
+                pesanCuaca.classList.remove("d-none");
+            }
+
+            function sembunyikanError() {
+                pesanCuaca.classList.add("d-none");
+                pesanCuaca.textContent = "";
+            }
+
+            async function cariKoordinatKota(namaKota) {
+                if (namaKota.trim().toLowerCase() === "bandung") {
+                    return {
+                        nama: "Bandung",
+                        detail: "Bandung, Jawa Barat, Indonesia",
+                        lat: -6.9175,
+                        lon: 107.6191,
+                        timezone: "Asia/Jakarta"
+                    };
+                }
+
+                const urlGeo = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(namaKota.trim())}&count=1&language=id&format=json`;
+                const resGeo = await fetch(urlGeo);
+                if (!resGeo.ok) {
+                    throw new Error("Gagal mencari lokasi wilayah.");
+                }
+
+                const dataGeo = await resGeo.json();
+                if (!dataGeo.results || dataGeo.results.length === 0) {
+                    throw new Error(`Wilayah "${namaKota}" tidak ditemukan. Coba tulis nama kota atau daerah lain.`);
+                }
+
+                const tempat = dataGeo.results[0];
+                const bagianLokasi = [tempat.name, tempat.admin1, tempat.country].filter(Boolean);
+                return {
+                    nama: tempat.name,
+                    detail: bagianLokasi.join(", "),
+                    lat: tempat.latitude,
+                    lon: tempat.longitude,
+                    timezone: tempat.timezone || "auto"
+                };
+            }
+
+            async function muatCuacaWilayah(namaKota) {
+                sembunyikanError();
+                statusUpdate.textContent = "Memperbarui...";
+
+                try {
+                    const lokasi = await cariKoordinatKota(namaKota);
+                    const urlCuaca = `https://api.open-meteo.com/v1/forecast?latitude=${lokasi.lat}&longitude=${lokasi.lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=${encodeURIComponent(lokasi.timezone)}`;
+
+                    const resCuaca = await fetch(urlCuaca);
+                    if (!resCuaca.ok) {
+                        throw new Error("Gagal mengambil data cuaca terkini.");
+                    }
+
+                    const dataCuaca = await resCuaca.json();
+                    const curr = dataCuaca.current;
+
+                    labelWilayah.textContent = lokasi.detail;
+                    suhuTerkini.innerHTML = `${Math.round(curr.temperature_2m)}&deg;C`;
+                    kondisiCuaca.textContent = kodeCuaca[curr.weather_code] || `Kode Cuaca ${curr.weather_code}`;
+                    koordinatWilayah.textContent = `Lat: ${lokasi.lat.toFixed(4)}, Lon: ${lokasi.lon.toFixed(4)}`;
+                    kelembapanTerkini.textContent = `${curr.relative_humidity_2m}%`;
+                    anginTerkini.textContent = `${curr.wind_speed_10m} km/j`;
+                    waktuObservasi.textContent = curr.time.replace("T", " ") + (lokasi.timezone === "Asia/Jakarta" ? " WIB" : "");
+
+                    judulPetaWindy.textContent = `Peta Prakiraan Cuaca Interaktif — ${lokasi.nama}`;
+                    footerKoordinat.innerHTML = `Koordinat Fokus: ${lokasi.nama} (${lokasi.lat.toFixed(2)}&deg;, ${lokasi.lon.toFixed(2)}&deg;)`;
+                    iframeWindy.src = `https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=km/h&zoom=8&overlay=wind&product=ecmwf&level=surface&lat=${lokasi.lat}&lon=${lokasi.lon}`;
+
+                    statusUpdate.textContent = `Terupdate • ${lokasi.nama}`;
+                } catch (err) {
+                    statusUpdate.textContent = "Gagal memuat";
+                    tampilkanError(err.message || "Terjadi kesalahan saat memuat cuaca.");
+                }
+            }
+
+            formCari.addEventListener("submit", function (e) {
+                e.preventDefault();
+                const nilai = inputKota.value.trim();
+                if (!nilai) {
+                    tampilkanError("Silakan masukkan nama kota atau daerah terlebih dahulu.");
+                    return;
+                }
+                muatCuacaWilayah(nilai);
+            });
+
+            document.querySelectorAll(".btn-kota-cepat").forEach((btn) => {
+                btn.addEventListener("click", function () {
+                    const kota = this.getAttribute("data-kota");
+                    inputKota.value = kota;
+                    muatCuacaWilayah(kota);
+                });
+            });
+
+            window.addEventListener("DOMContentLoaded", function () {
+                muatCuacaWilayah("Bandung");
+            });
+        </script>
+        <script src="js/script.js"></script>
+    </body>
+</html>
