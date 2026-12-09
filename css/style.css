@@ -24,44 +24,43 @@
   --text-section-title: 1.5rem;
   --text-page-title: clamp(1.5rem, 2.5vw, 1.875rem);
 
-  /* [B] WARNA LATAR & PERMUKAAN KARTU (BACKGROUNDS) */
-  --bg-page: #f8fafc;
+  /* [B] WARNA LATAR & PERMUKAAN KARTU (PUTIH & BIRU MUDA/DONGKER) */
+  --bg-page: #f5f9fc;
   --bg-white: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --bg-dark: #0f172a;
-  --bg-dark-card: #1e293b;
-  --bg-dark-deep: #020617;
+  --bg-subtle: #e8f3fa;
+  --bg-dark: #0b3c78;
+  --bg-dark-card: #10498e;
+  --bg-dark-deep: #07274f;
 
   /* [C] WARNA TEKS & GARIS BATAS (TEXT & BORDERS) */
-  --ink-primary: #0f172a;
-  --ink-secondary: #475569;
-  --ink-body: #334155;
-  --ink-muted: #64748b;
-  --ink-soft: #94a3b8;
+  --ink-primary: #07274f;
+  --ink-secondary: #2b4c73;
+  --ink-body: #1e3a5f;
+  --ink-muted: #4a6b8a;
+  --ink-soft: #7ea3c4;
   --ink-on-dark: #ffffff;
-  --ink-on-dark-muted: #cbd5e1;
-  --ink-highlight-dark: #7dd3fc;
+  --ink-on-dark-muted: #d6ecfa;
+  --ink-highlight-dark: #38d2f0;
+  --border-light: #d7e6f2;
+  --border-mid: #b3cde3;
+  --border-dark: #10498e;
 
-  --border-light: #e2e8f0;
-  --border-mid: #cbd5e1;
-  --border-dark: #1e293b;
+  /* [D] WARNA MEREK, TOMBOL & STATUS (DONGKER LOGO & CYAN METEO) */
+  --blue-primary: #0b3c78;
+  --blue-hover: #07274f;
+  --blue-soft: #e4f5fc;
+  --blue-border: #9bdcf0;
+  --sky-accent: #1fb6d8;
 
-  /* [D] WARNA MEREK, TOMBOL & STATUS (ACCENTS) */
-  --blue-primary: #1d4ed8;
-  --blue-hover: #1e40af;
-  --blue-soft: #eff6ff;
-  --blue-border: #bfdbfe;
-  --sky-accent: #0284c7;
-
-  --amber-bg: #fffbeb;
-  --amber-border: rgba(253, 230, 138, 0.9);
-  --amber-accent: #fbbf24;
-  --amber-text: #b45309;
-
-  --rose-badge: #be123c;
-  --danger-solid: #dc2626;
-  --emerald-text: #047857;
-  --success-solid: #16a34a;
+  /* Pita & status disesuaikan agar tetap serasi dengan biru-putih */
+  --amber-bg: #e6f6fc;
+  --amber-border: #9bdcf0;
+  --amber-accent: #1fb6d8;
+  --amber-text: #096e8c;
+  --rose-badge: #0b3c78;
+  --danger-solid: #07274f;
+  --emerald-text: #0b8eb0;
+  --success-solid: #1fb6d8;
 
   /* [E] HEADER, PITA LATEST NEWS & FOOTER */
   --header-bg: rgba(255, 255, 255, 0.95);
@@ -76,25 +75,24 @@
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
-  --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.04);
-  --shadow-card-hover: 0 10px 24px rgba(15, 23, 42, 0.1);
-
+  --shadow-card: 0 2px 8px rgba(11, 60, 120, 0.05);
+  --shadow-card-hover: 0 10px 24px rgba(11, 60, 120, 0.12);
   --brand-logo-height: 2.375rem;
   --news-img-height: 175px;
   --map-height: 440px;
 
-  /* [G] WARNA GRAFIK CHART.JS (otomatis dibaca oleh js/data.js) */
-  --chart-temp-color: #1d4ed8;
-  --chart-temp-fill: rgba(29, 78, 216, 0.08);
-  --chart-rain-color: #0284c7;
-  --chart-rain-area: rgba(14, 165, 233, 0.16);
-  --chart-rain-fill-top: rgba(2, 132, 199, 0.22);
-  --chart-rain-fill-bottom: rgba(2, 132, 199, 0.01);
-  --chart-bar-rain: #1d4ed8;
-  --chart-bar-wind: #f59e0b;
-  --chart-bar-marine: #dc2626;
-  --chart-grid-color: #e2e8f0;
-  --chart-tick-color: #64748b;
+  /* [G] WARNA GRAFIK CHART.JS */
+  --chart-temp-color: #0b3c78;
+  --chart-temp-fill: rgba(11, 60, 120, 0.1);
+  --chart-rain-color: #1fb6d8;
+  --chart-rain-area: rgba(31, 182, 216, 0.18);
+  --chart-rain-fill-top: rgba(31, 182, 216, 0.25);
+  --chart-rain-fill-bottom: rgba(31, 182, 216, 0.02);
+  --chart-bar-rain: #0b3c78;
+  --chart-bar-wind: #1fb6d8;
+  --chart-bar-marine: #07274f;
+  --chart-grid-color: #d7e6f2;
+  --chart-tick-color: #4a6b8a;
 }
 
 /* --- 2. RESET & BASE LAYOUT --- */
