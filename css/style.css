@@ -3209,15 +3209,17 @@ h4,
   color: var(--blue-hover);
 }
 
-/* Override khusus kartu Pantauan Cepat agar tidak ketimpa .hero-visual lama */
+/* Kontras lebih jelas agar kartu Pantauan Cepat tidak tenggelam di latar halaman */
 #heroQuickBox.hero-visual {
   height: auto !important;
   min-height: 360px !important;
   aspect-ratio: auto !important;
-  background: linear-gradient(160deg, #ffffff 0%, #e4f5fc 100%) !important;
-  border: 1px solid var(--border-mid) !important;
+  background-color: #ffffff !important;
+  background-image: linear-gradient(180deg, #e4f5fc 0%, #ffffff 42%) !important;
+  border: 1.5px solid var(--blue-border) !important;
   border-radius: var(--radius-xl) !important;
   padding: 1.5rem !important;
+  box-shadow: 0 10px 26px rgba(11, 60, 120, 0.09) !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-between !important;
@@ -3231,17 +3233,38 @@ h4,
   width: 100%;
 }
 
-#heroQuickBox .hero-quick-bottom,
-#heroQuickBox .hero-quick-top,
-#heroQuickBox .hero-quick-stats {
+#heroQuickBox .hero-quick-top {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: flex-start;
   gap: 0.75rem;
 }
 
-#heroQuickBox .hero-quick-top {
-  align-items: flex-start;
+#heroQuickBox .hero-quick-badge {
+  background-color: var(--bg-subtle);
+  border-color: var(--blue-border);
+  color: var(--blue-primary);
+  font-weight: 600;
+}
+
+#heroQuickBox .hero-quick-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--blue-border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.15rem;
+}
+
+#heroQuickBox .hero-quick-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.25rem;
 }
 
 #heroQuickBox .hero-quick-pills {
