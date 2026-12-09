@@ -3348,3 +3348,119 @@ h4,
     grid-template-columns: 1fr;
   }
 }
+
+/* Tema Navy untuk kartu Pantauan Cepat */
+#heroQuickBox.hero-visual {
+  height: auto !important;
+  min-height: 360px !important;
+  aspect-ratio: auto !important;
+  background-color: #0b3c78 !important;
+  background-image: linear-gradient(160deg, #10498e 0%, #0b3c78 52%, #07274f 100%) !important;
+  border: 1.5px solid #07274f !important;
+  border-radius: var(--radius-xl) !important;
+  padding: 1.5rem !important;
+  box-shadow: 0 14px 28px rgba(7, 39, 79, 0.2) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 1.25rem !important;
+  color: #ffffff !important;
+  overflow: visible !important;
+}
+
+#heroQuickBox.hero-visual > * {
+  position: static !important;
+  width: 100%;
+}
+
+#heroQuickBox .hero-quick-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+#heroQuickBox .hero-quick-kicker {
+  color: #7dd3fc !important;
+}
+
+#heroQuickBox .hero-quick-city {
+  color: #ffffff !important;
+}
+
+#heroQuickBox .hero-quick-sub {
+  color: #cfe8fa !important;
+}
+
+#heroQuickBox .hero-quick-badge {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(186, 230, 253, 0.35) !important;
+  color: #e0f2fe !important;
+  font-weight: 600;
+}
+
+#heroQuickBox .hero-quick-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background-color: rgba(7, 39, 79, 0.45) !important;
+  border: 1px solid rgba(186, 230, 253, 0.22) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: 1rem 1.15rem !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+#heroQuickBox .hero-quick-label {
+  color: #bae6fd !important;
+}
+
+#heroQuickBox .hero-quick-temp {
+  color: #ffffff !important;
+}
+
+#heroQuickBox .hero-quick-meta {
+  color: #e0f2fe !important;
+}
+
+#heroQuickBox .hero-quick-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.25rem;
+}
+
+#heroQuickBox .hero-quick-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  width: auto;
+}
+
+#heroQuickBox .hero-city-pill {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(186, 230, 253, 0.35) !important;
+  color: #ffffff !important;
+}
+
+#heroQuickBox .hero-city-pill:hover {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+  border-color: #7dd3fc !important;
+  color: #ffffff !important;
+}
+
+#heroQuickBox .hero-city-pill.active {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #07274f !important;
+}
+
+#heroQuickBox .hero-quick-link {
+  color: #7dd3fc !important;
+}
+
+#heroQuickBox .hero-quick-link:hover {
+  color: #ffffff !important;
+}
