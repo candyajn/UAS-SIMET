@@ -22,9 +22,9 @@
     <body>
         <!-- Header & Navigation Bar start -->
         <header class="container py-3 d-flex align-items-center justify-content-between gap-3">
-            <nav class="navbar xl:navbar-expand rounded-pill px-3 px-md-4 py-2 flex-grow-1 custom-navbar-pill">
+            <nav class="navbar navbar-expand-lg rounded-pill px-3 px-md-4 py-2 flex-grow-1 custom-navbar-pill">
                 <div class="container-fluid px-0 d-flex align-items-center justify-content-between gap-3">
-                    <!-- logo -->
+                    <!-- Logo -->
                     <a class="navbar-brand d-flex align-items-center gap-2 gap-md-3 py-0" href="index.html">
                         <img src="img/logo.png" alt="Logo" width="40" height="40" class="d-inline-block align-text-top">
                         <div class="d-flex flex-column lh-1">
@@ -33,43 +33,37 @@
                         </div>
                     </a>
 
-                    <!-- agar bisa buka di hp -->
-                    <button class="navbar-toggler border-0" type="button" data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-label="Buka navigasi">
+                    <!-- Tombol menu saat layar kecil/HP -->
+                    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarUtama" aria-controls="navbarUtama" aria-expanded="false" aria-label="Buka navigasi">
                         <span class="navbar-toggler-icon"></span>
                     </button>
 
-                    <dialog id="navDrawer" class="xl:drawer drawer-end" aria-label="Navigasi">
-                        <div class="drawer-header border-bottom">
-                            <h5 class="drawer-title fw-bold">Navigasi</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Tutup"></button>
+                    <!-- Daftar Menu Navigasi -->
+                    <div class="collapse navbar-collapse justify-content-between align-items-center gap-3" id="navbarUtama">
+                        <div class="navbar-nav gap-2 gap-xl-3 w-100 justify-content-evenly">
+                            <a class="nav-link custom-nav-btn" href="index.html">Beranda</a>
+                            <a class="nav-link custom-nav-btn" href="LibraryData.html">Library data</a>
+                            <a class="nav-link custom-nav-btn" href="CuacaTerkini.html">Cuaca terkini</a>
+                            <a class="nav-link custom-nav-btn active" aria-current="page" href="FenomenaTerkini.html">Fenomena Terkini</a>
+                            <a class="nav-link custom-nav-btn" href="TentangKami.html">Tentang Kami</a>
                         </div>
 
-                        <div class="drawer-body justify-content-between align-items-xl-center gap-3">
-                            <!-- menu navbar -->
-                            <div class="navbar-nav gap-3 w-100 justify-content-evenly">
-                                <a class="nav-link custom-nav-btn" href="index.html">Beranda</a>
-                                <a class="nav-link custom-nav-btn" href="LibraryData.html">Library data</a>
-                                <a class="nav-link custom-nav-btn" href="CuacaTerkini.html">Cuaca terkini</a>
-                                <a class="nav-link custom-nav-btn active" aria-current="page" href="FenomenaTerkini.html">Fenomena Terkini</a>
-                                <a class="nav-link custom-nav-btn" href="TentangKami.html">Tentang Kami</a>
-                            </div>
-                            <form class="d-flex align-items-center custom-search-box" role="search" onsubmit="event.preventDefault();">
-                                <input id="filterInput" class="form-ghost custom-search-input" type="search" placeholder="Cari berita cuaca..." aria-label="Cari berita cuaca">
-                                <button class="btn-icon custom-search-btn" type="button" aria-label="Search">
-                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-                                        <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
-                                    </svg>
-                                </button>
-                            </form>
-                        </div>
-                    </dialog>
+                        <form class="d-flex align-items-center custom-search-box mt-2 mt-lg-0" role="search" onsubmit="event.preventDefault();">
+                            <input id="filterInput" class="form-ghost custom-search-input" type="search" placeholder="Cari berita cuaca..." aria-label="Cari berita cuaca">
+                            <button class="btn-icon custom-search-btn" type="button" aria-label="Search">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </nav>
 
             <a href="daftar.html" class="btn custom-btn-daftar fw-bold flex-shrink-0">Daftar</a>
         </header>
 
-        <!-- live fenomena terkini -->
+        <!-- Live Fenomena Terkini Ticker -->
         <div class="container">
             <div class="d-flex align-items-center bg-1 border rounded-pill overflow-hidden py-2 px-3">
                 <span class="badge bg-danger rounded-pill me-3 px-3 py-2 flex-shrink-0">
@@ -201,7 +195,7 @@
 
         <script>
             // ==========================================================
-            // 1. DATA BERITA TERKURASI (Sesuai Link Pilihanmu)
+            // 1. DATA BERITA TERKURASI (14 Link & Foto Asli di folder img/)
             // ==========================================================
             const daftarBerita = {
                 hujan: [
@@ -302,7 +296,7 @@
                         tanggal: 'Desember 2026',
                         judul: 'Waspada Gelombang Tinggi 2,5 Meter di Laut Selatan Jateng hingga 11 Desember',
                         ringkasan: 'Pola angin dan sirkulasi di Samudra Hindia membangkitkan gelombang tinggi di perairan selatan Jawa Tengah.',
-                        gambar: 'img/laut_1.jpg',
+                        gambar: 'img/gelombang_1.jpg',
                         link: 'https://www.detik.com/jateng/berita/d-8787535/waspada-gelombang-tinggi-2-5-meter-di-laut-selatan-jateng-hingga-11-desember'
                     },
                     {
@@ -310,7 +304,7 @@
                         tanggal: '04 Des 2026',
                         judul: 'Bibit Siklon Tropis 90S dan 93B Berdampak Hujan Lebat dan Gelombang Tinggi',
                         ringkasan: 'Keberadaan dua bibit siklon tropis memicu belokan angin serta peningkatan tinggi gelombang di perairan Indonesia.',
-                        gambar: 'img/laut_2.jpg',
+                        gambar: 'img/gelombang_2.jpg',
                         link: 'https://www.kompas.tv/info-publik/705695/bibit-siklon-tropis-90s-dan-93b-berdampak-hujan-lebat-dan-gelombang-tinggi-hingga-4-desember-2026'
                     },
                     {
@@ -318,7 +312,7 @@
                         tanggal: '06 Des 2026',
                         judul: 'BMKG Pantau Siklon Tropis Bertrand dan Bibit 92W, Simak Dampaknya',
                         ringkasan: 'Sistem tekanan rendah di sekitar perairan Indonesia memberikan dampak tidak langsung berupa gelombang tinggi dan hujan.',
-                        gambar: 'img/laut_3.jpg',
+                        gambar: 'img/gelombang_3.jpg',
                         link: 'https://radarjogja.jawapos.com/nusantara/2612060015/bmkg-pantau-siklon-tropis-bertrand-dan-bibit-92w-simak-pergerakannya-bagi-cuaca-indonesia'
                     }
                 ]
@@ -410,7 +404,6 @@
                 }
             });
 
-            // Jalankan saat halaman terbuka & saat mengetik di kotak pencarian navbar
             document.addEventListener('DOMContentLoaded', () => tampilkanSemua());
             document.getElementById('filterInput').addEventListener('input', (e) => tampilkanSemua(e.target.value));
         </script>
