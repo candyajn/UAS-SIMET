@@ -3029,4 +3029,16 @@ main {
     padding-left: 0;
     white-space: normal;
   }
+/* Sentuhan ekstra agar tata letak lebih tegas & tidak terasa template */
+h1, h2, h3, h4, .hero-title {
+  letter-spacing: -0.025em;
+}
+
+.mono, .ticker-time {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.btn-primary, .btn-secondary, .nav-cta {
+  letter-spacing: -0.01em;
 }
