@@ -168,8 +168,9 @@
               </h1>
 
               <p class="hero-subtitle">
-  Website yang digunakan untuk mendapatkan berbagai informasi Meteorologi, seperti library data Meteorologi, cuaca terkini di daerah, dan fenomena Meteorologi yang terjadi.
-</p>
+                Portal pemantauan cuaca multi-model, dokumentasi kejadian cuaca ekstrem di Indonesia,
+                serta 9 katalog dataset atmosfer lengkap dengan tutorial dan skrip Google Colab.
+              </p>
             </div>
 
             <div class="hero-actions-stack">
@@ -211,31 +212,35 @@
             </div>
           </div>
 
-          <div class="hero-visual">
-            <img
-              src="img/hero-station.jpg"
-              alt="Stasiun pengamatan meteorologi otomatis dengan anemometer di lanskap perbukitan Indonesia di bawah awan konvektif"
-            />
-            <div class="hero-visual-overlay" aria-hidden="true"></div>
-            <div class="hero-visual-caption">
+          <!-- Kartu Pantauan Cepat -->
+          <div class="hero-visual hero-quick-box">
+            <div class="hero-quick-top">
               <div>
-                <p class="hero-station-coords">Stasiun Rujukan · 06°58′S 111°25′E</p>
-                <p class="hero-station-name">Kabupaten Blora, Jawa Tengah</p>
+                <p class="hero-quick-kicker">PANTAUAN CEPAT</p>
+                <h2 id="heroQuickCity" class="hero-quick-city">Bandung</h2>
+                <p id="heroQuickRegion" class="hero-quick-sub">Jawa Barat, Indonesia</p>
               </div>
-              <div class="hero-metrics">
-                <div>
-                  <p class="hero-metric-label">Suhu</p>
-                  <p class="hero-metric-val">29.4°C</p>
-                </div>
-                <div>
-                  <p class="hero-metric-label">Angin</p>
-                  <p class="hero-metric-val">18 kt</p>
-                </div>
-                <div>
-                  <p class="hero-metric-label">Tekanan</p>
-                  <p class="hero-metric-val">1007.8 hPa</p>
-                </div>
+              <span class="hero-quick-badge">Open-Meteo</span>
+            </div>
+
+            <div class="hero-quick-stats">
+              <div>
+                <span class="hero-quick-label">Suhu Saat Ini</span>
+                <div id="heroQuickTemp" class="hero-quick-temp">--°C</div>
               </div>
+              <div class="hero-quick-meta">
+                <div>Angin: <strong id="heroQuickWind">-- km/j</strong></div>
+                <div>Kelembapan: <strong id="heroQuickHum">--%</strong></div>
+              </div>
+            </div>
+
+            <div class="hero-quick-bottom">
+              <div class="hero-quick-pills">
+                <button type="button" class="hero-city-pill active" data-city="Bandung">Bandung</button>
+                <button type="button" class="hero-city-pill" data-city="Jakarta">Jakarta</button>
+                <button type="button" class="hero-city-pill" data-city="Surabaya">Surabaya</button>
+              </div>
+              <a href="CuacaTerkini.html" class="hero-quick-link">Detail &rarr;</a>
             </div>
           </div>
         </section>
@@ -542,5 +547,64 @@
     <!-- Library Chart.js + Skrip Vanilla JS -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/data.js"></script>
+    <script>
+      (function () {
+        const KOTA_HERO = {
+          Bandung: { lat: -6.9175, lon: 107.6191, sub: "Jawa Barat, Indonesia" },
+          Jakarta: { lat: -6.2088, lon: 106.8456, sub: "DKI Jakarta, Indonesia" },
+          Surabaya: { lat: -7.2575, lon: 112.7521, sub: "Jawa Timur, Indonesia" }
+        };
+
+        const elCity = document.getElementById("heroQuickCity");
+        const elRegion = document.getElementById("heroQuickRegion");
+        const elTemp = document.getElementById("heroQuickTemp");
+        const elWind = document.getElementById("heroQuickWind");
+        const elHum = document.getElementById("heroQuickHum");
+        const pills = document.querySelectorAll(".hero-city-pill");
+
+        if (!elCity || !elTemp) return;
+
+        async function muatPantauanCepat(namaKota = "Bandung") {
+          const info = KOTA_HERO[namaKota] || KOTA_HERO.Bandung;
+          elCity.textContent = namaKota;
+          elRegion.textContent = info.sub;
+          elTemp.textContent = "...";
+
+          pills.forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.city === namaKota);
+          });
+
+          try {
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${info.lat}&longitude=${info.lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=Asia%2FJakarta`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error("Respon API gagal");
+            const data = await res.json();
+            const c = data.current || {};
+
+            if (typeof c.temperature_2m === "number") {
+              elTemp.textContent = `${Math.round(c.temperature_2m)}°C`;
+            }
+            if (typeof c.wind_speed_10m === "number") {
+              elWind.textContent = `${Math.round(c.wind_speed_10m)} km/j`;
+            }
+            if (typeof c.relative_humidity_2m === "number") {
+              elHum.textContent = `${Math.round(c.relative_humidity_2m)}%`;
+            }
+          } catch (_) {
+            elTemp.textContent = "--°C";
+            elWind.textContent = "-- km/j";
+            elHum.textContent = "--%";
+          }
+        }
+
+        pills.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            muatPantauanCepat(btn.dataset.city);
+          });
+        });
+
+        muatPantauanCepat("Bandung");
+      })();
+    </script>
   </body>
 </html>
