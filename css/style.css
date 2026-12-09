@@ -3078,18 +3078,22 @@ h4,
 
 /* Gaya kartu Pantauan Cepat (jika dipakai di kolom kanan hero) */
 .hero-visual.hero-quick-box {
-  height: auto;
-  min-height: 0;
-  background: linear-gradient(160deg, var(--bg-white) 0%, var(--bg-subtle) 100%);
-  border: 1px solid var(--border-mid);
+  position: relative;
+  height: auto !important;
+  min-height: 360px;
+  background: linear-gradient(160deg, #ffffff 0%, #e8f3fa 100%) !important;
+  border: 1px solid var(--border-mid) !important;
   border-radius: var(--radius-xl);
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  padding: 1.5rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
   gap: 1.25rem;
-  color: var(--ink-primary);
-  align-self: center;
+  color: var(--ink-primary) !important;
+}
+
+.hero-quick-box > * {
+  position: static !important;
 }
 
 .hero-quick-top {
