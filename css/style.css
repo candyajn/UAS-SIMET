@@ -3042,3 +3042,10 @@ h1, h2, h3, h4, .hero-title {
 .btn-primary, .btn-secondary, .nav-cta {
   letter-spacing: -0.01em;
 }
+
+.site-header .brand-logo {
+  height: 3.5rem;
+  max-height: none;
+  max-width: 18rem;
+  width: auto;
+}
