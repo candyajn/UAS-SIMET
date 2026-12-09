@@ -1209,64 +1209,98 @@ plt.show()`,
     );
   }
 
+  function loadLocalProfile(uid) {
+    try {
+      var raw = window.localStorage.getItem('simet_profile_' + uid);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_e) {
+      return null;
+    }
+  }
+
+  function saveLocalProfile(uid, profile) {
+    try {
+      window.localStorage.setItem('simet_profile_' + uid, JSON.stringify(profile));
+    } catch (_e) {
+      // Abaikan jika storage diblokir browser
+    }
+  }
+
+  function loadFirebasePublicConfig() {
+    return fetch('/api/firebase-public-config')
+      .then(function (resp) {
+        if (!resp.ok) throw new Error('Backend config tidak tersedia');
+        return resp.json();
+      })
+      .catch(function () {
+        return fetch('firebase-applet-config.json').then(function (resp) {
+          if (!resp.ok) throw new Error('Konfigurasi autentikasi belum tersedia.');
+          return resp.json();
+        });
+      });
+  }
+
   function ensureAuthInitialized() {
     if (authInitPromise) return authInitPromise;
 
     authInitPromise = Promise.all([
-      fetch('/api/firebase-public-config').then(function (resp) {
-        if (!resp.ok) throw new Error('Konfigurasi autentikasi belum tersedia.');
-        return resp.json();
-      }),
+      loadFirebasePublicConfig(),
       import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
       import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),
-    ]).then(function (results) {
-      var config = results[0];
-      var appMod = results[1];
-      firebaseAuthMod = results[2];
+    ])
+      .then(function (results) {
+        var config = results[0];
+        var appMod = results[1];
+        firebaseAuthMod = results[2];
 
-      var app = appMod.getApps().length ? appMod.getApps()[0] : appMod.initializeApp(config);
-      authInstance = firebaseAuthMod.getAuth(app);
-      googleProvider = new firebaseAuthMod.GoogleAuthProvider();
-      googleProvider.setCustomParameters({prompt: 'select_account'});
+        var app = appMod.getApps().length ? appMod.getApps()[0] : appMod.initializeApp(config);
+        authInstance = firebaseAuthMod.getAuth(app);
+        googleProvider = new firebaseAuthMod.GoogleAuthProvider();
+        googleProvider.setCustomParameters({prompt: 'select_account'});
 
-      firebaseAuthMod.onAuthStateChanged(authInstance, function (firebaseUser) {
-        if (!firebaseUser) {
-          authState.user = null;
-          authState.token = null;
-          authState.profile = null;
-          authState.ready = true;
-          updateNavAuthLabel(null);
-          broadcastAuth();
-          return;
-        }
-
-        authState.user = firebaseUser;
-        updateNavAuthLabel(firebaseUser);
-        firebaseUser
-          .getIdToken()
-          .then(function (token) {
-            authState.token = token;
-            return fetch('/api/me', {
-              headers: {Authorization: 'Bearer ' + token},
-            });
-          })
-          .then(function (meResp) {
-            return meResp && meResp.ok ? meResp.json() : null;
-          })
-          .then(function (data) {
-            authState.profile = data && data.user ? data.user : null;
-            authState.ready = true;
-            broadcastAuth();
-          })
-          .catch(function () {
+        firebaseAuthMod.onAuthStateChanged(authInstance, function (firebaseUser) {
+          if (!firebaseUser) {
+            authState.user = null;
+            authState.token = null;
             authState.profile = null;
             authState.ready = true;
+            updateNavAuthLabel(null);
             broadcastAuth();
-          });
-      });
+            return;
+          }
 
-      return authInstance;
-    });
+          authState.user = firebaseUser;
+          updateNavAuthLabel(firebaseUser);
+          firebaseUser
+            .getIdToken()
+            .then(function (token) {
+              authState.token = token;
+              return fetch('/api/me', {
+                headers: {Authorization: 'Bearer ' + token},
+              });
+            })
+            .then(function (meResp) {
+              if (meResp && meResp.ok) return meResp.json();
+              return {user: loadLocalProfile(firebaseUser.uid)};
+            })
+            .then(function (data) {
+              authState.profile = (data && data.user) || loadLocalProfile(firebaseUser.uid);
+              authState.ready = true;
+              broadcastAuth();
+            })
+            .catch(function () {
+              authState.profile = loadLocalProfile(firebaseUser.uid);
+              authState.ready = true;
+              broadcastAuth();
+            });
+        });
+
+        return authInstance;
+      })
+      .catch(function (err) {
+        authInitPromise = null;
+        throw err;
+      });
 
     return authInitPromise;
   }
@@ -1288,10 +1322,13 @@ plt.show()`,
             headers: {Authorization: 'Bearer ' + token},
           })
             .then(function (r) {
-              return r.ok ? r.json() : null;
+              return r.ok ? r.json() : {user: loadLocalProfile(result.user.uid)};
+            })
+            .catch(function () {
+              return {user: loadLocalProfile(result.user.uid)};
             })
             .then(function (data) {
-              authState.profile = data && data.user ? data.user : null;
+              authState.profile = (data && data.user) || loadLocalProfile(result.user.uid);
               authState.ready = true;
               broadcastAuth();
               return {user: result.user, token: token, profile: authState.profile, error: ''};
@@ -1313,7 +1350,17 @@ plt.show()`,
           };
         }
         if (code === 'auth/unauthorized-domain') {
-          return {error: 'Domain situs belum diizinkan pada konfigurasi autentikasi Google.'};
+          var host = window.location && window.location.hostname ? window.location.hostname : 'domain ini';
+          return {
+            error:
+              'Domain "' + host + '" belum diizinkan di Firebase Console (Authentication → Settings → Authorized domains).',
+          };
+        }
+        if (code === 'auth/operation-not-allowed') {
+          return {
+            error:
+              'Provider Google Sign-In belum diaktifkan di Firebase Console (Authentication → Sign-in method).',
+          };
         }
         return {error: 'Gagal masuk dengan Google. Silakan coba beberapa saat lagi.'};
       })
@@ -2749,21 +2796,43 @@ plt.show()`,
           saveBtn.textContent = 'Menyimpan...';
         }
 
+        var payload = {nama: nama, email: email, wilayah: wilayah, notifikasi: notifikasi};
+
         fetch('/api/daftar', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             Authorization: 'Bearer ' + activeToken,
           },
-          body: JSON.stringify({nama: nama, email: email, wilayah: wilayah, notifikasi: notifikasi}),
+          body: JSON.stringify(payload),
         })
           .then(function (resp) {
+            if (resp.status === 404 || resp.status === 405) {
+              // Hosting statis (seperti GitHub Pages) tanpa backend Node
+              if (authState.user && authState.user.uid) {
+                saveLocalProfile(authState.user.uid, payload);
+              }
+              authState.profile = payload;
+              return {user: payload};
+            }
             return resp.json().then(function (data) {
               if (!resp.ok) throw new Error(data.error || 'Gagal menyimpan pendaftaran.');
               return data;
             });
           })
+          .catch(function (err) {
+            // Jika server backend tidak berjalan (misalnya dibuka via GitHub Pages)
+            if (err && err.name === 'TypeError' && authState.user && authState.user.uid) {
+              saveLocalProfile(authState.user.uid, payload);
+              authState.profile = payload;
+              return {user: payload};
+            }
+            throw err;
+          })
           .then(function () {
+            if (authState.user && authState.user.uid) {
+              saveLocalProfile(authState.user.uid, payload);
+            }
             if (successNameEl) successNameEl.textContent = 'Terima kasih, ' + nama + '.';
             if (successDescEl) {
               successDescEl.innerHTML =
