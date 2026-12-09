@@ -212,56 +212,35 @@
             </div>
           </div>
 
-          <div class="hero-visual" style="background: linear-gradient(160deg, #eff6ff 0%, #dbeafe 100%); border: 1px solid #bfdbfe; border-radius: 20px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; color: #0f172a;">
-            <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
-                <span style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: #1d4ed8;">
-                  PANTAUAN CEPAT
-                </span>
-                <span id="heroQuickModel" style="font-family: var(--font-mono); font-size: 0.75rem; background: #ffffff; padding: 0.2rem 0.6rem; border-radius: 999px; border: 1px solid #bfdbfe;">
-                  ECMWF
-                </span>
-              </div>
-
-              <h2 id="heroQuickCity" style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; margin: 0;">
-                Bandung
-              </h2>
-              <p id="heroQuickRegion" style="font-size: 0.85rem; color: #475569; margin: 0.15rem 0 0;">
-                Jawa Barat, Indonesia
-              </p>
-            </div>
-
-            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; background: rgba(255, 255, 255, 0.8); padding: 1rem; border-radius: 14px;">
+          <div class="hero-visual">
+            <img
+              src="img/hero-station.jpg"
+              alt="Stasiun pengamatan meteorologi otomatis dengan anemometer di lanskap perbukitan Indonesia di bawah awan konvektif"
+            />
+            <div class="hero-visual-overlay" aria-hidden="true"></div>
+            <div class="hero-visual-caption">
               <div>
-                <div style="font-size: 0.75rem; color: #64748b;">Suhu Saat Ini</div>
-                <div id="heroQuickTemp" style="font-size: 2.25rem; font-weight: 700; line-height: 1.1; color: #0f172a;">
-                  --°C
+                <p class="hero-station-coords">Stasiun Rujukan · 06°58′S 111°25′E</p>
+                <p class="hero-station-name">Kabupaten Blora, Jawa Tengah</p>
+              </div>
+              <div class="hero-metrics">
+                <div>
+                  <p class="hero-metric-label">Suhu</p>
+                  <p class="hero-metric-val">29.4°C</p>
+                </div>
+                <div>
+                  <p class="hero-metric-label">Angin</p>
+                  <p class="hero-metric-val">18 kt</p>
+                </div>
+                <div>
+                  <p class="hero-metric-label">Tekanan</p>
+                  <p class="hero-metric-val">1007.8 hPa</p>
                 </div>
               </div>
-              <div style="text-align: right; font-size: 0.85rem; color: #334155;">
-                <div>Angin: <strong id="heroQuickWind">-- km/j</strong></div>
-                <div>Kelembapan: <strong id="heroQuickHum">--%</strong></div>
-              </div>
-            </div>
-
-            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
-              <div style="display: flex; gap: 0.4rem;">
-                <button type="button" class="hero-city-pill" data-city="Bandung" style="padding: 0.3rem 0.75rem; border-radius: 999px; border: 1px solid #93c5fd; background: #ffffff; font-size: 0.8rem; font-weight: 600; cursor: pointer;">
-                  Bandung
-                </button>
-                <button type="button" class="hero-city-pill" data-city="Jakarta" style="padding: 0.3rem 0.75rem; border-radius: 999px; border: 1px solid #93c5fd; background: #ffffff; font-size: 0.8rem; font-weight: 600; cursor: pointer;">
-                  Jakarta
-                </button>
-                <button type="button" class="hero-city-pill" data-city="Surabaya" style="padding: 0.3rem 0.75rem; border-radius: 999px; border: 1px solid #93c5fd; background: #ffffff; font-size: 0.8rem; font-weight: 600; cursor: pointer;">
-                  Surabaya
-                </button>
-              </div>
-
-              <a href="CuacaTerkini.html" style="font-size: 0.85rem; font-weight: 600; color: #1d4ed8; text-decoration: none;">
-                Detail lengkap &rarr;
-              </a>
             </div>
           </div>
+        </section>
+      </div>
 
       <!-- 4-Column Synoptic Summary Strip -->
       <section class="summary-strip-wrap" aria-label="Ringkasan sistem informasi meteorologi">
