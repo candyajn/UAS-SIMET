@@ -3208,3 +3208,45 @@ h4,
 .hero-quick-link:hover {
   color: var(--blue-hover);
 }
+
+/* Override khusus kartu Pantauan Cepat agar tidak ketimpa .hero-visual lama */
+#heroQuickBox.hero-visual {
+  height: auto !important;
+  min-height: 360px !important;
+  aspect-ratio: auto !important;
+  background: linear-gradient(160deg, #ffffff 0%, #e4f5fc 100%) !important;
+  border: 1px solid var(--border-mid) !important;
+  border-radius: var(--radius-xl) !important;
+  padding: 1.5rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 1.25rem !important;
+  color: var(--ink-primary) !important;
+  overflow: visible !important;
+}
+
+#heroQuickBox.hero-visual > * {
+  position: static !important;
+  width: 100%;
+}
+
+#heroQuickBox .hero-quick-bottom,
+#heroQuickBox .hero-quick-top,
+#heroQuickBox .hero-quick-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+#heroQuickBox .hero-quick-top {
+  align-items: flex-start;
+}
+
+#heroQuickBox .hero-quick-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  width: auto;
+}
