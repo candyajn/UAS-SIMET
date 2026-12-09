@@ -3049,3 +3049,36 @@ h1, h2, h3, h4, .hero-title {
   max-width: 20rem;
   width: auto;
 }
+/* Menyamakan seluruh tipografi & angka ke set font non-template */
+body {
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4,
+.hero-title,
+.section-title,
+.page-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+.mono,
+.ticker-time,
+[class*="coord"],
+[class*="metric"],
+[class*="stat"] .mono,
+[class*="station"] .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+button,
+input,
+select,
+textarea,
+.btn-primary,
+.btn-secondary,
+.nav-cta {
+  font-family: inherit;
+  letter-spacing: -0.01em;
+}
