@@ -2,71 +2,63 @@
  * STYLESHEET PORTAL METEO VAULT (SIMET ME3105 - KELOMPOK 7)
  * Eksternal CSS murni — SEMUA warna, font, ukuran, sudut, dan bayangan
  * bisa diedit langsung di file ini TANPA mengubah file HTML sama sekali.
- *
- * PANDUAN EDIT CEPAT UNTUK TEMAN TIM:
- *  - Ganti warna utama / latar / teks  -> edit bagian ":root" di bawah.
- *  - Ganti jenis font (Google Fonts)    -> edit baris "@import url(...)" +
- *                                          "--font-display" / "--font-sans".
- *  - Ganti ukuran teks & lebar layout   -> edit "--text-*" & "--container-*".
- *  - Ganti sudut kartu & kecepatan news -> edit "--radius-*" & "--ticker-speed".
  * ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap');
 
 /* --- 1. PANEL PENGATURAN TEMA (:root) --- */
 :root {
   /* [A] TIPOGRAFI & JENIS HURUF (FONTS) */
-  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --text-base: 16px;
   --line-height-base: 1.5;
-  --text-hero: clamp(2.15rem, 3.6vw, 3.25rem);
+  --text-hero: clamp(2.1rem, 3.5vw, 3.15rem);
   --text-section-title: 1.5rem;
   --text-page-title: clamp(1.5rem, 2.5vw, 1.875rem);
 
-  /* [B] WARNA LATAR & PERMUKAAN KARTU (BACKGROUNDS) */
-  --bg-page: #f8fafc;
+  /* [B] WARNA LATAR & PERMUKAAN KARTU (PUTIH & BIRU MUDA/DONGKER) */
+  --bg-page: #f5f9fc;
   --bg-white: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --bg-dark: #0f172a;
-  --bg-dark-card: #1e293b;
-  --bg-dark-deep: #020617;
+  --bg-subtle: #e8f3fa;
+  --bg-dark: #0b3c78;
+  --bg-dark-card: #10498e;
+  --bg-dark-deep: #07274f;
 
   /* [C] WARNA TEKS & GARIS BATAS (TEXT & BORDERS) */
-  --ink-primary: #0f172a;
-  --ink-secondary: #475569;
-  --ink-body: #334155;
-  --ink-muted: #64748b;
-  --ink-soft: #94a3b8;
+  --ink-primary: #07274f;
+  --ink-secondary: #2b4c73;
+  --ink-body: #1e3a5f;
+  --ink-muted: #4a6b8a;
+  --ink-soft: #7ea3c4;
   --ink-on-dark: #ffffff;
-  --ink-on-dark-muted: #cbd5e1;
-  --ink-highlight-dark: #7dd3fc;
+  --ink-on-dark-muted: #d6ecfa;
+  --ink-highlight-dark: #38d2f0;
+  --border-light: #d7e6f2;
+  --border-mid: #b3cde3;
+  --border-dark: #10498e;
 
-  --border-light: #e2e8f0;
-  --border-mid: #cbd5e1;
-  --border-dark: #1e293b;
+  /* [D] WARNA MEREK, TOMBOL & STATUS (DONGKER LOGO & CYAN METEO) */
+  --blue-primary: #0b3c78;
+  --blue-hover: #07274f;
+  --blue-soft: #e4f5fc;
+  --blue-border: #9bdcf0;
+  --sky-accent: #1fb6d8;
 
-  /* [D] WARNA MEREK, TOMBOL & STATUS (ACCENTS) */
-  --blue-primary: #1d4ed8;
-  --blue-hover: #1e40af;
-  --blue-soft: #eff6ff;
-  --blue-border: #bfdbfe;
-  --sky-accent: #0284c7;
-
-  --amber-bg: #fffbeb;
-  --amber-border: rgba(253, 230, 138, 0.9);
-  --amber-accent: #fbbf24;
-  --amber-text: #b45309;
-
-  --rose-badge: #be123c;
-  --danger-solid: #dc2626;
-  --emerald-text: #047857;
-  --success-solid: #16a34a;
+  /* Pita & status disesuaikan agar tetap serasi dengan biru-putih */
+  --amber-bg: #e6f6fc;
+  --amber-border: #9bdcf0;
+  --amber-accent: #1fb6d8;
+  --amber-text: #096e8c;
+  --rose-badge: #0b3c78;
+  --danger-solid: #07274f;
+  --emerald-text: #0b8eb0;
+  --success-solid: #1fb6d8;
 
   /* [E] HEADER, PITA LATEST NEWS & FOOTER */
   --header-bg: rgba(255, 255, 255, 0.95);
-  --header-height: 4rem;
+  --header-height: 4.5rem;
   --ticker-speed: 24s;
   --footer-bg: var(--bg-white);
 
@@ -77,25 +69,24 @@
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
-  --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.04);
-  --shadow-card-hover: 0 10px 24px rgba(15, 23, 42, 0.1);
-
-  --brand-logo-height: 2.375rem;
+  --shadow-card: 0 2px 8px rgba(11, 60, 120, 0.05);
+  --shadow-card-hover: 0 10px 24px rgba(11, 60, 120, 0.12);
+  --brand-logo-height: 3.375rem;
   --news-img-height: 175px;
   --map-height: 440px;
 
-  /* [G] WARNA GRAFIK CHART.JS (otomatis dibaca oleh js/data.js) */
-  --chart-temp-color: #1d4ed8;
-  --chart-temp-fill: rgba(29, 78, 216, 0.08);
-  --chart-rain-color: #0284c7;
-  --chart-rain-area: rgba(14, 165, 233, 0.16);
-  --chart-rain-fill-top: rgba(2, 132, 199, 0.22);
-  --chart-rain-fill-bottom: rgba(2, 132, 199, 0.01);
-  --chart-bar-rain: #1d4ed8;
-  --chart-bar-wind: #f59e0b;
-  --chart-bar-marine: #dc2626;
-  --chart-grid-color: #e2e8f0;
-  --chart-tick-color: #64748b;
+  /* [G] WARNA GRAFIK CHART.JS */
+  --chart-temp-color: #0b3c78;
+  --chart-temp-fill: rgba(11, 60, 120, 0.1);
+  --chart-rain-color: #1fb6d8;
+  --chart-rain-area: rgba(31, 182, 216, 0.18);
+  --chart-rain-fill-top: rgba(31, 182, 216, 0.25);
+  --chart-rain-fill-bottom: rgba(31, 182, 216, 0.02);
+  --chart-bar-rain: #0b3c78;
+  --chart-bar-wind: #1fb6d8;
+  --chart-bar-marine: #07274f;
+  --chart-grid-color: #d7e6f2;
+  --chart-tick-color: #4a6b8a;
 }
 
 /* --- 2. RESET & BASE LAYOUT --- */
@@ -162,6 +153,7 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
+  letter-spacing: -0.025em;
 }
 
 main {
@@ -191,6 +183,7 @@ main {
 .mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
 
 /* --- 3. PITA LATEST NEWS PALING ATAS (AUTO-SCROLL MARQUEE) --- */
@@ -214,7 +207,7 @@ main {
   align-items: center;
   gap: 0.375rem;
   padding: 0.25rem 0.625rem;
-  border-radius: 0.25rem; /* Kotak tidak oval */
+  border-radius: 0.25rem;
   background-color: var(--rose-badge);
   color: #ffffff;
   font-weight: 600;
@@ -260,6 +253,8 @@ main {
 
 .ticker-time {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
   font-size: 0.75rem;
   color: var(--ink-secondary);
 }
@@ -320,9 +315,16 @@ main {
 .brand-logo {
   height: var(--brand-logo-height);
   width: auto;
-  max-width: 11rem;
+  max-width: 16rem;
   object-fit: contain;
   display: block;
+}
+
+.site-header .brand-logo {
+  height: 4rem;
+  max-height: none;
+  max-width: 20rem;
+  width: auto;
 }
 
 .nav-links {
@@ -374,6 +376,7 @@ main {
   padding: 0.5rem 1rem;
   font-size: 0.875rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--ink-on-dark);
   background-color: var(--bg-dark);
   border-radius: var(--radius-md);
@@ -578,6 +581,7 @@ main {
   padding: 0.625rem 1.25rem;
   font-size: 0.875rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--ink-on-dark);
   background-color: var(--blue-primary);
   border: 1px solid transparent;
@@ -604,6 +608,7 @@ main {
   padding: 0.625rem 1rem;
   font-size: 0.875rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--ink-body);
   background-color: var(--bg-white);
   border: 1px solid var(--border-mid);
@@ -704,7 +709,7 @@ main {
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
 }
 
-/* --- 6. BERANDA: HERO SPLIT --- */
+/* --- 6. BERANDA: HERO SPLIT & KARTU PANTAUAN CEPAT (NAVY) --- */
 .hero-section {
   padding: 2rem 0;
   display: grid;
@@ -976,6 +981,211 @@ main {
 .hero-metric-val {
   font-size: 0.875rem;
   font-weight: 600;
+}
+
+/* Kartu Pantauan Cepat — Tema Navy & Slot Jam Terdekat */
+.hero-section .hero-visual.hero-quick-box {
+  position: relative;
+  height: auto !important;
+  min-height: 360px !important;
+  aspect-ratio: auto !important;
+  background-color: #0b3c78 !important;
+  background-image:
+    radial-gradient(circle at 88% 12%, rgba(56, 210, 240, 0.24) 0%, rgba(56, 210, 240, 0) 42%),
+    linear-gradient(160deg, #10498e 0%, #0b3c78 55%, #07274f 100%) !important;
+  border: 1.5px solid #07274f !important;
+  border-radius: var(--radius-xl) !important;
+  padding: 1.5rem !important;
+  box-shadow: 0 14px 28px rgba(7, 39, 79, 0.2) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 1.15rem !important;
+  color: #ffffff !important;
+  overflow: visible !important;
+}
+
+.hero-section .hero-visual.hero-quick-box > * {
+  position: static !important;
+  width: 100%;
+}
+
+.hero-quick-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.hero-quick-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #7dd3fc !important;
+  letter-spacing: 0.04em;
+}
+
+.hero-quick-city {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff !important;
+  margin-top: 0.25rem;
+}
+
+.hero-quick-sub {
+  font-size: 0.875rem;
+  color: #cfe8fa !important;
+  margin-top: 0.125rem;
+}
+
+.hero-quick-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  color: #e0f2fe !important;
+  border: 1px solid rgba(186, 230, 253, 0.35) !important;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.hero-quick-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background-color: rgba(7, 39, 79, 0.45) !important;
+  border: 1px solid rgba(186, 230, 253, 0.22) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: 1rem 1.15rem !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hero-quick-condition-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #bae6fd;
+}
+
+.hero-quick-icon {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.hero-quick-label {
+  font-size: 0.75rem;
+  color: #bae6fd !important;
+}
+
+.hero-quick-temp {
+  font-family: var(--font-display);
+  font-size: 2.125rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffffff !important;
+  margin-top: 0.125rem;
+}
+
+.hero-quick-meta {
+  text-align: right;
+  font-size: 0.8125rem;
+  color: #e0f2fe !important;
+  line-height: 1.5;
+}
+
+.hero-quick-hourly {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.hero-hour-slot {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(186, 230, 253, 0.2);
+  border-radius: 0.625rem;
+  padding: 0.55rem 0.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.hero-hour-slot:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  transform: translateY(-1px);
+}
+
+.hero-hour-time {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: #bae6fd;
+}
+
+.hero-hour-ico {
+  font-size: 0.95rem;
+  line-height: 1.1;
+}
+
+.hero-hour-temp {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.hero-quick-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.25rem;
+}
+
+.hero-quick-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  width: auto;
+}
+
+.hero-city-pill {
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(186, 230, 253, 0.35) !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.hero-city-pill:hover {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+  border-color: #7dd3fc !important;
+  color: #ffffff !important;
+}
+
+.hero-city-pill.active {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #07274f !important;
+}
+
+.hero-quick-link {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #7dd3fc !important;
+}
+
+.hero-quick-link:hover {
+  color: #ffffff !important;
 }
 
 /* --- 7. SYNOPTIC SUMMARY STRIP (4 KOLOM) --- */
@@ -1342,7 +1552,7 @@ main {
   white-space: nowrap;
 }
 
-/* Card 04: Tentang Kami & Profil */
+/* Card 04: Tentang Kami & Profil (Putih Bersih) */
 .split-card {
   display: grid;
   grid-template-columns: 1fr;
@@ -1375,6 +1585,79 @@ main {
   padding-top: 0.75rem;
   border-top: 1px solid var(--bg-subtle);
   font-size: 0.75rem;
+}
+
+.about-bento-card {
+  background-color: var(--bg-white);
+}
+
+.about-pill-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--blue-primary);
+  background-color: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+}
+
+.about-highlight-box {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+}
+
+.about-meta-label {
+  font-size: 0.6875rem;
+  color: var(--ink-muted);
+}
+
+.about-meta-val {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-top: 0.125rem;
+}
+
+.about-feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+}
+
+.about-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  line-height: 1.5;
+}
+
+.about-feature-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background-color: var(--sky-accent);
+  margin-top: 0.42rem;
+  flex-shrink: 0;
+}
+
+.about-card-footer {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--bg-subtle);
+}
+
+@media (max-width: 639px) {
+  .about-highlight-box {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* --- 9. SUB-PAGES COMMON ELEMENTS --- */
@@ -2174,7 +2457,7 @@ main {
   padding-bottom: 0;
 }
 
-/* --- 13. TENTANG KAMI & PROFIL --- */
+/* --- 13. TENTANG KAMI & PROFIL (PUTIH BERSIH) --- */
 .team-grid-all {
   display: grid;
   grid-template-columns: 1fr;
@@ -2188,7 +2471,7 @@ main {
 }
 
 .team-card {
-  background-color: var(--bg-page);
+  background-color: var(--bg-white);
   border: 1px solid var(--border-light);
   border-radius: 0.75rem;
   padding: 1.5rem;
@@ -2202,9 +2485,9 @@ main {
   width: 4.5rem;
   height: 4.5rem;
   border-radius: 9999px;
-  background-color: #dbeafe;
-  color: #1e40af;
-  border: 2px solid #bfdbfe;
+  background-color: var(--blue-soft);
+  color: var(--blue-primary);
+  border: 2px solid var(--blue-border);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2586,7 +2869,7 @@ main {
   }
 }
 
-/* --- 17. TENTANG KAMI (TIM PENGEMBANG 7 ANGGOTA) --- */
+/* --- 17. TENTANG KAMI (TIM PENGEMBANG 7 ANGGOTA — PUTIH BERSIH) --- */
 .tentang-section {
   padding-top: 0.5rem;
   padding-bottom: 1rem;
@@ -2668,7 +2951,7 @@ main {
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--blue-primary);
-  background-color: #dbeafe;
+  background-color: var(--blue-soft);
 }
 
 .member-name {
@@ -3032,4 +3315,21 @@ main {
     padding-left: 0;
     white-space: normal;
   }
+
+  .card,
+  .member-card,
+  .news-card,
+  .hero-visual img {
+    transition: none;
+  }
+}
+
+/* Aksesibilitas fokus keyboard */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--sky-accent);
+  outline-offset: 2px;
 }
