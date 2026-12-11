@@ -1,7 +1,7 @@
 /* ============================================================================
  * DATA & LOGIKA INTERAKTIF PORTAL METEO VAULT (SIMET ME3105)
- * Satu file JavaScript utama untuk data meteorologi, grafik Chart.js, peta
- * Leaflet.js, autentikasi Google (Firebase), dan seluruh halaman multi-page.
+ * Satu file JavaScript utama untuk data meteorologi, grafik Chart.js,
+ * autentikasi Google (Firebase Auth), database Cloud Firestore, dan halaman.
  * ========================================================================== */
 
 (function () {
@@ -781,7 +781,7 @@ plt.show()`,
     ]);
 
   /* --------------------------------------------------------------------------
-   * 2. FUNGSI UMUM (ESCAPE HTML, NAVBAR MOBILE, PENCARIAN, CHART.JS, CLOUD SQL)
+   * 2. FUNGSI UMUM (ESCAPE HTML, NAVBAR MOBILE, PENCARIAN, CHART.JS)
    * ------------------------------------------------------------------------ */
   var activeCharts = {};
 
@@ -793,11 +793,11 @@ plt.show()`,
 
   function escapeHtml(text) {
     return String(text == null ? '' : text)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
+      .replace(/&/g, '&')
+      .replace(/</g, '<')
+      .replace(/>/g, '>')
+      .replace(/"/g, '"')
+      .replace(/'/g, ''');
   }
 
   function initNavbarMobile() {
@@ -938,9 +938,9 @@ plt.show()`,
 
       if (matches.length === 0) {
         dropdown.innerHTML =
-          '<p class="search-empty">Tidak ada hasil untuk &ldquo;' +
+          '<p class="search-empty">Tidak ada hasil untuk “' +
           escapeHtml(raw) +
-          '&rdquo;. Coba kata kunci seperti <span class="mono">ERA5</span>, <span class="mono">Himawari</span>, atau <span class="mono">Blora</span>.</p>';
+          '”. Coba kata kunci seperti <span class="mono">ERA5</span>, <span class="mono">Himawari</span>, atau <span class="mono">Blora</span>.</p>';
         return;
       }
 
@@ -961,7 +961,7 @@ plt.show()`,
           '</div>' +
           '<span class="search-result-cat">' +
           escapeHtml(item.category) +
-          ' &rarr;</span>' +
+          ' →</span>' +
           '</a>' +
           '</li>';
       });
@@ -1173,11 +1173,13 @@ plt.show()`,
   }
 
   /* --------------------------------------------------------------------------
-   * 3. AUTENTIKASI GOOGLE (FIREBASE WEB SDK VIA DYNAMIC ESM IMPORT)
+   * 3. AUTENTIKASI GOOGLE & CLOUD FIRESTORE (FIREBASE WEB SDK VIA ESM IMPORT)
    * ------------------------------------------------------------------------ */
   var authInstance = null;
+  var dbInstance = null;
   var googleProvider = null;
   var firebaseAuthMod = null;
+  var firebaseFirestoreMod = null;
   var authInitPromise = null;
   var signingIn = false;
 
@@ -1226,6 +1228,26 @@ plt.show()`,
     }
   }
 
+  function fetchFirestoreProfile(uid) {
+    if (!dbInstance || !firebaseFirestoreMod) {
+      return Promise.resolve(loadLocalProfile(uid));
+    }
+    var userDocRef = firebaseFirestoreMod.doc(dbInstance, 'users', uid);
+    return firebaseFirestoreMod
+      .getDoc(userDocRef)
+      .then(function (docSnap) {
+        if (docSnap.exists()) {
+          var data = docSnap.data();
+          saveLocalProfile(uid, data);
+          return data;
+        }
+        return loadLocalProfile(uid);
+      })
+      .catch(function () {
+        return loadLocalProfile(uid);
+      });
+  }
+
   function loadFirebasePublicConfig() {
     return fetch('/api/firebase-public-config')
       .then(function (resp) {
@@ -1247,14 +1269,17 @@ plt.show()`,
       loadFirebasePublicConfig(),
       import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
       import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),
+      import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js'),
     ])
       .then(function (results) {
         var config = results[0];
         var appMod = results[1];
         firebaseAuthMod = results[2];
+        firebaseFirestoreMod = results[3];
 
         var app = appMod.getApps().length ? appMod.getApps()[0] : appMod.initializeApp(config);
         authInstance = firebaseAuthMod.getAuth(app);
+        dbInstance = firebaseFirestoreMod.getFirestore(app);
         googleProvider = new firebaseAuthMod.GoogleAuthProvider();
         googleProvider.setCustomParameters({prompt: 'select_account'});
 
@@ -1271,20 +1296,13 @@ plt.show()`,
 
           authState.user = firebaseUser;
           updateNavAuthLabel(firebaseUser);
-          firebaseUser
-            .getIdToken()
-            .then(function (token) {
-              authState.token = token;
-              return fetch('/api/me', {
-                headers: {Authorization: 'Bearer ' + token},
-              });
-            })
-            .then(function (meResp) {
-              if (meResp && meResp.ok) return meResp.json();
-              return {user: loadLocalProfile(firebaseUser.uid)};
-            })
-            .then(function (data) {
-              authState.profile = (data && data.user) || loadLocalProfile(firebaseUser.uid);
+          Promise.all([
+            firebaseUser.getIdToken(),
+            fetchFirestoreProfile(firebaseUser.uid),
+          ])
+            .then(function (res) {
+              authState.token = res[0];
+              authState.profile = res[1];
               authState.ready = true;
               broadcastAuth();
             })
@@ -1316,23 +1334,15 @@ plt.show()`,
       .then(function (result) {
         authState.user = result.user;
         updateNavAuthLabel(result.user);
-        return result.user.getIdToken().then(function (token) {
-          authState.token = token;
-          return fetch('/api/me', {
-            headers: {Authorization: 'Bearer ' + token},
-          })
-            .then(function (r) {
-              return r.ok ? r.json() : {user: loadLocalProfile(result.user.uid)};
-            })
-            .catch(function () {
-              return {user: loadLocalProfile(result.user.uid)};
-            })
-            .then(function (data) {
-              authState.profile = (data && data.user) || loadLocalProfile(result.user.uid);
-              authState.ready = true;
-              broadcastAuth();
-              return {user: result.user, token: token, profile: authState.profile, error: ''};
-            });
+        return Promise.all([
+          result.user.getIdToken(),
+          fetchFirestoreProfile(result.user.uid),
+        ]).then(function (res) {
+          authState.token = res[0];
+          authState.profile = res[1];
+          authState.ready = true;
+          broadcastAuth();
+          return {user: result.user, token: res[0], profile: authState.profile, error: ''};
         });
       })
       .catch(function (err) {
@@ -1732,7 +1742,7 @@ plt.show()`,
         rows.push(
           '<tr>' +
             '<td class="time-col">' + escapeHtml(jam) + '</td>' +
-            '<td>' + escapeHtml(suhu) + ' &deg;C</td>' +
+            '<td>' + escapeHtml(suhu) + ' °C</td>' +
             '<td>' + escapeHtml(anginKt) + ' kt</td>' +
             '<td class="rain-col">' + escapeHtml(hujan) + '%</td>' +
             '<td>' + escapeHtml(tekanan) + ' hPa</td>' +
@@ -1849,7 +1859,7 @@ plt.show()`,
           encodeURIComponent(lokasiAktif.lat) +
           '&longitude=' +
           encodeURIComponent(lokasiAktif.lon) +
-          '&current=temperature_2m,relative_humidity_2m,surface_pressure,wind_speed_10m,wind_direction_10m&hourly=temperature_2m,precipitation_probability,wind_speed_10m,surface_pressure&timezone=' +
+          '¤t=temperature_2m,relative_humidity_2m,surface_pressure,wind_speed_10m,wind_direction_10m&hourly=temperature_2m,precipitation_probability,wind_speed_10m,surface_pressure&timezone=' +
           encodeURIComponent(lokasiAktif.tz || 'auto') +
           '&forecast_days=2' +
           cfg.domain;
@@ -2144,7 +2154,7 @@ plt.show()`,
                   '<button type="button" class="btn-secondary btn-sm" data-open-id="' + escapeHtml(ds.id) + '" data-mode="tutorial">Tutorial Web</button>' +
                   '<button type="button" class="btn-primary btn-sm" data-open-id="' + escapeHtml(ds.id) + '" data-mode="colab">Script Colab</button>' +
                 '</div>' +
-                '<a href="' + escapeHtml(ds.sourceUrl) + '" target="_blank" rel="noreferrer" style="font-size:0.75rem;font-weight:600;color:var(--ink-secondary);">Web &#8599;</a>' +
+                '<a href="' + escapeHtml(ds.sourceUrl) + '" target="_blank" rel="noreferrer" style="font-size:0.75rem;font-weight:600;color:var(--ink-secondary);">Web ↗</a>' +
               '</div>' +
             '</article>'
           );
@@ -2179,7 +2189,7 @@ plt.show()`,
           '<div style="display:flex;flex-direction:column;gap:0.75rem;">' + stepsHtml + '</div>' +
           '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;padding-top:0.5rem;">' +
             '<span class="mono" style="font-size:0.75rem;color:var(--ink-muted);">Format: ' + escapeHtml(activeDataset.format) + '</span>' +
-            '<a href="' + escapeHtml(activeDataset.sourceUrl) + '" target="_blank" rel="noreferrer" class="btn-primary btn-sm">Buka Portal ' + escapeHtml(activeDataset.title) + ' &#8599;</a>' +
+            '<a href="' + escapeHtml(activeDataset.sourceUrl) + '" target="_blank" rel="noreferrer" class="btn-primary btn-sm">Buka Portal ' + escapeHtml(activeDataset.title) + ' ↗</a>' +
           '</div>';
       } else {
         modalTabColab.classList.add('active');
@@ -2195,7 +2205,7 @@ plt.show()`,
           '</div>' +
           '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">' +
             '<p style="font-size:0.75rem;color:var(--ink-muted);">Tempel kode di atas pada sel baru di Google Colab lalu jalankan.</p>' +
-            '<a href="https://colab.research.google.com/" target="_blank" rel="noreferrer" class="btn-dark">Buka Google Colab &#8599;</a>' +
+            '<a href="https://colab.research.google.com/" target="_blank" rel="noreferrer" class="btn-dark">Buka Google Colab ↗</a>' +
           '</div>';
 
         var copyBtn = document.getElementById('copySnippetBtn');
@@ -2680,7 +2690,6 @@ plt.show()`,
     var successNameEl = document.getElementById('daftarSuccessName');
     var successDescEl = document.getElementById('daftarSuccessDesc');
 
-    var activeToken = null;
     var showSuccess = false;
 
     function setBanner(el, msg) {
@@ -2696,7 +2705,6 @@ plt.show()`,
     function renderView(state) {
       var user = state && state.user ? state.user : null;
       var profile = state && state.profile ? state.profile : null;
-      activeToken = state && state.token ? state.token : null;
 
       if (!user) {
         showSuccess = false;
@@ -2775,7 +2783,7 @@ plt.show()`,
     if (formCard) {
       formCard.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (!activeToken) {
+        if (!authState.user) {
           setBanner(formAlert, 'Silakan masuk dengan Google terlebih dahulu.');
           return;
         }
@@ -2793,52 +2801,37 @@ plt.show()`,
         setBanner(formAlert, '');
         if (saveBtn) {
           saveBtn.disabled = true;
-          saveBtn.textContent = 'Menyimpan...';
+          saveBtn.textContent = 'Menyimpan ke Cloud...';
         }
 
-        var payload = {nama: nama, email: email, wilayah: wilayah, notifikasi: notifikasi};
+        var uid = authState.user.uid;
+        var payload = {
+          uid: uid,
+          nama: nama,
+          email: email,
+          wilayah: wilayah,
+          notifikasi: notifikasi,
+          updatedAt: new Date().toISOString(),
+        };
 
-        fetch('/api/daftar', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: 'Bearer ' + activeToken,
-          },
-          body: JSON.stringify(payload),
-        })
-          .then(function (resp) {
-            if (resp.status === 404 || resp.status === 405) {
-              // Hosting statis (seperti GitHub Pages) tanpa backend Node
-              if (authState.user && authState.user.uid) {
-                saveLocalProfile(authState.user.uid, payload);
-              }
-              authState.profile = payload;
-              return {user: payload};
-            }
-            return resp.json().then(function (data) {
-              if (!resp.ok) throw new Error(data.error || 'Gagal menyimpan pendaftaran.');
-              return data;
-            });
-          })
-          .catch(function (err) {
-            // Jika server backend tidak berjalan (misalnya dibuka via GitHub Pages)
-            if (err && err.name === 'TypeError' && authState.user && authState.user.uid) {
-              saveLocalProfile(authState.user.uid, payload);
-              authState.profile = payload;
-              return {user: payload};
-            }
-            throw err;
-          })
+        var savePromise;
+        if (dbInstance && firebaseFirestoreMod) {
+          var userDocRef = firebaseFirestoreMod.doc(dbInstance, 'users', uid);
+          savePromise = firebaseFirestoreMod.setDoc(userDocRef, payload, {merge: true});
+        } else {
+          savePromise = Promise.resolve();
+        }
+
+        savePromise
           .then(function () {
-            if (authState.user && authState.user.uid) {
-              saveLocalProfile(authState.user.uid, payload);
-            }
+            saveLocalProfile(uid, payload);
+            authState.profile = payload;
             if (successNameEl) successNameEl.textContent = 'Terima kasih, ' + nama + '.';
             if (successDescEl) {
               successDescEl.innerHTML =
                 'Profil keanggotaan Anda untuk wilayah pemantauan <strong>' +
                 escapeHtml(wilayah) +
-                '</strong> telah disimpan dengan email <span class="mono">' +
+                '</strong> telah tersimpan di database cloud dengan email <span class="mono">' +
                 escapeHtml(email) +
                 '</span>' +
                 (notifikasi ? ' (notifikasi peringatan dini aktif).' : '.');
@@ -2847,7 +2840,15 @@ plt.show()`,
             renderView(authState);
           })
           .catch(function (err) {
-            setBanner(formAlert, err.message || 'Gagal menyimpan data keanggotaan.');
+            var code = err && err.code ? err.code : '';
+            if (code === 'permission-denied') {
+              setBanner(
+                formAlert,
+                'Izin penyimpanan Firestore ditolak. Pastikan Rules di Firebase Console sudah dipublikasikan.',
+              );
+            } else {
+              setBanner(formAlert, (err && err.message) || 'Gagal menyimpan data keanggotaan ke database.');
+            }
           })
           .finally(function () {
             if (saveBtn) {
